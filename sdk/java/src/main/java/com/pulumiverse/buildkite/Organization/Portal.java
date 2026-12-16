@@ -31,26 +31,26 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Organization.Portal;
- * import com.pulumi.buildkite.Organization.PortalArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Organization.Portal;
+ * import com.pulumiverse.buildkite.Organization.PortalArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
+ *     public static void stack(Context ctx) }{{@code
  *         // minimal portal
  *         var viewer = new Portal("viewer", PortalArgs.builder()
  *             .slug("viewer-info")
  *             .name("Viewer Information")
- *             .query("{ viewer { user { name email } } }")
+ *             .query("}{{@code  viewer }{{@code  user }{{@code  name email }}{@code  }}{@code  }}{@code ")
  *             .build());
  * 
  *         // portal with all optional fields
@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  *             .slug("restricted-portal")
  *             .name("Restricted Portal")
  *             .description("Portal with IP restrictions and custom settings")
- *             .query("{ viewer { user { name email avatar { url } } } }")
+ *             .query("}{{@code  viewer }{{@code  user }{{@code  name email avatar }{{@code  url }}{@code  }}{@code  }}{@code  }}{@code ")
  *             .userInvokable(true)
  *             .allowedIpAddresses("192.168.1.0/24 10.0.0.0/8")
  *             .build());
@@ -69,33 +69,33 @@ import javax.annotation.Nullable;
  *             .name("Pipeline Statistics")
  *             .description("Returns statistics for organization pipelines")
  *             .query("""
- * {
- *   organization(slug: \"my-org\") {
- *     pipelines(first: 10) {
- *       edges {
- *         node {
+ * }{{@code
+ *   organization(slug: }&#92;{@code "my-org}&#92;{@code ") }{{@code
+ *     pipelines(first: 10) }{{@code
+ *       edges }{{@code
+ *         node }{{@code
  *           name
  *           slug
- *           builds(first: 5) {
- *             edges {
- *               node {
+ *           builds(first: 5) }{{@code
+ *             edges }{{@code
+ *               node }{{@code
  *                 number
  *                 state
  *                 createdAt
- *               }
- *             }
- *           }
- *         }
- *       }
- *     }
- *   }
- * }
+ *               }}{@code
+ *             }}{@code
+ *           }}{@code
+ *         }}{@code
+ *       }}{@code
+ *     }}{@code
+ *   }}{@code
+ * }}{@code
  *             """)
  *             .userInvokable(false)
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 

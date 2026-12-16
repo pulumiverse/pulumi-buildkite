@@ -9,26 +9,40 @@ import com.pulumiverse.buildkite.Organization.outputs.GetMembersMember;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetMembersResult {
+    private List<GetMembersMember> members;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Only return members with this organization role, either `MEMBER` or `ADMIN`.
      * 
      */
-    private String id;
-    private List<GetMembersMember> members;
+    private @Nullable String role;
+    /**
+     * @return Only return members of the team with this slug.
+     * 
+     */
+    private @Nullable String team;
 
     private GetMembersResult() {}
-    /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    public String id() {
-        return this.id;
-    }
     public List<GetMembersMember> members() {
         return this.members;
+    }
+    /**
+     * @return Only return members with this organization role, either `MEMBER` or `ADMIN`.
+     * 
+     */
+    public Optional<String> role() {
+        return Optional.ofNullable(this.role);
+    }
+    /**
+     * @return Only return members of the team with this slug.
+     * 
+     */
+    public Optional<String> team() {
+        return Optional.ofNullable(this.team);
     }
 
     public static Builder builder() {
@@ -40,23 +54,17 @@ public final class GetMembersResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String id;
         private List<GetMembersMember> members;
+        private @Nullable String role;
+        private @Nullable String team;
         public Builder() {}
         public Builder(GetMembersResult defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.id = defaults.id;
     	      this.members = defaults.members;
+    	      this.role = defaults.role;
+    	      this.team = defaults.team;
         }
 
-        @CustomType.Setter
-        public Builder id(String id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetMembersResult", "id");
-            }
-            this.id = id;
-            return this;
-        }
         @CustomType.Setter
         public Builder members(List<GetMembersMember> members) {
             if (members == null) {
@@ -68,10 +76,23 @@ public final class GetMembersResult {
         public Builder members(GetMembersMember... members) {
             return members(List.of(members));
         }
+        @CustomType.Setter
+        public Builder role(@Nullable String role) {
+
+            this.role = role;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder team(@Nullable String team) {
+
+            this.team = team;
+            return this;
+        }
         public GetMembersResult build() {
             final var _resultValue = new GetMembersResult();
-            _resultValue.id = id;
             _resultValue.members = members;
+            _resultValue.role = role;
+            _resultValue.team = team;
             return _resultValue;
         }
     }

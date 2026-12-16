@@ -27,26 +27,37 @@ class GetMembersResult:
     """
     A collection of values returned by getMembers.
     """
-    def __init__(__self__, id=None, members=None):
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
+    def __init__(__self__, members=None, role=None, team=None):
         if members and not isinstance(members, list):
             raise TypeError("Expected argument 'members' to be a list")
         pulumi.set(__self__, "members", members)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
+        if role and not isinstance(role, str):
+            raise TypeError("Expected argument 'role' to be a str")
+        pulumi.set(__self__, "role", role)
+        if team and not isinstance(team, str):
+            raise TypeError("Expected argument 'team' to be a str")
+        pulumi.set(__self__, "team", team)
 
     @_builtins.property
     @pulumi.getter
     def members(self) -> Sequence['outputs.GetMembersMemberResult']:
         return pulumi.get(self, "members")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional[_builtins.str]:
+        """
+        Only return members with this organization role, either `MEMBER` or `ADMIN`.
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def team(self) -> Optional[_builtins.str]:
+        """
+        Only return members of the team with this slug.
+        """
+        return pulumi.get(self, "team")
 
 
 class AwaitableGetMembersResult(GetMembersResult):
@@ -55,11 +66,14 @@ class AwaitableGetMembersResult(GetMembersResult):
         if False:
             yield self
         return GetMembersResult(
-            id=self.id,
-            members=self.members)
+            members=self.members,
+            role=self.role,
+            team=self.team)
 
 
-def get_members(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMembersResult:
+def get_members(role: Optional[_builtins.str] = None,
+                team: Optional[_builtins.str] = None,
+                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMembersResult:
     """
     Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
     [documentation](https://buildkite.com/docs/platform/team-management).
@@ -70,17 +84,29 @@ def get_members(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMemb
     import pulumi
     import pulumi_buildkite as buildkite
 
-    members = buildkite.Organization.get_members()
+    members = buildkite.organization.get_members()
+    # only the administrators that are in a given team
+    platform_admins = buildkite.organization.get_members(team="platform",
+        role="ADMIN")
     ```
+
+
+    :param _builtins.str role: Only return members with this organization role, either `MEMBER` or `ADMIN`.
+    :param _builtins.str team: Only return members of the team with this slug.
     """
     __args__ = dict()
+    __args__['role'] = role
+    __args__['team'] = team
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('buildkite:Organization/getMembers:getMembers', __args__, opts=opts, typ=GetMembersResult).value
 
     return AwaitableGetMembersResult(
-        id=pulumi.get(__ret__, 'id'),
-        members=pulumi.get(__ret__, 'members'))
-def get_members_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMembersResult]:
+        members=pulumi.get(__ret__, 'members'),
+        role=pulumi.get(__ret__, 'role'),
+        team=pulumi.get(__ret__, 'team'))
+def get_members_output(role: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       team: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMembersResult]:
     """
     Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
     [documentation](https://buildkite.com/docs/platform/team-management).
@@ -91,12 +117,22 @@ def get_members_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeO
     import pulumi
     import pulumi_buildkite as buildkite
 
-    members = buildkite.Organization.get_members()
+    members = buildkite.organization.get_members()
+    # only the administrators that are in a given team
+    platform_admins = buildkite.organization.get_members(team="platform",
+        role="ADMIN")
     ```
+
+
+    :param _builtins.str role: Only return members with this organization role, either `MEMBER` or `ADMIN`.
+    :param _builtins.str team: Only return members of the team with this slug.
     """
     __args__ = dict()
+    __args__['role'] = role
+    __args__['team'] = team
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Organization/getMembers:getMembers', __args__, opts=opts, typ=GetMembersResult)
     return __ret__.apply(lambda __response__: GetMembersResult(
-        id=pulumi.get(__response__, 'id'),
-        members=pulumi.get(__response__, 'members')))
+        members=pulumi.get(__response__, 'members'),
+        role=pulumi.get(__response__, 'role'),
+        team=pulumi.get(__response__, 'team')))

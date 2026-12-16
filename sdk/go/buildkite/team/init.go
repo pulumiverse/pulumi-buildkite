@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "buildkite:Team/member:Member":
 		r = &Member{}
+	case "buildkite:Team/registry:Registry":
+		r = &Registry{}
 	case "buildkite:Team/team:Team":
 		r = &Team{}
 	default:
@@ -41,6 +43,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"buildkite",
 		"Team/member",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Team/registry",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

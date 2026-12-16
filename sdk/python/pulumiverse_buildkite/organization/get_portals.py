@@ -27,21 +27,10 @@ class GetPortalsResult:
     """
     A collection of values returned by getPortals.
     """
-    def __init__(__self__, id=None, portals=None):
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
+    def __init__(__self__, portals=None):
         if portals and not isinstance(portals, list):
             raise TypeError("Expected argument 'portals' to be a list")
         pulumi.set(__self__, "portals", portals)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
@@ -55,7 +44,6 @@ class AwaitableGetPortalsResult(GetPortalsResult):
         if False:
             yield self
         return GetPortalsResult(
-            id=self.id,
             portals=self.portals)
 
 
@@ -69,7 +57,7 @@ def get_portals(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPort
     import pulumi
     import pulumi_buildkite as buildkite
 
-    all = buildkite.Organization.get_portals()
+    all = buildkite.organization.get_portals()
     pulumi.export("userInvokablePortals", [portal.name for portal in all.portals if portal.user_invokable])
     ```
     """
@@ -78,7 +66,6 @@ def get_portals(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPort
     __ret__ = pulumi.runtime.invoke('buildkite:Organization/getPortals:getPortals', __args__, opts=opts, typ=GetPortalsResult).value
 
     return AwaitableGetPortalsResult(
-        id=pulumi.get(__ret__, 'id'),
         portals=pulumi.get(__ret__, 'portals'))
 def get_portals_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPortalsResult]:
     """
@@ -90,7 +77,7 @@ def get_portals_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeO
     import pulumi
     import pulumi_buildkite as buildkite
 
-    all = buildkite.Organization.get_portals()
+    all = buildkite.organization.get_portals()
     pulumi.export("userInvokablePortals", [portal.name for portal in all.portals if portal.user_invokable])
     ```
     """
@@ -98,5 +85,4 @@ def get_portals_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeO
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Organization/getPortals:getPortals', __args__, opts=opts, typ=GetPortalsResult)
     return __ret__.apply(lambda __response__: GetPortalsResult(
-        id=pulumi.get(__response__, 'id'),
         portals=pulumi.get(__response__, 'portals')))

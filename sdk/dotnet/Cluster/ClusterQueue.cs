@@ -47,6 +47,15 @@ namespace Pulumiverse.Buildkite.Cluster
     ///         DispatchPaused = true,
     ///     });
     /// 
+    ///     // create a self-hosted queue whose jobs check out GitHub repositories with a
+    ///     // short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+    ///     var githubAppToken = new Buildkite.Cluster.ClusterQueue("github_app_token", new()
+    ///     {
+    ///         ClusterId = primary.Id,
+    ///         Key = "github-app-token",
+    ///         UseGithubAppToken = true,
+    ///     });
+    /// 
     ///     // create a hosted agent queue with macos agents
     ///     var hostedAgentsMacos = new Buildkite.Cluster.ClusterQueue("hosted_agents_macos", new()
     ///     {
@@ -102,6 +111,12 @@ namespace Pulumiverse.Buildkite.Cluster
     /// ```sh
     /// $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
     /// ```
+    /// 
+    /// or using the cluster UUID and the queue key
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
+    /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Cluster/clusterQueue:ClusterQueue")]
     public partial class ClusterQueue : global::Pulumi.CustomResource
@@ -147,6 +162,12 @@ namespace Pulumiverse.Buildkite.Cluster
         /// </summary>
         [Output("retryAgentAffinity")]
         public Output<string> RetryAgentAffinity { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `HostedAgents`. When omitted, the queue's current setting is left unchanged.
+        /// </summary>
+        [Output("useGithubAppToken")]
+        public Output<bool> UseGithubAppToken { get; private set; } = null!;
 
         /// <summary>
         /// The UUID of the cluster queue.
@@ -237,6 +258,12 @@ namespace Pulumiverse.Buildkite.Cluster
         [Input("retryAgentAffinity")]
         public Input<string>? RetryAgentAffinity { get; set; }
 
+        /// <summary>
+        /// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `HostedAgents`. When omitted, the queue's current setting is left unchanged.
+        /// </summary>
+        [Input("useGithubAppToken")]
+        public Input<bool>? UseGithubAppToken { get; set; }
+
         public ClusterQueueArgs()
         {
         }
@@ -286,6 +313,12 @@ namespace Pulumiverse.Buildkite.Cluster
         /// </summary>
         [Input("retryAgentAffinity")]
         public Input<string>? RetryAgentAffinity { get; set; }
+
+        /// <summary>
+        /// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `HostedAgents`. When omitted, the queue's current setting is left unchanged.
+        /// </summary>
+        [Input("useGithubAppToken")]
+        public Input<bool>? UseGithubAppToken { get; set; }
 
         /// <summary>
         /// The UUID of the cluster queue.

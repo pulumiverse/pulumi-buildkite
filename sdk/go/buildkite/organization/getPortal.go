@@ -64,8 +64,6 @@ type LookupPortalResult struct {
 	CreatedBy GetPortalCreatedBy `pulumi:"createdBy"`
 	// The description of the portal.
 	Description string `pulumi:"description"`
-	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
 	// The name of the portal.
 	Name string `pulumi:"name"`
 	// The GraphQL query that the portal executes.
@@ -79,12 +77,8 @@ type LookupPortalResult struct {
 }
 
 func LookupPortalOutput(ctx *pulumi.Context, args LookupPortalOutputArgs, opts ...pulumi.InvokeOption) LookupPortalResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupPortalResultOutput, error) {
-			args := v.(LookupPortalArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("buildkite:Organization/getPortal:getPortal", args, LookupPortalResultOutput{}, options).(LookupPortalResultOutput), nil
-		}).(LookupPortalResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Organization/getPortal:getPortal", args, LookupPortalResultOutput{}, options).(LookupPortalResultOutput)
 }
 
 // A collection of arguments for invoking getPortal.
@@ -130,11 +124,6 @@ func (o LookupPortalResultOutput) CreatedBy() GetPortalCreatedByOutput {
 // The description of the portal.
 func (o LookupPortalResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPortalResult) string { return v.Description }).(pulumi.StringOutput)
-}
-
-// The provider-assigned unique ID for this managed resource.
-func (o LookupPortalResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupPortalResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // The name of the portal.

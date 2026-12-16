@@ -18,6 +18,8 @@ import (
 //
 // > **Note:** When creating a new pipeline, the Buildkite API requires at least one team to be associated with it. You must use the 'default_team_id' attribute to specify this initial team. The 'buildkite_pipeline_team' resource can then be used to manage team access for existing pipelines.
 //
+// > **Note:** After importing a pipeline, 'color' and 'emoji' values left out of the configuration are cleared on the next apply.
+//
 // ## Import
 //
 // Using `pulumi import`, import resources using the `id`. For example:
@@ -26,6 +28,12 @@ import (
 //
 // ```sh
 // $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+// ```
+//
+// or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+//
+// ```sh
+// $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline my-pipeline
 // ```
 type Pipeline struct {
 	pulumi.CustomResourceState
@@ -60,6 +68,8 @@ type Pipeline struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// An emoji that represents this pipeline.
 	Emoji pulumi.StringPtrOutput `pulumi:"emoji"`
+	// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+	GithubWebhooksEnabled pulumi.BoolPtrOutput `pulumi:"githubWebhooksEnabled"`
 	// Set pipeline wide maximum timeout for command steps.
 	MaximumTimeoutInMinutes pulumi.IntOutput `pulumi:"maximumTimeoutInMinutes"`
 	// Name to give the pipeline.
@@ -74,7 +84,7 @@ type Pipeline struct {
 	SkipIntermediateBuilds pulumi.BoolOutput `pulumi:"skipIntermediateBuilds"`
 	// Filter the `skipIntermediateBuilds` setting based on this branch condition.
 	SkipIntermediateBuildsBranchFilter pulumi.StringOutput `pulumi:"skipIntermediateBuildsBranchFilter"`
-	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 	Slug pulumi.StringOutput `pulumi:"slug"`
 	// The YAML steps to configure for the pipeline. Can also accept the `steps` attribute from the [`Pipeline.getSignedSteps`](https://www.terraform.io/docs/data-sources/signed_pipeline_steps) data source to enable a signed pipeline. Defaults to `buildkite-agent pipeline upload`.
 	Steps pulumi.StringOutput `pulumi:"steps"`
@@ -151,6 +161,8 @@ type pipelineState struct {
 	Description *string `pulumi:"description"`
 	// An emoji that represents this pipeline.
 	Emoji *string `pulumi:"emoji"`
+	// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+	GithubWebhooksEnabled *bool `pulumi:"githubWebhooksEnabled"`
 	// Set pipeline wide maximum timeout for command steps.
 	MaximumTimeoutInMinutes *int `pulumi:"maximumTimeoutInMinutes"`
 	// Name to give the pipeline.
@@ -165,7 +177,7 @@ type pipelineState struct {
 	SkipIntermediateBuilds *bool `pulumi:"skipIntermediateBuilds"`
 	// Filter the `skipIntermediateBuilds` setting based on this branch condition.
 	SkipIntermediateBuildsBranchFilter *string `pulumi:"skipIntermediateBuildsBranchFilter"`
-	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 	Slug *string `pulumi:"slug"`
 	// The YAML steps to configure for the pipeline. Can also accept the `steps` attribute from the [`Pipeline.getSignedSteps`](https://www.terraform.io/docs/data-sources/signed_pipeline_steps) data source to enable a signed pipeline. Defaults to `buildkite-agent pipeline upload`.
 	Steps *string `pulumi:"steps"`
@@ -210,6 +222,8 @@ type PipelineState struct {
 	Description pulumi.StringPtrInput
 	// An emoji that represents this pipeline.
 	Emoji pulumi.StringPtrInput
+	// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+	GithubWebhooksEnabled pulumi.BoolPtrInput
 	// Set pipeline wide maximum timeout for command steps.
 	MaximumTimeoutInMinutes pulumi.IntPtrInput
 	// Name to give the pipeline.
@@ -224,7 +238,7 @@ type PipelineState struct {
 	SkipIntermediateBuilds pulumi.BoolPtrInput
 	// Filter the `skipIntermediateBuilds` setting based on this branch condition.
 	SkipIntermediateBuildsBranchFilter pulumi.StringPtrInput
-	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 	Slug pulumi.StringPtrInput
 	// The YAML steps to configure for the pipeline. Can also accept the `steps` attribute from the [`Pipeline.getSignedSteps`](https://www.terraform.io/docs/data-sources/signed_pipeline_steps) data source to enable a signed pipeline. Defaults to `buildkite-agent pipeline upload`.
 	Steps pulumi.StringPtrInput
@@ -240,6 +254,12 @@ type PipelineState struct {
 
 func (PipelineState) ElementType() reflect.Type {
 	return reflect.TypeOf((*pipelineState)(nil)).Elem()
+}
+
+// PipelineExists checks whether an existing Pipeline resource with the given ID exists.
+func PipelineExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PipelineState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Pipeline/pipeline:Pipeline", id, state, "", opts...)
 }
 
 type pipelineArgs struct {
@@ -269,6 +289,8 @@ type pipelineArgs struct {
 	Description *string `pulumi:"description"`
 	// An emoji that represents this pipeline.
 	Emoji *string `pulumi:"emoji"`
+	// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+	GithubWebhooksEnabled *bool `pulumi:"githubWebhooksEnabled"`
 	// Set pipeline wide maximum timeout for command steps.
 	MaximumTimeoutInMinutes *int `pulumi:"maximumTimeoutInMinutes"`
 	// Name to give the pipeline.
@@ -283,7 +305,7 @@ type pipelineArgs struct {
 	SkipIntermediateBuilds *bool `pulumi:"skipIntermediateBuilds"`
 	// Filter the `skipIntermediateBuilds` setting based on this branch condition.
 	SkipIntermediateBuildsBranchFilter *string `pulumi:"skipIntermediateBuildsBranchFilter"`
-	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 	Slug *string `pulumi:"slug"`
 	// The YAML steps to configure for the pipeline. Can also accept the `steps` attribute from the [`Pipeline.getSignedSteps`](https://www.terraform.io/docs/data-sources/signed_pipeline_steps) data source to enable a signed pipeline. Defaults to `buildkite-agent pipeline upload`.
 	Steps *string `pulumi:"steps"`
@@ -321,6 +343,8 @@ type PipelineArgs struct {
 	Description pulumi.StringPtrInput
 	// An emoji that represents this pipeline.
 	Emoji pulumi.StringPtrInput
+	// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+	GithubWebhooksEnabled pulumi.BoolPtrInput
 	// Set pipeline wide maximum timeout for command steps.
 	MaximumTimeoutInMinutes pulumi.IntPtrInput
 	// Name to give the pipeline.
@@ -335,7 +359,7 @@ type PipelineArgs struct {
 	SkipIntermediateBuilds pulumi.BoolPtrInput
 	// Filter the `skipIntermediateBuilds` setting based on this branch condition.
 	SkipIntermediateBuildsBranchFilter pulumi.StringPtrInput
-	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+	// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 	Slug pulumi.StringPtrInput
 	// The YAML steps to configure for the pipeline. Can also accept the `steps` attribute from the [`Pipeline.getSignedSteps`](https://www.terraform.io/docs/data-sources/signed_pipeline_steps) data source to enable a signed pipeline. Defaults to `buildkite-agent pipeline upload`.
 	Steps pulumi.StringPtrInput
@@ -507,6 +531,11 @@ func (o PipelineOutput) Emoji() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringPtrOutput { return v.Emoji }).(pulumi.StringPtrOutput)
 }
 
+// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+func (o PipelineOutput) GithubWebhooksEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Pipeline) pulumi.BoolPtrOutput { return v.GithubWebhooksEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // Set pipeline wide maximum timeout for command steps.
 func (o PipelineOutput) MaximumTimeoutInMinutes() pulumi.IntOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.IntOutput { return v.MaximumTimeoutInMinutes }).(pulumi.IntOutput)
@@ -542,7 +571,7 @@ func (o PipelineOutput) SkipIntermediateBuildsBranchFilter() pulumi.StringOutput
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.SkipIntermediateBuildsBranchFilter }).(pulumi.StringOutput)
 }
 
-// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
 func (o PipelineOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.Slug }).(pulumi.StringOutput)
 }

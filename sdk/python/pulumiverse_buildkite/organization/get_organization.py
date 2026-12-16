@@ -41,7 +41,7 @@ class GetOrganizationResult:
     @pulumi.getter(name="allowedApiIpAddresses")
     def allowed_api_ip_addresses(self) -> Sequence[_builtins.str]:
         """
-        List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+        List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `read_organization_settings` scope, whose user is an organization administrator; it is left unset otherwise.
         """
         return pulumi.get(self, "allowed_api_ip_addresses")
 

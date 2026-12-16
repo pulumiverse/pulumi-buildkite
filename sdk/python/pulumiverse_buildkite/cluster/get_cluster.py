@@ -27,7 +27,10 @@ class GetClusterResult:
     """
     A collection of values returned by getCluster.
     """
-    def __init__(__self__, color=None, description=None, emoji=None, id=None, maintainers=None, name=None, uuid=None):
+    def __init__(__self__, agent_tracing_service_uuid=None, color=None, description=None, emoji=None, id=None, maintainers=None, name=None, uuid=None):
+        if agent_tracing_service_uuid and not isinstance(agent_tracing_service_uuid, str):
+            raise TypeError("Expected argument 'agent_tracing_service_uuid' to be a str")
+        pulumi.set(__self__, "agent_tracing_service_uuid", agent_tracing_service_uuid)
         if color and not isinstance(color, str):
             raise TypeError("Expected argument 'color' to be a str")
         pulumi.set(__self__, "color", color)
@@ -49,6 +52,14 @@ class GetClusterResult:
         if uuid and not isinstance(uuid, str):
             raise TypeError("Expected argument 'uuid' to be a str")
         pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter(name="agentTracingServiceUuid")
+    def agent_tracing_service_uuid(self) -> _builtins.str:
+        """
+        The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+        """
+        return pulumi.get(self, "agent_tracing_service_uuid")
 
     @_builtins.property
     @pulumi.getter
@@ -113,6 +124,7 @@ class AwaitableGetClusterResult(GetClusterResult):
         if False:
             yield self
         return GetClusterResult(
+            agent_tracing_service_uuid=self.agent_tracing_service_uuid,
             color=self.color,
             description=self.description,
             emoji=self.emoji,
@@ -135,7 +147,7 @@ def get_cluster(name: Optional[_builtins.str] = None,
     import pulumiverse_buildkite as buildkite
 
     # Find the "default" cluster
-    default = buildkite.Cluster.get_cluster(name="default")
+    default = buildkite.cluster.get_cluster(name="default")
     # Assign a pipeline to that cluster
     terraform_provider_buildkite = buildkite.pipeline.Pipeline("terraform-provider-buildkite",
         name="terraform-provider-buildkite",
@@ -152,6 +164,7 @@ def get_cluster(name: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('buildkite:Cluster/getCluster:getCluster', __args__, opts=opts, typ=GetClusterResult).value
 
     return AwaitableGetClusterResult(
+        agent_tracing_service_uuid=pulumi.get(__ret__, 'agent_tracing_service_uuid'),
         color=pulumi.get(__ret__, 'color'),
         description=pulumi.get(__ret__, 'description'),
         emoji=pulumi.get(__ret__, 'emoji'),
@@ -159,7 +172,7 @@ def get_cluster(name: Optional[_builtins.str] = None,
         maintainers=pulumi.get(__ret__, 'maintainers'),
         name=pulumi.get(__ret__, 'name'),
         uuid=pulumi.get(__ret__, 'uuid'))
-def get_cluster_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_cluster_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     Use this data source to retrieve a cluster by name. You can find out more about clusters in the Buildkite [documentation](https://buildkite.com/docs/clusters/overview).
@@ -172,7 +185,7 @@ def get_cluster_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumiverse_buildkite as buildkite
 
     # Find the "default" cluster
-    default = buildkite.Cluster.get_cluster(name="default")
+    default = buildkite.cluster.get_cluster(name="default")
     # Assign a pipeline to that cluster
     terraform_provider_buildkite = buildkite.pipeline.Pipeline("terraform-provider-buildkite",
         name="terraform-provider-buildkite",
@@ -188,6 +201,7 @@ def get_cluster_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Cluster/getCluster:getCluster', __args__, opts=opts, typ=GetClusterResult)
     return __ret__.apply(lambda __response__: GetClusterResult(
+        agent_tracing_service_uuid=pulumi.get(__response__, 'agent_tracing_service_uuid'),
         color=pulumi.get(__response__, 'color'),
         description=pulumi.get(__response__, 'description'),
         emoji=pulumi.get(__response__, 'emoji'),

@@ -61,7 +61,7 @@ func Provider() tfbridge.ProviderInfo {
 	// Create a Pulumi provider mapping
 	prov := tfbridge.ProviderInfo{
 		P:                    pfbridge.ShimProvider(buildkite.New(version.Version)),
-		Name:                 "buildkite",
+		Name:                 mainPkg,
 		DisplayName:          "Buildkite",
 		Description:          "A Pulumi package for creating and managing Buildkite resources.",
 		Publisher:            "Pulumiverse",
@@ -108,11 +108,36 @@ func Provider() tfbridge.ProviderInfo {
 			// Portal
 			"buildkite_portal": {Tok: tfbridge.MakeResource(mainPkg, organizationMod, "Portal")},
 			// Registry
-			"buildkite_registry": {Tok: tfbridge.MakeResource(mainPkg, organizationMod, "Registry")},
+			"buildkite_registry":      {Tok: tfbridge.MakeResource(mainPkg, organizationMod, "Registry")},
+			"buildkite_team_registry": {Tok: tfbridge.MakeResource(mainPkg, teamMod, "Registry")},
+			// Cluster Agent Image / Cache Registry
+			"buildkite_cluster_agent_image":    {Tok: tfbridge.MakeResource(mainPkg, clusterMod, "ClusterAgentImage")},
+			"buildkite_cluster_cache_registry": {Tok: tfbridge.MakeResource(mainPkg, clusterMod, "ClusterCacheRegistry")},
+			// Organization Membership / Settings / Notification Service / Workload Identity
+			"buildkite_organization_membership": {
+				Tok: tfbridge.MakeResource(mainPkg, organizationMod, "Membership"),
+			},
+			"buildkite_organization_pipeline_settings": {
+				Tok: tfbridge.MakeResource(mainPkg, organizationMod, "PipelineSettings"),
+			},
+			"buildkite_notification_service": {
+				Tok: tfbridge.MakeResource(mainPkg, organizationMod, "NotificationService"),
+			},
+			"buildkite_workload_identity": {
+				Tok: tfbridge.MakeResource(mainPkg, organizationMod, "WorkloadIdentity"),
+			},
+			// Releases (preview)
+			"buildkite_deployable":       {Tok: tfbridge.MakeResource(mainPkg, organizationMod, "Deployable")},
+			"buildkite_release_resource": {Tok: tfbridge.MakeResource(mainPkg, organizationMod, "ReleaseResource")},
+			// Pipeline Webhook Trigger
+			"buildkite_pipeline_webhook_trigger": {Tok: tfbridge.MakeResource(mainPkg, pipelineMod, "WebhookTrigger")},
+			// Test Suite Workflow
+			"buildkite_test_suite_workflow": {Tok: tfbridge.MakeResource(mainPkg, testMod, "Workflow")},
 		},
 		DataSources: map[string]*tfbridge.DataSourceInfo{
 			// Pipeline
 			"buildkite_pipeline":              {Tok: tfbridge.MakeDataSource(mainPkg, pipelineMod, "getPipeline")},
+			"buildkite_pipelines":             {Tok: tfbridge.MakeDataSource(mainPkg, pipelineMod, "getPipelines")},
 			"buildkite_pipeline_template":     {Tok: tfbridge.MakeDataSource(mainPkg, pipelineMod, "getTemplate")},
 			"buildkite_signed_pipeline_steps": {Tok: tfbridge.MakeDataSource(mainPkg, pipelineMod, "getSignedSteps")},
 			// Team
@@ -122,6 +147,12 @@ func Provider() tfbridge.ProviderInfo {
 			// Cluster
 			"buildkite_cluster":  {Tok: tfbridge.MakeDataSource(mainPkg, clusterMod, "getCluster")},
 			"buildkite_clusters": {Tok: tfbridge.MakeDataSource(mainPkg, clusterMod, "getClusters")},
+			"buildkite_cluster_agent_image": {
+				Tok: tfbridge.MakeDataSource(mainPkg, clusterMod, "getClusterAgentImage"),
+			},
+			"buildkite_cluster_network_ranges": {
+				Tok: tfbridge.MakeDataSource(mainPkg, clusterMod, "getClusterNetworkRanges"),
+			},
 			// Organization Member
 			"buildkite_organization_member":  {Tok: tfbridge.MakeDataSource(mainPkg, organizationMod, "getMember")},
 			"buildkite_organization_members": {Tok: tfbridge.MakeDataSource(mainPkg, organizationMod, "getMembers")},

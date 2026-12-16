@@ -15,7 +15,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const viewer = buildkite.Organization.getPortal({
+ * const viewer = buildkite.organization.getPortal({
  *     slug: "viewer-info",
  * });
  * ```
@@ -58,10 +58,6 @@ export interface GetPortalResult {
      */
     readonly description: string;
     /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
-    /**
      * The name of the portal.
      */
     readonly name: string;
@@ -91,7 +87,7 @@ export interface GetPortalResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const viewer = buildkite.Organization.getPortal({
+ * const viewer = buildkite.organization.getPortal({
  *     slug: "viewer-info",
  * });
  * ```

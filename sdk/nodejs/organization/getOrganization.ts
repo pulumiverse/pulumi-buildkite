@@ -18,7 +18,7 @@ export function getOrganization(opts?: pulumi.InvokeOptions): Promise<GetOrganiz
  */
 export interface GetOrganizationResult {
     /**
-     * List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+     * List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `readOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
      */
     readonly allowedApiIpAddresses: string[];
     /**

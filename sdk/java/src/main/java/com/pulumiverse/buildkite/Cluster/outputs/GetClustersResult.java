@@ -6,29 +6,16 @@ package com.pulumiverse.buildkite.Cluster.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumiverse.buildkite.Cluster.outputs.GetClustersCluster;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetClustersResult {
     private List<GetClustersCluster> clusters;
-    /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    private String id;
 
     private GetClustersResult() {}
     public List<GetClustersCluster> clusters() {
         return this.clusters;
-    }
-    /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    public String id() {
-        return this.id;
     }
 
     public static Builder builder() {
@@ -41,12 +28,10 @@ public final class GetClustersResult {
     @CustomType.Builder
     public static final class Builder {
         private List<GetClustersCluster> clusters;
-        private String id;
         public Builder() {}
         public Builder(GetClustersResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.clusters = defaults.clusters;
-    	      this.id = defaults.id;
         }
 
         @CustomType.Setter
@@ -60,18 +45,9 @@ public final class GetClustersResult {
         public Builder clusters(GetClustersCluster... clusters) {
             return clusters(List.of(clusters));
         }
-        @CustomType.Setter
-        public Builder id(String id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetClustersResult", "id");
-            }
-            this.id = id;
-            return this;
-        }
         public GetClustersResult build() {
             final var _resultValue = new GetClustersResult();
             _resultValue.clusters = clusters;
-            _resultValue.id = id;
             return _resultValue;
         }
     }

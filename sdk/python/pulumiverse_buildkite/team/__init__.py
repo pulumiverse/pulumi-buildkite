@@ -9,5 +9,6 @@ import typing
 from .get_team import *
 from .get_teams import *
 from .member import *
+from .registry import *
 from .team import *
 from . import outputs

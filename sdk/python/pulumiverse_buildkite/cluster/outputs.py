@@ -16,14 +16,35 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'ClusterAgentImageTimeouts',
     'ClusterQueueHostedAgents',
     'ClusterQueueHostedAgentsLinux',
     'ClusterQueueHostedAgentsMac',
     'GetClusterMaintainerResult',
+    'GetClusterNetworkRangesRangeResult',
     'GetClustersClusterResult',
     'GetClustersClusterDefaultQueueResult',
     'GetClustersClusterMaintainerResult',
 ]
+
+@pulumi.output_type
+class ClusterAgentImageTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+        """
+        return pulumi.get(self, "create")
+
 
 @pulumi.output_type
 class ClusterQueueHostedAgents(dict):
@@ -57,10 +78,14 @@ class ClusterQueueHostedAgents(dict):
                - LINUX_AMD64_4X16
                - LINUX_AMD64_8X32
                - LINUX_AMD64_16X64
+               - LINUX_AMD64_32X128
+               - LINUX_AMD64_64X256
                - LINUX_ARM64_2X4
                - LINUX_ARM64_4X16
                - LINUX_ARM64_8X32
                - LINUX_ARM64_16X64
+               - LINUX_ARM64_32X128
+               - LINUX_ARM64_64X256
         """
         pulumi.set(__self__, "instance_shape", instance_shape)
         if linux is not None:
@@ -80,10 +105,14 @@ class ClusterQueueHostedAgents(dict):
         - LINUX_AMD64_4X16
         - LINUX_AMD64_8X32
         - LINUX_AMD64_16X64
+        - LINUX_AMD64_32X128
+        - LINUX_AMD64_64X256
         - LINUX_ARM64_2X4
         - LINUX_ARM64_4X16
         - LINUX_ARM64_8X32
         - LINUX_ARM64_16X64
+        - LINUX_ARM64_32X128
+        - LINUX_ARM64_64X256
         """
         return pulumi.get(self, "instance_shape")
 
@@ -159,7 +188,7 @@ class ClusterQueueHostedAgentsMac(dict):
                  macos_version: Optional[_builtins.str] = None):
         """
         :param _builtins.str xcode_version: Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
-        :param _builtins.str macos_version: Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+        :param _builtins.str macos_version: The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
         """
         pulumi.set(__self__, "xcode_version", xcode_version)
         if macos_version is not None:
@@ -177,7 +206,7 @@ class ClusterQueueHostedAgentsMac(dict):
     @pulumi.getter(name="macosVersion")
     def macos_version(self) -> Optional[_builtins.str]:
         """
-        Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+        The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
         """
         return pulumi.get(self, "macos_version")
 
@@ -256,8 +285,38 @@ class GetClusterMaintainerResult(dict):
 
 
 @pulumi.output_type
+class GetClusterNetworkRangesRangeResult(dict):
+    def __init__(__self__, *,
+                 cidr_range: _builtins.str,
+                 kind: _builtins.str):
+        """
+        :param _builtins.str cidr_range: The range in CIDR notation.
+        :param _builtins.str kind: The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+        """
+        pulumi.set(__self__, "cidr_range", cidr_range)
+        pulumi.set(__self__, "kind", kind)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrRange")
+    def cidr_range(self) -> _builtins.str:
+        """
+        The range in CIDR notation.
+        """
+        return pulumi.get(self, "cidr_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> _builtins.str:
+        """
+        The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+        """
+        return pulumi.get(self, "kind")
+
+
+@pulumi.output_type
 class GetClustersClusterResult(dict):
     def __init__(__self__, *,
+                 agent_tracing_service_uuid: _builtins.str,
                  color: _builtins.str,
                  default_queue: 'outputs.GetClustersClusterDefaultQueueResult',
                  description: _builtins.str,
@@ -267,6 +326,7 @@ class GetClustersClusterResult(dict):
                  name: _builtins.str,
                  uuid: _builtins.str):
         """
+        :param _builtins.str agent_tracing_service_uuid: The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
         :param _builtins.str color: The color for the cluster.
         :param 'GetClustersClusterDefaultQueueArgs' default_queue: The default queue for the cluster.
         :param _builtins.str description: The description of the cluster.
@@ -276,6 +336,7 @@ class GetClustersClusterResult(dict):
         :param _builtins.str name: The name of the cluster.
         :param _builtins.str uuid: The UUID of the cluster.
         """
+        pulumi.set(__self__, "agent_tracing_service_uuid", agent_tracing_service_uuid)
         pulumi.set(__self__, "color", color)
         pulumi.set(__self__, "default_queue", default_queue)
         pulumi.set(__self__, "description", description)
@@ -284,6 +345,14 @@ class GetClustersClusterResult(dict):
         pulumi.set(__self__, "maintainers", maintainers)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter(name="agentTracingServiceUuid")
+    def agent_tracing_service_uuid(self) -> _builtins.str:
+        """
+        The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+        """
+        return pulumi.get(self, "agent_tracing_service_uuid")
 
     @_builtins.property
     @pulumi.getter

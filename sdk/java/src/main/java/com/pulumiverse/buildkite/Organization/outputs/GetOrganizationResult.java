@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetOrganizationResult {
     /**
-     * @return List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+     * @return List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `readOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
      * 
      */
     private List<String> allowedApiIpAddresses;
@@ -29,7 +29,7 @@ public final class GetOrganizationResult {
 
     private GetOrganizationResult() {}
     /**
-     * @return List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+     * @return List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `readOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
      * 
      */
     public List<String> allowedApiIpAddresses() {

@@ -23,8 +23,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "buildkite:Cluster/cluster:Cluster":
 		r = &Cluster{}
+	case "buildkite:Cluster/clusterAgentImage:ClusterAgentImage":
+		r = &ClusterAgentImage{}
 	case "buildkite:Cluster/clusterAgentToken:ClusterAgentToken":
 		r = &ClusterAgentToken{}
+	case "buildkite:Cluster/clusterCacheRegistry:ClusterCacheRegistry":
+		r = &ClusterCacheRegistry{}
 	case "buildkite:Cluster/clusterDefaultQueue:ClusterDefaultQueue":
 		r = &ClusterDefaultQueue{}
 	case "buildkite:Cluster/clusterMaintainer:ClusterMaintainer":
@@ -53,7 +57,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"buildkite",
+		"Cluster/clusterAgentImage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
 		"Cluster/clusterAgentToken",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Cluster/clusterCacheRegistry",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

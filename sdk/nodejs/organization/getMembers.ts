@@ -16,24 +16,50 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const members = buildkite.Organization.getMembers({});
+ * const members = buildkite.organization.getMembers({});
+ * // only the administrators that are in a given team
+ * const platformAdmins = buildkite.organization.getMembers({
+ *     team: "platform",
+ *     role: "ADMIN",
+ * });
  * ```
  */
-export function getMembers(opts?: pulumi.InvokeOptions): Promise<GetMembersResult> {
+export function getMembers(args?: GetMembersArgs, opts?: pulumi.InvokeOptions): Promise<GetMembersResult> {
+    args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("buildkite:Organization/getMembers:getMembers", {
+        "role": args.role,
+        "team": args.team,
     }, opts);
+}
+
+/**
+ * A collection of arguments for invoking getMembers.
+ */
+export interface GetMembersArgs {
+    /**
+     * Only return members with this organization role, either `MEMBER` or `ADMIN`.
+     */
+    role?: string;
+    /**
+     * Only return members of the team with this slug.
+     */
+    team?: string;
 }
 
 /**
  * A collection of values returned by getMembers.
  */
 export interface GetMembersResult {
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
     readonly members: outputs.Organization.GetMembersMember[];
+    /**
+     * Only return members with this organization role, either `MEMBER` or `ADMIN`.
+     */
+    readonly role?: string;
+    /**
+     * Only return members of the team with this slug.
+     */
+    readonly team?: string;
 }
 /**
  * Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
@@ -45,11 +71,33 @@ export interface GetMembersResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const members = buildkite.Organization.getMembers({});
+ * const members = buildkite.organization.getMembers({});
+ * // only the administrators that are in a given team
+ * const platformAdmins = buildkite.organization.getMembers({
+ *     team: "platform",
+ *     role: "ADMIN",
+ * });
  * ```
  */
-export function getMembersOutput(opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMembersResult> {
+export function getMembersOutput(args?: GetMembersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMembersResult> {
+    args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("buildkite:Organization/getMembers:getMembers", {
+        "role": args.role,
+        "team": args.team,
     }, opts);
+}
+
+/**
+ * A collection of arguments for invoking getMembers.
+ */
+export interface GetMembersOutputArgs {
+    /**
+     * Only return members with this organization role, either `MEMBER` or `ADMIN`.
+     */
+    role?: pulumi.Input<string | undefined>;
+    /**
+     * Only return members of the team with this slug.
+     */
+    team?: pulumi.Input<string | undefined>;
 }

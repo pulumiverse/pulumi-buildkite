@@ -44,16 +44,16 @@ import (
 //			}
 //			_, err = pipeline.NewPipeline(ctx, "apiv2_dev", &pipeline.PipelineArgs{
 //				Name:               pulumi.String("API v2"),
-//				Repository:         pulumi.String(pulumi.String(repository)),
-//				PipelineTemplateId: pulumi.String(pulumi.String(devTemplate.Id)),
+//				Repository:         pulumi.String(repository),
+//				PipelineTemplateId: pulumi.String(devTemplate.Id),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = pipeline.NewPipeline(ctx, "frontend", &pipeline.PipelineArgs{
 //				Name:               pulumi.String("Frontend"),
-//				Repository:         pulumi.String(pulumi.String(repository)),
-//				PipelineTemplateId: pulumi.String(pulumi.String(frontendTemplate.Id)),
+//				Repository:         pulumi.String(repository),
+//				PipelineTemplateId: pulumi.String(frontendTemplate.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -98,12 +98,8 @@ type LookupTemplateResult struct {
 }
 
 func LookupTemplateOutput(ctx *pulumi.Context, args LookupTemplateOutputArgs, opts ...pulumi.InvokeOption) LookupTemplateResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupTemplateResultOutput, error) {
-			args := v.(LookupTemplateArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("buildkite:Pipeline/getTemplate:getTemplate", args, LookupTemplateResultOutput{}, options).(LookupTemplateResultOutput), nil
-		}).(LookupTemplateResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Pipeline/getTemplate:getTemplate", args, LookupTemplateResultOutput{}, options).(LookupTemplateResultOutput)
 }
 
 // A collection of arguments for invoking getTemplate.

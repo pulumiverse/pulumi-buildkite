@@ -41,7 +41,13 @@ import * as utilities from "../utilities";
  * }
  *
  * ```sh
- * $ pulumi import buildkite:Team/team:Team everyone UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+ * $ pulumi import buildkite:Team/team:Team everyone VGVhbS0tLTdmOTdlZDZhLTQ4MjQtNDM2Yi04NWE0LTNlZDQ0YWRjY2IxMg==
+ * ```
+ *
+ * or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+ *
+ * ```sh
+ * $ pulumi import buildkite:Team/team:Team everyone everyone
  * ```
  */
 export class Team extends pulumi.CustomResource {
@@ -56,6 +62,17 @@ export class Team extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: TeamState, opts?: pulumi.CustomResourceOptions): Team {
         return new Team(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Team resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Team/team:Team", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -182,51 +199,51 @@ export interface TeamState {
     /**
      * The default role for new members of the team. This can be either `MEMBER` or `MAINTAINER`.
      */
-    defaultMemberRole?: pulumi.Input<string>;
+    defaultMemberRole?: pulumi.Input<string | undefined>;
     /**
      * Whether this is the default team for the organization.
      */
-    defaultTeam?: pulumi.Input<boolean>;
+    defaultTeam?: pulumi.Input<boolean | undefined>;
     /**
      * A description for the team. This is displayed in the Buildkite UI.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether members of the team can create Pipelines.
      */
-    membersCanCreatePipelines?: pulumi.Input<boolean>;
+    membersCanCreatePipelines?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can create registries.
      */
-    membersCanCreateRegistries?: pulumi.Input<boolean>;
+    membersCanCreateRegistries?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can create test suites.
      */
-    membersCanCreateSuites?: pulumi.Input<boolean>;
+    membersCanCreateSuites?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can destroy packages.
      */
-    membersCanDestroyPackages?: pulumi.Input<boolean>;
+    membersCanDestroyPackages?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can destroy registries.
      */
-    membersCanDestroyRegistries?: pulumi.Input<boolean>;
+    membersCanDestroyRegistries?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the team.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The privacy setting for the team. This can be either `VISIBLE` or `SECRET`.
      */
-    privacy?: pulumi.Input<string>;
+    privacy?: pulumi.Input<string | undefined>;
     /**
      * The generated slug for the team.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the team.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -244,31 +261,31 @@ export interface TeamArgs {
     /**
      * A description for the team. This is displayed in the Buildkite UI.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether members of the team can create Pipelines.
      */
-    membersCanCreatePipelines?: pulumi.Input<boolean>;
+    membersCanCreatePipelines?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can create registries.
      */
-    membersCanCreateRegistries?: pulumi.Input<boolean>;
+    membersCanCreateRegistries?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can create test suites.
      */
-    membersCanCreateSuites?: pulumi.Input<boolean>;
+    membersCanCreateSuites?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can destroy packages.
      */
-    membersCanDestroyPackages?: pulumi.Input<boolean>;
+    membersCanDestroyPackages?: pulumi.Input<boolean | undefined>;
     /**
      * Whether members of the team can destroy registries.
      */
-    membersCanDestroyRegistries?: pulumi.Input<boolean>;
+    membersCanDestroyRegistries?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the team.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The privacy setting for the team. This can be either `VISIBLE` or `SECRET`.
      */

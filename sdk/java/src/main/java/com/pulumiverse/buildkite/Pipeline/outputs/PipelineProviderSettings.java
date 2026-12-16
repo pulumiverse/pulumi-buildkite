@@ -38,6 +38,11 @@ public final class PipelineProviderSettings {
      */
     private @Nullable Boolean buildIssueCommentCreated;
     /**
+     * @return Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+     * 
+     */
+    private @Nullable Boolean buildIssues;
+    /**
      * @return Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
      * 
      */
@@ -52,6 +57,16 @@ public final class PipelineProviderSettings {
      * 
      */
     private @Nullable Boolean buildPullRequestConvertedToDraft;
+    /**
+     * @return Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    private @Nullable Boolean buildPullRequestDequeued;
+    /**
+     * @return Whether to create a build when a pull request is edited (i.e. its title or description).
+     * 
+     */
+    private @Nullable Boolean buildPullRequestEdited;
     /**
      * @return Whether to create builds for pull requests from third-party forks.
      * 
@@ -73,6 +88,16 @@ public final class PipelineProviderSettings {
      */
     private @Nullable Boolean buildPullRequestReadyForReview;
     /**
+     * @return Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    private @Nullable Boolean buildPullRequestReopened;
+    /**
+     * @return Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    private @Nullable Boolean buildPullRequestReviewCommentCreated;
+    /**
      * @return Whether to create a build when a pull request review is dismissed.
      * 
      */
@@ -87,6 +112,11 @@ public final class PipelineProviderSettings {
      * 
      */
     private @Nullable Boolean buildPullRequestReviewSubmitted;
+    /**
+     * @return Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    private @Nullable Boolean buildPullRequestStacks;
     /**
      * @return Whether to create builds for commits that are part of a pull request.
      * 
@@ -133,17 +163,22 @@ public final class PipelineProviderSettings {
      */
     private @Nullable Boolean filterEnabled;
     /**
+     * @return Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+     * 
+     */
+    private @Nullable Boolean githubWorkflowAccessTokensEnabled;
+    /**
      * @return Whether to prevent caching pull requests with the source branch matching the default branch.
      * 
      */
     private @Nullable Boolean ignoreDefaultBranchPullRequests;
     /**
-     * @return The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+     * @return The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
      * 
      */
     private @Nullable String issueCommentCommandWord;
     /**
-     * @return The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+     * @return How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
      * 
      */
     private @Nullable String issueCommentMatchMode;
@@ -152,6 +187,11 @@ public final class PipelineProviderSettings {
      * 
      */
     private @Nullable Boolean prefixPullRequestForkBranchNames;
+    /**
+     * @return Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+     * 
+     */
+    private @Nullable Boolean preventCustomStatusesFromUsingBuildkitePrefix;
     /**
      * @return The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
      * 
@@ -178,10 +218,25 @@ public final class PipelineProviderSettings {
      */
     private @Nullable Boolean pullRequestBranchFilterEnabled;
     /**
+     * @return The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+     * 
+     */
+    private @Nullable String reviewCommentCommandWord;
+    /**
+     * @return How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+     * 
+     */
+    private @Nullable String reviewCommentMatchMode;
+    /**
      * @return Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
      * 
      */
     private @Nullable Boolean separatePullRequestStatuses;
+    /**
+     * @return Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+     * 
+     */
+    private @Nullable Boolean skipBuildsForClosedPullRequests;
     /**
      * @return Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
      * 
@@ -252,6 +307,13 @@ public final class PipelineProviderSettings {
         return Optional.ofNullable(this.buildIssueCommentCreated);
     }
     /**
+     * @return Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+     * 
+     */
+    public Optional<Boolean> buildIssues() {
+        return Optional.ofNullable(this.buildIssues);
+    }
+    /**
      * @return Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
      * 
      */
@@ -271,6 +333,20 @@ public final class PipelineProviderSettings {
      */
     public Optional<Boolean> buildPullRequestConvertedToDraft() {
         return Optional.ofNullable(this.buildPullRequestConvertedToDraft);
+    }
+    /**
+     * @return Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Boolean> buildPullRequestDequeued() {
+        return Optional.ofNullable(this.buildPullRequestDequeued);
+    }
+    /**
+     * @return Whether to create a build when a pull request is edited (i.e. its title or description).
+     * 
+     */
+    public Optional<Boolean> buildPullRequestEdited() {
+        return Optional.ofNullable(this.buildPullRequestEdited);
     }
     /**
      * @return Whether to create builds for pull requests from third-party forks.
@@ -301,6 +377,20 @@ public final class PipelineProviderSettings {
         return Optional.ofNullable(this.buildPullRequestReadyForReview);
     }
     /**
+     * @return Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Boolean> buildPullRequestReopened() {
+        return Optional.ofNullable(this.buildPullRequestReopened);
+    }
+    /**
+     * @return Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Boolean> buildPullRequestReviewCommentCreated() {
+        return Optional.ofNullable(this.buildPullRequestReviewCommentCreated);
+    }
+    /**
      * @return Whether to create a build when a pull request review is dismissed.
      * 
      */
@@ -320,6 +410,13 @@ public final class PipelineProviderSettings {
      */
     public Optional<Boolean> buildPullRequestReviewSubmitted() {
         return Optional.ofNullable(this.buildPullRequestReviewSubmitted);
+    }
+    /**
+     * @return Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Boolean> buildPullRequestStacks() {
+        return Optional.ofNullable(this.buildPullRequestStacks);
     }
     /**
      * @return Whether to create builds for commits that are part of a pull request.
@@ -385,6 +482,13 @@ public final class PipelineProviderSettings {
         return Optional.ofNullable(this.filterEnabled);
     }
     /**
+     * @return Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+     * 
+     */
+    public Optional<Boolean> githubWorkflowAccessTokensEnabled() {
+        return Optional.ofNullable(this.githubWorkflowAccessTokensEnabled);
+    }
+    /**
      * @return Whether to prevent caching pull requests with the source branch matching the default branch.
      * 
      */
@@ -392,14 +496,14 @@ public final class PipelineProviderSettings {
         return Optional.ofNullable(this.ignoreDefaultBranchPullRequests);
     }
     /**
-     * @return The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+     * @return The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
      * 
      */
     public Optional<String> issueCommentCommandWord() {
         return Optional.ofNullable(this.issueCommentCommandWord);
     }
     /**
-     * @return The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+     * @return How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
      * 
      */
     public Optional<String> issueCommentMatchMode() {
@@ -411,6 +515,13 @@ public final class PipelineProviderSettings {
      */
     public Optional<Boolean> prefixPullRequestForkBranchNames() {
         return Optional.ofNullable(this.prefixPullRequestForkBranchNames);
+    }
+    /**
+     * @return Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+     * 
+     */
+    public Optional<Boolean> preventCustomStatusesFromUsingBuildkitePrefix() {
+        return Optional.ofNullable(this.preventCustomStatusesFromUsingBuildkitePrefix);
     }
     /**
      * @return The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
@@ -448,11 +559,32 @@ public final class PipelineProviderSettings {
         return Optional.ofNullable(this.pullRequestBranchFilterEnabled);
     }
     /**
+     * @return The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+     * 
+     */
+    public Optional<String> reviewCommentCommandWord() {
+        return Optional.ofNullable(this.reviewCommentCommandWord);
+    }
+    /**
+     * @return How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+     * 
+     */
+    public Optional<String> reviewCommentMatchMode() {
+        return Optional.ofNullable(this.reviewCommentMatchMode);
+    }
+    /**
      * @return Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
      * 
      */
     public Optional<Boolean> separatePullRequestStatuses() {
         return Optional.ofNullable(this.separatePullRequestStatuses);
+    }
+    /**
+     * @return Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+     * 
+     */
+    public Optional<Boolean> skipBuildsForClosedPullRequests() {
+        return Optional.ofNullable(this.skipBuildsForClosedPullRequests);
     }
     /**
      * @return Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
@@ -511,16 +643,22 @@ public final class PipelineProviderSettings {
         private @Nullable Boolean buildCreateEvent;
         private @Nullable Boolean buildDeploymentStatusCreated;
         private @Nullable Boolean buildIssueCommentCreated;
+        private @Nullable Boolean buildIssues;
         private @Nullable Boolean buildMergeGroupChecksRequested;
         private @Nullable Boolean buildPullRequestBaseBranchChanged;
         private @Nullable Boolean buildPullRequestConvertedToDraft;
+        private @Nullable Boolean buildPullRequestDequeued;
+        private @Nullable Boolean buildPullRequestEdited;
         private @Nullable Boolean buildPullRequestForks;
         private @Nullable Boolean buildPullRequestLabelsChanged;
         private @Nullable Boolean buildPullRequestMergeCommits;
         private @Nullable Boolean buildPullRequestReadyForReview;
+        private @Nullable Boolean buildPullRequestReopened;
+        private @Nullable Boolean buildPullRequestReviewCommentCreated;
         private @Nullable Boolean buildPullRequestReviewDismissed;
         private @Nullable Boolean buildPullRequestReviewRequested;
         private @Nullable Boolean buildPullRequestReviewSubmitted;
+        private @Nullable Boolean buildPullRequestStacks;
         private @Nullable Boolean buildPullRequests;
         private @Nullable Boolean buildReleaseCreated;
         private @Nullable Boolean buildReleasePublished;
@@ -530,16 +668,21 @@ public final class PipelineProviderSettings {
         private @Nullable Boolean cancelWhenMergeGroupDestroyed;
         private @Nullable String filterCondition;
         private @Nullable Boolean filterEnabled;
+        private @Nullable Boolean githubWorkflowAccessTokensEnabled;
         private @Nullable Boolean ignoreDefaultBranchPullRequests;
         private @Nullable String issueCommentCommandWord;
         private @Nullable String issueCommentMatchMode;
         private @Nullable Boolean prefixPullRequestForkBranchNames;
+        private @Nullable Boolean preventCustomStatusesFromUsingBuildkitePrefix;
         private @Nullable Boolean publishBlockedAsPending;
         private @Nullable Boolean publishCommitStatus;
         private @Nullable Boolean publishCommitStatusPerStep;
         private @Nullable String pullRequestBranchFilterConfiguration;
         private @Nullable Boolean pullRequestBranchFilterEnabled;
+        private @Nullable String reviewCommentCommandWord;
+        private @Nullable String reviewCommentMatchMode;
         private @Nullable Boolean separatePullRequestStatuses;
+        private @Nullable Boolean skipBuildsForClosedPullRequests;
         private @Nullable Boolean skipBuildsForExistingCommits;
         private @Nullable Boolean skipPullRequestBuildsForExistingCommits;
         private @Nullable String triggerMode;
@@ -553,16 +696,22 @@ public final class PipelineProviderSettings {
     	      this.buildCreateEvent = defaults.buildCreateEvent;
     	      this.buildDeploymentStatusCreated = defaults.buildDeploymentStatusCreated;
     	      this.buildIssueCommentCreated = defaults.buildIssueCommentCreated;
+    	      this.buildIssues = defaults.buildIssues;
     	      this.buildMergeGroupChecksRequested = defaults.buildMergeGroupChecksRequested;
     	      this.buildPullRequestBaseBranchChanged = defaults.buildPullRequestBaseBranchChanged;
     	      this.buildPullRequestConvertedToDraft = defaults.buildPullRequestConvertedToDraft;
+    	      this.buildPullRequestDequeued = defaults.buildPullRequestDequeued;
+    	      this.buildPullRequestEdited = defaults.buildPullRequestEdited;
     	      this.buildPullRequestForks = defaults.buildPullRequestForks;
     	      this.buildPullRequestLabelsChanged = defaults.buildPullRequestLabelsChanged;
     	      this.buildPullRequestMergeCommits = defaults.buildPullRequestMergeCommits;
     	      this.buildPullRequestReadyForReview = defaults.buildPullRequestReadyForReview;
+    	      this.buildPullRequestReopened = defaults.buildPullRequestReopened;
+    	      this.buildPullRequestReviewCommentCreated = defaults.buildPullRequestReviewCommentCreated;
     	      this.buildPullRequestReviewDismissed = defaults.buildPullRequestReviewDismissed;
     	      this.buildPullRequestReviewRequested = defaults.buildPullRequestReviewRequested;
     	      this.buildPullRequestReviewSubmitted = defaults.buildPullRequestReviewSubmitted;
+    	      this.buildPullRequestStacks = defaults.buildPullRequestStacks;
     	      this.buildPullRequests = defaults.buildPullRequests;
     	      this.buildReleaseCreated = defaults.buildReleaseCreated;
     	      this.buildReleasePublished = defaults.buildReleasePublished;
@@ -572,16 +721,21 @@ public final class PipelineProviderSettings {
     	      this.cancelWhenMergeGroupDestroyed = defaults.cancelWhenMergeGroupDestroyed;
     	      this.filterCondition = defaults.filterCondition;
     	      this.filterEnabled = defaults.filterEnabled;
+    	      this.githubWorkflowAccessTokensEnabled = defaults.githubWorkflowAccessTokensEnabled;
     	      this.ignoreDefaultBranchPullRequests = defaults.ignoreDefaultBranchPullRequests;
     	      this.issueCommentCommandWord = defaults.issueCommentCommandWord;
     	      this.issueCommentMatchMode = defaults.issueCommentMatchMode;
     	      this.prefixPullRequestForkBranchNames = defaults.prefixPullRequestForkBranchNames;
+    	      this.preventCustomStatusesFromUsingBuildkitePrefix = defaults.preventCustomStatusesFromUsingBuildkitePrefix;
     	      this.publishBlockedAsPending = defaults.publishBlockedAsPending;
     	      this.publishCommitStatus = defaults.publishCommitStatus;
     	      this.publishCommitStatusPerStep = defaults.publishCommitStatusPerStep;
     	      this.pullRequestBranchFilterConfiguration = defaults.pullRequestBranchFilterConfiguration;
     	      this.pullRequestBranchFilterEnabled = defaults.pullRequestBranchFilterEnabled;
+    	      this.reviewCommentCommandWord = defaults.reviewCommentCommandWord;
+    	      this.reviewCommentMatchMode = defaults.reviewCommentMatchMode;
     	      this.separatePullRequestStatuses = defaults.separatePullRequestStatuses;
+    	      this.skipBuildsForClosedPullRequests = defaults.skipBuildsForClosedPullRequests;
     	      this.skipBuildsForExistingCommits = defaults.skipBuildsForExistingCommits;
     	      this.skipPullRequestBuildsForExistingCommits = defaults.skipPullRequestBuildsForExistingCommits;
     	      this.triggerMode = defaults.triggerMode;
@@ -620,6 +774,12 @@ public final class PipelineProviderSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder buildIssues(@Nullable Boolean buildIssues) {
+
+            this.buildIssues = buildIssues;
+            return this;
+        }
+        @CustomType.Setter
         public Builder buildMergeGroupChecksRequested(@Nullable Boolean buildMergeGroupChecksRequested) {
 
             this.buildMergeGroupChecksRequested = buildMergeGroupChecksRequested;
@@ -635,6 +795,18 @@ public final class PipelineProviderSettings {
         public Builder buildPullRequestConvertedToDraft(@Nullable Boolean buildPullRequestConvertedToDraft) {
 
             this.buildPullRequestConvertedToDraft = buildPullRequestConvertedToDraft;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder buildPullRequestDequeued(@Nullable Boolean buildPullRequestDequeued) {
+
+            this.buildPullRequestDequeued = buildPullRequestDequeued;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder buildPullRequestEdited(@Nullable Boolean buildPullRequestEdited) {
+
+            this.buildPullRequestEdited = buildPullRequestEdited;
             return this;
         }
         @CustomType.Setter
@@ -662,6 +834,18 @@ public final class PipelineProviderSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder buildPullRequestReopened(@Nullable Boolean buildPullRequestReopened) {
+
+            this.buildPullRequestReopened = buildPullRequestReopened;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder buildPullRequestReviewCommentCreated(@Nullable Boolean buildPullRequestReviewCommentCreated) {
+
+            this.buildPullRequestReviewCommentCreated = buildPullRequestReviewCommentCreated;
+            return this;
+        }
+        @CustomType.Setter
         public Builder buildPullRequestReviewDismissed(@Nullable Boolean buildPullRequestReviewDismissed) {
 
             this.buildPullRequestReviewDismissed = buildPullRequestReviewDismissed;
@@ -677,6 +861,12 @@ public final class PipelineProviderSettings {
         public Builder buildPullRequestReviewSubmitted(@Nullable Boolean buildPullRequestReviewSubmitted) {
 
             this.buildPullRequestReviewSubmitted = buildPullRequestReviewSubmitted;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder buildPullRequestStacks(@Nullable Boolean buildPullRequestStacks) {
+
+            this.buildPullRequestStacks = buildPullRequestStacks;
             return this;
         }
         @CustomType.Setter
@@ -734,6 +924,12 @@ public final class PipelineProviderSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder githubWorkflowAccessTokensEnabled(@Nullable Boolean githubWorkflowAccessTokensEnabled) {
+
+            this.githubWorkflowAccessTokensEnabled = githubWorkflowAccessTokensEnabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder ignoreDefaultBranchPullRequests(@Nullable Boolean ignoreDefaultBranchPullRequests) {
 
             this.ignoreDefaultBranchPullRequests = ignoreDefaultBranchPullRequests;
@@ -755,6 +951,12 @@ public final class PipelineProviderSettings {
         public Builder prefixPullRequestForkBranchNames(@Nullable Boolean prefixPullRequestForkBranchNames) {
 
             this.prefixPullRequestForkBranchNames = prefixPullRequestForkBranchNames;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder preventCustomStatusesFromUsingBuildkitePrefix(@Nullable Boolean preventCustomStatusesFromUsingBuildkitePrefix) {
+
+            this.preventCustomStatusesFromUsingBuildkitePrefix = preventCustomStatusesFromUsingBuildkitePrefix;
             return this;
         }
         @CustomType.Setter
@@ -788,9 +990,27 @@ public final class PipelineProviderSettings {
             return this;
         }
         @CustomType.Setter
+        public Builder reviewCommentCommandWord(@Nullable String reviewCommentCommandWord) {
+
+            this.reviewCommentCommandWord = reviewCommentCommandWord;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder reviewCommentMatchMode(@Nullable String reviewCommentMatchMode) {
+
+            this.reviewCommentMatchMode = reviewCommentMatchMode;
+            return this;
+        }
+        @CustomType.Setter
         public Builder separatePullRequestStatuses(@Nullable Boolean separatePullRequestStatuses) {
 
             this.separatePullRequestStatuses = separatePullRequestStatuses;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder skipBuildsForClosedPullRequests(@Nullable Boolean skipBuildsForClosedPullRequests) {
+
+            this.skipBuildsForClosedPullRequests = skipBuildsForClosedPullRequests;
             return this;
         }
         @CustomType.Setter
@@ -830,16 +1050,22 @@ public final class PipelineProviderSettings {
             _resultValue.buildCreateEvent = buildCreateEvent;
             _resultValue.buildDeploymentStatusCreated = buildDeploymentStatusCreated;
             _resultValue.buildIssueCommentCreated = buildIssueCommentCreated;
+            _resultValue.buildIssues = buildIssues;
             _resultValue.buildMergeGroupChecksRequested = buildMergeGroupChecksRequested;
             _resultValue.buildPullRequestBaseBranchChanged = buildPullRequestBaseBranchChanged;
             _resultValue.buildPullRequestConvertedToDraft = buildPullRequestConvertedToDraft;
+            _resultValue.buildPullRequestDequeued = buildPullRequestDequeued;
+            _resultValue.buildPullRequestEdited = buildPullRequestEdited;
             _resultValue.buildPullRequestForks = buildPullRequestForks;
             _resultValue.buildPullRequestLabelsChanged = buildPullRequestLabelsChanged;
             _resultValue.buildPullRequestMergeCommits = buildPullRequestMergeCommits;
             _resultValue.buildPullRequestReadyForReview = buildPullRequestReadyForReview;
+            _resultValue.buildPullRequestReopened = buildPullRequestReopened;
+            _resultValue.buildPullRequestReviewCommentCreated = buildPullRequestReviewCommentCreated;
             _resultValue.buildPullRequestReviewDismissed = buildPullRequestReviewDismissed;
             _resultValue.buildPullRequestReviewRequested = buildPullRequestReviewRequested;
             _resultValue.buildPullRequestReviewSubmitted = buildPullRequestReviewSubmitted;
+            _resultValue.buildPullRequestStacks = buildPullRequestStacks;
             _resultValue.buildPullRequests = buildPullRequests;
             _resultValue.buildReleaseCreated = buildReleaseCreated;
             _resultValue.buildReleasePublished = buildReleasePublished;
@@ -849,16 +1075,21 @@ public final class PipelineProviderSettings {
             _resultValue.cancelWhenMergeGroupDestroyed = cancelWhenMergeGroupDestroyed;
             _resultValue.filterCondition = filterCondition;
             _resultValue.filterEnabled = filterEnabled;
+            _resultValue.githubWorkflowAccessTokensEnabled = githubWorkflowAccessTokensEnabled;
             _resultValue.ignoreDefaultBranchPullRequests = ignoreDefaultBranchPullRequests;
             _resultValue.issueCommentCommandWord = issueCommentCommandWord;
             _resultValue.issueCommentMatchMode = issueCommentMatchMode;
             _resultValue.prefixPullRequestForkBranchNames = prefixPullRequestForkBranchNames;
+            _resultValue.preventCustomStatusesFromUsingBuildkitePrefix = preventCustomStatusesFromUsingBuildkitePrefix;
             _resultValue.publishBlockedAsPending = publishBlockedAsPending;
             _resultValue.publishCommitStatus = publishCommitStatus;
             _resultValue.publishCommitStatusPerStep = publishCommitStatusPerStep;
             _resultValue.pullRequestBranchFilterConfiguration = pullRequestBranchFilterConfiguration;
             _resultValue.pullRequestBranchFilterEnabled = pullRequestBranchFilterEnabled;
+            _resultValue.reviewCommentCommandWord = reviewCommentCommandWord;
+            _resultValue.reviewCommentMatchMode = reviewCommentMatchMode;
             _resultValue.separatePullRequestStatuses = separatePullRequestStatuses;
+            _resultValue.skipBuildsForClosedPullRequests = skipBuildsForClosedPullRequests;
             _resultValue.skipBuildsForExistingCommits = skipBuildsForExistingCommits;
             _resultValue.skipPullRequestBuildsForExistingCommits = skipPullRequestBuildsForExistingCommits;
             _resultValue.triggerMode = triggerMode;

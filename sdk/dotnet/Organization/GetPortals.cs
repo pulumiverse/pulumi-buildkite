@@ -29,8 +29,9 @@ namespace Pulumiverse.Buildkite.Organization
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["userInvokablePortals"] = .Where(portal =&gt; portal.UserInvokable).Select(portal =&gt; 
-        ///         {
+        ///         ["userInvokablePortals"] = .Where(portal =&gt; {
+        ///             return portal.UserInvokable;
+        ///         }).Select(portal =&gt; {
         ///             return portal.Name;
         ///         }).ToList(),
         ///     };
@@ -57,8 +58,9 @@ namespace Pulumiverse.Buildkite.Organization
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["userInvokablePortals"] = .Where(portal =&gt; portal.UserInvokable).Select(portal =&gt; 
-        ///         {
+        ///         ["userInvokablePortals"] = .Where(portal =&gt; {
+        ///             return portal.UserInvokable;
+        ///         }).Select(portal =&gt; {
         ///             return portal.Name;
         ///         }).ToList(),
         ///     };
@@ -85,8 +87,9 @@ namespace Pulumiverse.Buildkite.Organization
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["userInvokablePortals"] = .Where(portal =&gt; portal.UserInvokable).Select(portal =&gt; 
-        ///         {
+        ///         ["userInvokablePortals"] = .Where(portal =&gt; {
+        ///             return portal.UserInvokable;
+        ///         }).Select(portal =&gt; {
         ///             return portal.Name;
         ///         }).ToList(),
         ///     };
@@ -101,19 +104,11 @@ namespace Pulumiverse.Buildkite.Organization
     [OutputType]
     public sealed class GetPortalsResult
     {
-        /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
         public readonly ImmutableArray<Outputs.GetPortalsPortalResult> Portals;
 
         [OutputConstructor]
-        private GetPortalsResult(
-            string id,
-
-            ImmutableArray<Outputs.GetPortalsPortalResult> portals)
+        private GetPortalsResult(ImmutableArray<Outputs.GetPortalsPortalResult> portals)
         {
-            Id = id;
             Portals = portals;
         }
     }

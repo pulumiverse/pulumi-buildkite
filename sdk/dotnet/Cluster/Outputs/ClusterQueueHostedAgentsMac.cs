@@ -15,7 +15,7 @@ namespace Pulumiverse.Buildkite.Cluster.Outputs
     public sealed class ClusterQueueHostedAgentsMac
     {
         /// <summary>
-        /// Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+        /// The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
         /// </summary>
         public readonly string? MacosVersion;
         /// <summary>

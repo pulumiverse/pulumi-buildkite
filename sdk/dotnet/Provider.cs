@@ -20,7 +20,7 @@ namespace Pulumiverse.Buildkite
     public partial class Provider : global::Pulumi.ProviderResource
     {
         /// <summary>
-        /// API token with GraphQL access and `WritePipelines`, `ReadPipelines` and `WriteSuites` REST API scopes. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
+        /// API token with GraphQL access and `WritePipelines`, `ReadPipelines`, `WriteSuites`, `ReadNotificationServices`, `WriteNotificationServices`, `ReadOrganizationSettings`, `WriteOrganizationSettings`, `ReadClusters`, and `WriteClusters` REST API scopes. The `buildkite.Organization.Organization` resource and data source both read the organization API settings endpoint, so both need `ReadOrganizationSettings`; only the resource needs `WriteOrganizationSettings`. The `buildkite.Cluster.ClusterAgentImage` resource needs both `ReadClusters` and `WriteClusters`; its data source needs only `ReadClusters`. Both require permission to manage the cluster. The `buildkite.Organization.WorkloadIdentity` resource needs `ReadWorkloadIdentities`, `WriteWorkloadIdentities`, and `DeleteWorkloadIdentities`, and an organization administrator's token. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=read_notification_services&amp;scopes[]=write_notification_services&amp;scopes[]=read_organization_settings&amp;scopes[]=write_organization_settings&amp;scopes[]=read_clusters&amp;scopes[]=write_clusters&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
         /// </summary>
         [Output("apiToken")]
         public Output<string?> ApiToken { get; private set; } = null!;
@@ -86,7 +86,7 @@ namespace Pulumiverse.Buildkite
         private Input<string>? _apiToken;
 
         /// <summary>
-        /// API token with GraphQL access and `WritePipelines`, `ReadPipelines` and `WriteSuites` REST API scopes. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
+        /// API token with GraphQL access and `WritePipelines`, `ReadPipelines`, `WriteSuites`, `ReadNotificationServices`, `WriteNotificationServices`, `ReadOrganizationSettings`, `WriteOrganizationSettings`, `ReadClusters`, and `WriteClusters` REST API scopes. The `buildkite.Organization.Organization` resource and data source both read the organization API settings endpoint, so both need `ReadOrganizationSettings`; only the resource needs `WriteOrganizationSettings`. The `buildkite.Cluster.ClusterAgentImage` resource needs both `ReadClusters` and `WriteClusters`; its data source needs only `ReadClusters`. Both require permission to manage the cluster. The `buildkite.Organization.WorkloadIdentity` resource needs `ReadWorkloadIdentities`, `WriteWorkloadIdentities`, and `DeleteWorkloadIdentities`, and an organization administrator's token. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=read_notification_services&amp;scopes[]=write_notification_services&amp;scopes[]=read_organization_settings&amp;scopes[]=write_organization_settings&amp;scopes[]=read_clusters&amp;scopes[]=write_clusters&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
         /// </summary>
         public Input<string>? ApiToken
         {
@@ -111,7 +111,7 @@ namespace Pulumiverse.Buildkite
         public Input<string>? GraphqlUrl { get; set; }
 
         /// <summary>
-        /// Maximum number of retry attempts for retryable HTTP requests. Defaults to 10.
+        /// Maximum number of retry attempts for retryable HTTP requests. Defaults to 10. The waits between attempts count against the applicable `Timeouts` value, so raising this alone does not necessarily produce more attempts.
         /// </summary>
         [Input("maxRetries", json: true)]
         public Input<int>? MaxRetries { get; set; }
@@ -128,6 +128,9 @@ namespace Pulumiverse.Buildkite
         [Input("restUrl")]
         public Input<string>? RestUrl { get; set; }
 
+        /// <summary>
+        /// Time limits for each kind of operation. Each defaults to 3 minutes when unset. A value of `"0s"` or a negative duration is treated as unset, so the default applies.
+        /// </summary>
         [Input("timeouts", json: true)]
         public Input<Inputs.ProviderTimeoutsArgs>? Timeouts { get; set; }
 

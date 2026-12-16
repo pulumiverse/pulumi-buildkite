@@ -9,6 +9,8 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import com.pulumiverse.buildkite.Organization.OrganizationArgs;
 import com.pulumiverse.buildkite.Organization.inputs.OrganizationState;
+import com.pulumiverse.buildkite.Organization.outputs.OrganizationAllowedApiIpEntry;
+import com.pulumiverse.buildkite.Organization.outputs.OrganizationAllowedBrowserIpEntry;
 import com.pulumiverse.buildkite.Utilities;
 import java.lang.Boolean;
 import java.lang.String;
@@ -20,6 +22,10 @@ import javax.annotation.Nullable;
  * This resource allows you to manage the settings for an organization.
  * 
  * The user of your API token must be an organization administrator to manage organization settings.
+ * Settings other than `enforce2fa` are managed through the organization API and browser settings
+ * endpoints. The resource reads API settings on every apply, so the token needs the
+ * `readOrganizationSettings` scope whatever the configuration sets, and
+ * `writeOrganizationSettings` to change any of those attributes.
  * 
  * ## Example Usage
  * 
@@ -30,10 +36,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Organization.Organization;
- * import com.pulumi.buildkite.Organization.OrganizationArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Organization.Organization;
+ * import com.pulumiverse.buildkite.Organization.OrganizationArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -49,6 +55,8 @@ import javax.annotation.Nullable;
  *         var settings = new Organization("settings", OrganizationArgs.builder()
  *             .allowedApiIpAddresses("1.1.1.1/32")
  *             .enforce2fa(true)
+ *             .restrictUserApiTokenCreation(true)
+ *             .revokeInactiveTokensAfter("DAYS_90")
  *             .build());
  * 
  *     }
@@ -83,6 +91,34 @@ public class Organization extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.allowedApiIpAddresses);
     }
     /**
+     * An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+     * 
+     */
+    @Export(name="allowedApiIpEntries", refs={List.class,OrganizationAllowedApiIpEntry.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<OrganizationAllowedApiIpEntry>> allowedApiIpEntries;
+
+    /**
+     * @return An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+     * 
+     */
+    public Output<Optional<List<OrganizationAllowedApiIpEntry>>> allowedApiIpEntries() {
+        return Codegen.optional(this.allowedApiIpEntries);
+    }
+    /**
+     * An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller&#39;s IP need not be in this list, but the independent API policy still applies.
+     * 
+     */
+    @Export(name="allowedBrowserIpEntries", refs={List.class,OrganizationAllowedBrowserIpEntry.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<OrganizationAllowedBrowserIpEntry>> allowedBrowserIpEntries;
+
+    /**
+     * @return An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller&#39;s IP need not be in this list, but the independent API policy still applies.
+     * 
+     */
+    public Output<Optional<List<OrganizationAllowedBrowserIpEntry>>> allowedBrowserIpEntries() {
+        return Codegen.optional(this.allowedBrowserIpEntries);
+    }
+    /**
      * Sets whether the organization requires two-factor authentication for all members.
      * 
      */
@@ -95,6 +131,34 @@ public class Organization extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> enforce2fa() {
         return this.enforce2fa;
+    }
+    /**
+     * Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+     * 
+     */
+    @Export(name="restrictUserApiTokenCreation", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> restrictUserApiTokenCreation;
+
+    /**
+     * @return Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+     * 
+     */
+    public Output<Boolean> restrictUserApiTokenCreation() {
+        return this.restrictUserApiTokenCreation;
+    }
+    /**
+     * The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization&#39;s plan.
+     * 
+     */
+    @Export(name="revokeInactiveTokensAfter", refs={String.class}, tree="[0]")
+    private Output<String> revokeInactiveTokensAfter;
+
+    /**
+     * @return The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization&#39;s plan.
+     * 
+     */
+    public Output<String> revokeInactiveTokensAfter() {
+        return this.revokeInactiveTokensAfter;
     }
     /**
      * The UUID of the organization.

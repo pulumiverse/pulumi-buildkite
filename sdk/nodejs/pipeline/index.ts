@@ -10,6 +10,11 @@ export const getPipeline: typeof import("./getPipeline").getPipeline = null as a
 export const getPipelineOutput: typeof import("./getPipeline").getPipelineOutput = null as any;
 utilities.lazyLoad(exports, ["getPipeline","getPipelineOutput"], () => require("./getPipeline"));
 
+export { GetPipelinesArgs, GetPipelinesResult, GetPipelinesOutputArgs } from "./getPipelines";
+export const getPipelines: typeof import("./getPipelines").getPipelines = null as any;
+export const getPipelinesOutput: typeof import("./getPipelines").getPipelinesOutput = null as any;
+utilities.lazyLoad(exports, ["getPipelines","getPipelinesOutput"], () => require("./getPipelines"));
+
 export { GetSignedStepsArgs, GetSignedStepsResult, GetSignedStepsOutputArgs } from "./getSignedSteps";
 export const getSignedSteps: typeof import("./getSignedSteps").getSignedSteps = null as any;
 export const getSignedStepsOutput: typeof import("./getSignedSteps").getSignedStepsOutput = null as any;
@@ -45,6 +50,11 @@ export type Webhook = import("./webhook").Webhook;
 export const Webhook: typeof import("./webhook").Webhook = null as any;
 utilities.lazyLoad(exports, ["Webhook"], () => require("./webhook"));
 
+export { WebhookTriggerArgs, WebhookTriggerState } from "./webhookTrigger";
+export type WebhookTrigger = import("./webhookTrigger").WebhookTrigger;
+export const WebhookTrigger: typeof import("./webhookTrigger").WebhookTrigger = null as any;
+utilities.lazyLoad(exports, ["WebhookTrigger"], () => require("./webhookTrigger"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -60,6 +70,8 @@ const _module = {
                 return new Template(name, <any>undefined, { urn })
             case "buildkite:Pipeline/webhook:Webhook":
                 return new Webhook(name, <any>undefined, { urn })
+            case "buildkite:Pipeline/webhookTrigger:WebhookTrigger":
+                return new WebhookTrigger(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -70,3 +82,4 @@ pulumi.runtime.registerResourceModule("buildkite", "Pipeline/schedule", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Pipeline/team", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Pipeline/template", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Pipeline/webhook", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Pipeline/webhookTrigger", _module)

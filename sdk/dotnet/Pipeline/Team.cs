@@ -67,7 +67,13 @@ namespace Pulumiverse.Buildkite.Pipeline
     /// }
     /// 
     /// ```sh
-    /// $ pulumi import buildkite:Pipeline/team:Team guests VGVhbS0tLWU1YjQyMDQyLTUzN2QtNDZjNi04MjY0LTliZjFkMzkyYjZkNQ==
+    /// $ pulumi import buildkite:Pipeline/team:Team guests VGVhbVBpcGVsaW5lLS0tMmQ5ZmRjYjctMjJjYS00ZDU3LTkwMWMtYmI3NzY1MmM5ZTk2
+    /// ```
+    /// 
+    /// or using the pipeline slug and the team slug (slugs can change; the GraphQL ID is the stable identifier)
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Pipeline/team:Team guests my-pipeline/guests
     /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Pipeline/team:Team")]

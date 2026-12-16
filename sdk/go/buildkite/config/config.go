@@ -11,7 +11,7 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-// API token with GraphQL access and `writePipelines`, `readPipelines` and `writeSuites` REST API scopes. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&scopes[]=write_pipelines&scopes[]=write_suites&scopes[]=read_pipelines&scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
+// API token with GraphQL access and `writePipelines`, `readPipelines`, `writeSuites`, `readNotificationServices`, `writeNotificationServices`, `readOrganizationSettings`, `writeOrganizationSettings`, `readClusters`, and `writeClusters` REST API scopes. The `Organization.Organization` resource and data source both read the organization API settings endpoint, so both need `readOrganizationSettings`; only the resource needs `writeOrganizationSettings`. The `Cluster.ClusterAgentImage` resource needs both `readClusters` and `writeClusters`; its data source needs only `readClusters`. Both require permission to manage the cluster. The `Organization.WorkloadIdentity` resource needs `readWorkloadIdentities`, `writeWorkloadIdentities`, and `deleteWorkloadIdentities`, and an organization administrator's token. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&scopes[]=write_pipelines&scopes[]=write_suites&scopes[]=read_pipelines&scopes[]=read_notification_services&scopes[]=write_notification_services&scopes[]=read_organization_settings&scopes[]=write_organization_settings&scopes[]=read_clusters&scopes[]=write_clusters&scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
 func GetApiToken(ctx *pulumi.Context) string {
 	return config.Get(ctx, "buildkite:apiToken")
 }
@@ -26,7 +26,7 @@ func GetGraphqlUrl(ctx *pulumi.Context) string {
 	return config.Get(ctx, "buildkite:graphqlUrl")
 }
 
-// Maximum number of retry attempts for retryable HTTP requests. Defaults to 10.
+// Maximum number of retry attempts for retryable HTTP requests. Defaults to 10. The waits between attempts count against the applicable `timeouts` value, so raising this alone does not necessarily produce more attempts.
 func GetMaxRetries(ctx *pulumi.Context) int {
 	return config.GetInt(ctx, "buildkite:maxRetries")
 }
@@ -40,6 +40,8 @@ func GetOrganization(ctx *pulumi.Context) string {
 func GetRestUrl(ctx *pulumi.Context) string {
 	return config.Get(ctx, "buildkite:restUrl")
 }
+
+// Time limits for each kind of operation. Each defaults to 3 minutes when unset. A value of `"0s"` or a negative duration is treated as unset, so the default applies.
 func GetTimeouts(ctx *pulumi.Context) string {
 	return config.Get(ctx, "buildkite:timeouts")
 }

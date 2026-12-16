@@ -31,10 +31,10 @@ public final class TestSuiteFunctions {
      * import com.pulumi.buildkite.TestSuite.inputs.GetTestSuiteArgs;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import com.pulumi.buildkite.TestSuite.Team;
-     * import com.pulumi.buildkite.TestSuite.TeamArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.TestSuite.Team;
+     * import com.pulumiverse.buildkite.TestSuite.TeamArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -55,8 +55,8 @@ public final class TestSuiteFunctions {
      *             .build());
      * 
      *         var everyone = new Team("everyone", TeamArgs.builder()
+     *             .testSuiteId(application.id())
      *             .teamId(team.id())
-     *             .suiteId(application.id())
      *             .accessLevel("MANAGE_AND_READ")
      *             .build());
      * 
@@ -85,10 +85,10 @@ public final class TestSuiteFunctions {
      * import com.pulumi.buildkite.TestSuite.inputs.GetTestSuiteArgs;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import com.pulumi.buildkite.TestSuite.Team;
-     * import com.pulumi.buildkite.TestSuite.TeamArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.TestSuite.Team;
+     * import com.pulumiverse.buildkite.TestSuite.TeamArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -109,8 +109,8 @@ public final class TestSuiteFunctions {
      *             .build());
      * 
      *         var everyone = new Team("everyone", TeamArgs.builder()
+     *             .testSuiteId(application.id())
      *             .teamId(team.id())
-     *             .suiteId(application.id())
      *             .accessLevel("MANAGE_AND_READ")
      *             .build());
      * 
@@ -139,10 +139,10 @@ public final class TestSuiteFunctions {
      * import com.pulumi.buildkite.TestSuite.inputs.GetTestSuiteArgs;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import com.pulumi.buildkite.TestSuite.Team;
-     * import com.pulumi.buildkite.TestSuite.TeamArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.TestSuite.Team;
+     * import com.pulumiverse.buildkite.TestSuite.TeamArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -163,8 +163,8 @@ public final class TestSuiteFunctions {
      *             .build());
      * 
      *         var everyone = new Team("everyone", TeamArgs.builder()
+     *             .testSuiteId(application.id())
      *             .teamId(team.id())
-     *             .suiteId(application.id())
      *             .accessLevel("MANAGE_AND_READ")
      *             .build());
      * 
@@ -193,10 +193,10 @@ public final class TestSuiteFunctions {
      * import com.pulumi.buildkite.TestSuite.inputs.GetTestSuiteArgs;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import com.pulumi.buildkite.TestSuite.Team;
-     * import com.pulumi.buildkite.TestSuite.TeamArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.TestSuite.Team;
+     * import com.pulumiverse.buildkite.TestSuite.TeamArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -217,8 +217,8 @@ public final class TestSuiteFunctions {
      *             .build());
      * 
      *         var everyone = new Team("everyone", TeamArgs.builder()
+     *             .testSuiteId(application.id())
      *             .teamId(team.id())
-     *             .suiteId(application.id())
      *             .accessLevel("MANAGE_AND_READ")
      *             .build());
      * 
@@ -247,10 +247,10 @@ public final class TestSuiteFunctions {
      * import com.pulumi.buildkite.TestSuite.inputs.GetTestSuiteArgs;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import com.pulumi.buildkite.TestSuite.Team;
-     * import com.pulumi.buildkite.TestSuite.TeamArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.TestSuite.Team;
+     * import com.pulumiverse.buildkite.TestSuite.TeamArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -271,8 +271,8 @@ public final class TestSuiteFunctions {
      *             .build());
      * 
      *         var everyone = new Team("everyone", TeamArgs.builder()
+     *             .testSuiteId(application.id())
      *             .teamId(team.id())
-     *             .suiteId(application.id())
      *             .accessLevel("MANAGE_AND_READ")
      *             .build());
      * 

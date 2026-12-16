@@ -21,10 +21,6 @@ export function getClusters(opts?: pulumi.InvokeOptions): Promise<GetClustersRes
  */
 export interface GetClustersResult {
     readonly clusters: outputs.Cluster.GetClustersCluster[];
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
 }
 /**
  * Use this data source to retrieve clusters of an organization. You can find out more about clusters in the Buildkite

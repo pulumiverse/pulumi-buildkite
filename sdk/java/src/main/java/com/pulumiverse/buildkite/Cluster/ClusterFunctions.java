@@ -9,8 +9,14 @@ import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.resources.InvokeArgs;
+import com.pulumiverse.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+import com.pulumiverse.buildkite.Cluster.inputs.GetClusterAgentImagePlainArgs;
 import com.pulumiverse.buildkite.Cluster.inputs.GetClusterArgs;
+import com.pulumiverse.buildkite.Cluster.inputs.GetClusterNetworkRangesArgs;
+import com.pulumiverse.buildkite.Cluster.inputs.GetClusterNetworkRangesPlainArgs;
 import com.pulumiverse.buildkite.Cluster.inputs.GetClusterPlainArgs;
+import com.pulumiverse.buildkite.Cluster.outputs.GetClusterAgentImageResult;
+import com.pulumiverse.buildkite.Cluster.outputs.GetClusterNetworkRangesResult;
 import com.pulumiverse.buildkite.Cluster.outputs.GetClusterResult;
 import com.pulumiverse.buildkite.Cluster.outputs.GetClustersResult;
 import com.pulumiverse.buildkite.Utilities;
@@ -31,10 +37,10 @@ public final class ClusterFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Cluster.ClusterFunctions;
      * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -81,10 +87,10 @@ public final class ClusterFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Cluster.ClusterFunctions;
      * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -131,10 +137,10 @@ public final class ClusterFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Cluster.ClusterFunctions;
      * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -181,10 +187,10 @@ public final class ClusterFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Cluster.ClusterFunctions;
      * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -231,10 +237,10 @@ public final class ClusterFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Cluster.ClusterFunctions;
      * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -266,6 +272,471 @@ public final class ClusterFunctions {
      */
     public static CompletableFuture<GetClusterResult> getClusterPlain(GetClusterPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("buildkite:Cluster/getCluster:getCluster", TypeShape.of(GetClusterResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a custom agent image for Linux hosted agents by its ID or exact
+     * name within a cluster. Configure exactly one of `id` or `name`, alongside `clusterId`.
+     * 
+     * The API token requires the `readClusters` scope, and its user must have permission to
+     * manage the cluster. Read access to the cluster alone is not sufficient.
+     * 
+     * This data source reports the current build status without waiting for the image to finish
+     * building. Only use `imageRef` for a hosted queue when the image status is `READY`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Cluster.ClusterFunctions;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var hosted = ClusterFunctions.getCluster(GetClusterArgs.builder()
+     *             .name("Hosted agents")
+     *             .build());
+     * 
+     *         // Look up an existing custom image by its exact name within the cluster.
+     *         final var byName = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .name("ruby")
+     *             .build());
+     * 
+     *         // Alternatively, look up an image by its ID from the agent-images REST API.
+     *         // Configure either id or name, not both.
+     *         final var byId = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .id("snb5nqcik8ge2")
+     *             .build());
+     * 
+     *         // Use an image that has finished building (status = READY).
+     *         var ruby = new ClusterQueue("ruby", ClusterQueueArgs.builder()
+     *             .clusterId(hosted.id())
+     *             .key("ruby")
+     *             .hostedAgents(ClusterQueueHostedAgentsArgs.builder()
+     *                 .instanceShape("LINUX_AMD64_2X4")
+     *                 .linux(ClusterQueueHostedAgentsLinuxArgs.builder()
+     *                     .agentImageRef(byName.imageRef())
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClusterAgentImageResult> getClusterAgentImage(GetClusterAgentImageArgs args) {
+        return getClusterAgentImage(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve a custom agent image for Linux hosted agents by its ID or exact
+     * name within a cluster. Configure exactly one of `id` or `name`, alongside `clusterId`.
+     * 
+     * The API token requires the `readClusters` scope, and its user must have permission to
+     * manage the cluster. Read access to the cluster alone is not sufficient.
+     * 
+     * This data source reports the current build status without waiting for the image to finish
+     * building. Only use `imageRef` for a hosted queue when the image status is `READY`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Cluster.ClusterFunctions;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var hosted = ClusterFunctions.getCluster(GetClusterArgs.builder()
+     *             .name("Hosted agents")
+     *             .build());
+     * 
+     *         // Look up an existing custom image by its exact name within the cluster.
+     *         final var byName = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .name("ruby")
+     *             .build());
+     * 
+     *         // Alternatively, look up an image by its ID from the agent-images REST API.
+     *         // Configure either id or name, not both.
+     *         final var byId = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .id("snb5nqcik8ge2")
+     *             .build());
+     * 
+     *         // Use an image that has finished building (status = READY).
+     *         var ruby = new ClusterQueue("ruby", ClusterQueueArgs.builder()
+     *             .clusterId(hosted.id())
+     *             .key("ruby")
+     *             .hostedAgents(ClusterQueueHostedAgentsArgs.builder()
+     *                 .instanceShape("LINUX_AMD64_2X4")
+     *                 .linux(ClusterQueueHostedAgentsLinuxArgs.builder()
+     *                     .agentImageRef(byName.imageRef())
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClusterAgentImageResult> getClusterAgentImagePlain(GetClusterAgentImagePlainArgs args) {
+        return getClusterAgentImagePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve a custom agent image for Linux hosted agents by its ID or exact
+     * name within a cluster. Configure exactly one of `id` or `name`, alongside `clusterId`.
+     * 
+     * The API token requires the `readClusters` scope, and its user must have permission to
+     * manage the cluster. Read access to the cluster alone is not sufficient.
+     * 
+     * This data source reports the current build status without waiting for the image to finish
+     * building. Only use `imageRef` for a hosted queue when the image status is `READY`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Cluster.ClusterFunctions;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var hosted = ClusterFunctions.getCluster(GetClusterArgs.builder()
+     *             .name("Hosted agents")
+     *             .build());
+     * 
+     *         // Look up an existing custom image by its exact name within the cluster.
+     *         final var byName = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .name("ruby")
+     *             .build());
+     * 
+     *         // Alternatively, look up an image by its ID from the agent-images REST API.
+     *         // Configure either id or name, not both.
+     *         final var byId = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .id("snb5nqcik8ge2")
+     *             .build());
+     * 
+     *         // Use an image that has finished building (status = READY).
+     *         var ruby = new ClusterQueue("ruby", ClusterQueueArgs.builder()
+     *             .clusterId(hosted.id())
+     *             .key("ruby")
+     *             .hostedAgents(ClusterQueueHostedAgentsArgs.builder()
+     *                 .instanceShape("LINUX_AMD64_2X4")
+     *                 .linux(ClusterQueueHostedAgentsLinuxArgs.builder()
+     *                     .agentImageRef(byName.imageRef())
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClusterAgentImageResult> getClusterAgentImage(GetClusterAgentImageArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Cluster/getClusterAgentImage:getClusterAgentImage", TypeShape.of(GetClusterAgentImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a custom agent image for Linux hosted agents by its ID or exact
+     * name within a cluster. Configure exactly one of `id` or `name`, alongside `clusterId`.
+     * 
+     * The API token requires the `readClusters` scope, and its user must have permission to
+     * manage the cluster. Read access to the cluster alone is not sufficient.
+     * 
+     * This data source reports the current build status without waiting for the image to finish
+     * building. Only use `imageRef` for a hosted queue when the image status is `READY`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Cluster.ClusterFunctions;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var hosted = ClusterFunctions.getCluster(GetClusterArgs.builder()
+     *             .name("Hosted agents")
+     *             .build());
+     * 
+     *         // Look up an existing custom image by its exact name within the cluster.
+     *         final var byName = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .name("ruby")
+     *             .build());
+     * 
+     *         // Alternatively, look up an image by its ID from the agent-images REST API.
+     *         // Configure either id or name, not both.
+     *         final var byId = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .id("snb5nqcik8ge2")
+     *             .build());
+     * 
+     *         // Use an image that has finished building (status = READY).
+     *         var ruby = new ClusterQueue("ruby", ClusterQueueArgs.builder()
+     *             .clusterId(hosted.id())
+     *             .key("ruby")
+     *             .hostedAgents(ClusterQueueHostedAgentsArgs.builder()
+     *                 .instanceShape("LINUX_AMD64_2X4")
+     *                 .linux(ClusterQueueHostedAgentsLinuxArgs.builder()
+     *                     .agentImageRef(byName.imageRef())
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetClusterAgentImageResult> getClusterAgentImage(GetClusterAgentImageArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Cluster/getClusterAgentImage:getClusterAgentImage", TypeShape.of(GetClusterAgentImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve a custom agent image for Linux hosted agents by its ID or exact
+     * name within a cluster. Configure exactly one of `id` or `name`, alongside `clusterId`.
+     * 
+     * The API token requires the `readClusters` scope, and its user must have permission to
+     * manage the cluster. Read access to the cluster alone is not sufficient.
+     * 
+     * This data source reports the current build status without waiting for the image to finish
+     * building. Only use `imageRef` for a hosted queue when the image status is `READY`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Cluster.ClusterFunctions;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.GetClusterAgentImageArgs;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+     * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
+     * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var hosted = ClusterFunctions.getCluster(GetClusterArgs.builder()
+     *             .name("Hosted agents")
+     *             .build());
+     * 
+     *         // Look up an existing custom image by its exact name within the cluster.
+     *         final var byName = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .name("ruby")
+     *             .build());
+     * 
+     *         // Alternatively, look up an image by its ID from the agent-images REST API.
+     *         // Configure either id or name, not both.
+     *         final var byId = ClusterFunctions.getClusterAgentImage(GetClusterAgentImageArgs.builder()
+     *             .clusterId(hosted.uuid())
+     *             .id("snb5nqcik8ge2")
+     *             .build());
+     * 
+     *         // Use an image that has finished building (status = READY).
+     *         var ruby = new ClusterQueue("ruby", ClusterQueueArgs.builder()
+     *             .clusterId(hosted.id())
+     *             .key("ruby")
+     *             .hostedAgents(ClusterQueueHostedAgentsArgs.builder()
+     *                 .instanceShape("LINUX_AMD64_2X4")
+     *                 .linux(ClusterQueueHostedAgentsLinuxArgs.builder()
+     *                     .agentImageRef(byName.imageRef())
+     *                     .build())
+     *                 .build())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetClusterAgentImageResult> getClusterAgentImagePlain(GetClusterAgentImagePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("buildkite:Cluster/getClusterAgentImage:getClusterAgentImage", TypeShape.of(GetClusterAgentImageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve the egress network ranges that a cluster&#39;s hosted agents
+     * connect out from. This is useful for allowing Buildkite hosted agents through a firewall or
+     * security group from the same Terraform configuration.
+     * 
+     * The API token must have the readClusters scope, and the user it belongs to must be able to
+     * manage the cluster. A token that can only read clusters will receive a 403.
+     * 
+     * Clusters that do not have a hosted agents queue have no egress ranges and return an empty list.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClusterNetworkRangesResult> getClusterNetworkRanges(GetClusterNetworkRangesArgs args) {
+        return getClusterNetworkRanges(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the egress network ranges that a cluster&#39;s hosted agents
+     * connect out from. This is useful for allowing Buildkite hosted agents through a firewall or
+     * security group from the same Terraform configuration.
+     * 
+     * The API token must have the readClusters scope, and the user it belongs to must be able to
+     * manage the cluster. A token that can only read clusters will receive a 403.
+     * 
+     * Clusters that do not have a hosted agents queue have no egress ranges and return an empty list.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetClusterNetworkRangesResult> getClusterNetworkRangesPlain(GetClusterNetworkRangesPlainArgs args) {
+        return getClusterNetworkRangesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the egress network ranges that a cluster&#39;s hosted agents
+     * connect out from. This is useful for allowing Buildkite hosted agents through a firewall or
+     * security group from the same Terraform configuration.
+     * 
+     * The API token must have the readClusters scope, and the user it belongs to must be able to
+     * manage the cluster. A token that can only read clusters will receive a 403.
+     * 
+     * Clusters that do not have a hosted agents queue have no egress ranges and return an empty list.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClusterNetworkRangesResult> getClusterNetworkRanges(GetClusterNetworkRangesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Cluster/getClusterNetworkRanges:getClusterNetworkRanges", TypeShape.of(GetClusterNetworkRangesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve the egress network ranges that a cluster&#39;s hosted agents
+     * connect out from. This is useful for allowing Buildkite hosted agents through a firewall or
+     * security group from the same Terraform configuration.
+     * 
+     * The API token must have the readClusters scope, and the user it belongs to must be able to
+     * manage the cluster. A token that can only read clusters will receive a 403.
+     * 
+     * Clusters that do not have a hosted agents queue have no egress ranges and return an empty list.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetClusterNetworkRangesResult> getClusterNetworkRanges(GetClusterNetworkRangesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Cluster/getClusterNetworkRanges:getClusterNetworkRanges", TypeShape.of(GetClusterNetworkRangesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve the egress network ranges that a cluster&#39;s hosted agents
+     * connect out from. This is useful for allowing Buildkite hosted agents through a firewall or
+     * security group from the same Terraform configuration.
+     * 
+     * The API token must have the readClusters scope, and the user it belongs to must be able to
+     * manage the cluster. A token that can only read clusters will receive a 403.
+     * 
+     * Clusters that do not have a hosted agents queue have no egress ranges and return an empty list.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetClusterNetworkRangesResult> getClusterNetworkRangesPlain(GetClusterNetworkRangesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("buildkite:Cluster/getClusterNetworkRanges:getClusterNetworkRanges", TypeShape.of(GetClusterNetworkRangesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Use this data source to retrieve clusters of an organization. You can find out more about clusters in the Buildkite

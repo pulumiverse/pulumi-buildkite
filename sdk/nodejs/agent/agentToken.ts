@@ -32,6 +32,17 @@ export class AgentToken extends pulumi.CustomResource {
         return new AgentToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AgentToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AgentTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Agent/agentToken:AgentToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:Agent/agentToken:AgentToken';
 
@@ -95,15 +106,15 @@ export interface AgentTokenState {
     /**
      * The description of the agent token. Used to help identify its use.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The token value used by an agent to register with the API.
      */
-    token?: pulumi.Input<string>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the agent token.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -113,5 +124,5 @@ export interface AgentTokenArgs {
     /**
      * The description of the agent token. Used to help identify its use.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
 }

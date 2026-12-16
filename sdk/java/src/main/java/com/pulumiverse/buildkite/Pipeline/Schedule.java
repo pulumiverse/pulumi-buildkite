@@ -30,12 +30,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Pipeline.Pipeline;
- * import com.pulumi.buildkite.Pipeline.PipelineArgs;
- * import com.pulumi.buildkite.Pipeline.Schedule;
- * import com.pulumi.buildkite.Pipeline.ScheduleArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+ * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
+ * import com.pulumiverse.buildkite.Pipeline.Schedule;
+ * import com.pulumiverse.buildkite.Pipeline.ScheduleArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -93,6 +93,12 @@ import javax.annotation.Nullable;
  * 
  * ```sh
  * $ pulumi import buildkite:Pipeline/schedule:Schedule test UGlwZWxpgm5Tf2hhZHVsZ35tLWRk4DdmN7c4LTA5M2ItNDM9YS0gMWE0LTAwZDUgYTAxYvRf49==
+ * ```
+ * 
+ * or using the pipeline slug and the schedule UUID (slugs can change; the GraphQL ID is the stable identifier)
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Pipeline/schedule:Schedule test my-pipeline/dd837f77-8093-4b3d-a1a4-00d5a01af4d5
  * ```
  * 
  */

@@ -26,10 +26,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Team.Team;
- * import com.pulumi.buildkite.Team.TeamArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Team.Team;
+ * import com.pulumiverse.buildkite.Team.TeamArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -73,7 +73,13 @@ import javax.annotation.Nullable;
  * }
  * 
  * ```sh
- * $ pulumi import buildkite:Team/team:Team everyone UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+ * $ pulumi import buildkite:Team/team:Team everyone VGVhbS0tLTdmOTdlZDZhLTQ4MjQtNDM2Yi04NWE0LTNlZDQ0YWRjY2IxMg==
+ * ```
+ * 
+ * or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Team/team:Team everyone everyone
  * ```
  * 
  */

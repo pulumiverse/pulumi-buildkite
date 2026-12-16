@@ -57,6 +57,12 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import buildkite:Pipeline/schedule:Schedule test UGlwZWxpgm5Tf2hhZHVsZ35tLWRk4DdmN7c4LTA5M2ItNDM9YS0gMWE0LTAwZDUgYTAxYvRf49==
  * ```
+ *
+ * or using the pipeline slug and the schedule UUID (slugs can change; the GraphQL ID is the stable identifier)
+ *
+ * ```sh
+ * $ pulumi import buildkite:Pipeline/schedule:Schedule test my-pipeline/dd837f77-8093-4b3d-a1a4-00d5a01af4d5
+ * ```
  */
 export class Schedule extends pulumi.CustomResource {
     /**
@@ -70,6 +76,17 @@ export class Schedule extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: ScheduleState, opts?: pulumi.CustomResourceOptions): Schedule {
         return new Schedule(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Schedule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ScheduleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Pipeline/schedule:Schedule", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -181,39 +198,39 @@ export interface ScheduleState {
     /**
      * The branch that the schedule should run on.
      */
-    branch?: pulumi.Input<string>;
+    branch?: pulumi.Input<string | undefined>;
     /**
      * The commit that the schedule should run on.
      */
-    commit?: pulumi.Input<string>;
+    commit?: pulumi.Input<string | undefined>;
     /**
      * The cronline that describes when the schedule should run. See[here](https://buildkite.com/docs/pipelines/scheduled-builds#schedule-intervals) for supported syntax.
      */
-    cronline?: pulumi.Input<string>;
+    cronline?: pulumi.Input<string | undefined>;
     /**
      * Whether the schedule is enabled or not.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The environment variables that scheduled builds should use. An empty map (`{}`) is equivalent to omitting this attribute at the API level.
      */
-    env?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    env?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * A label to describe the schedule.
      */
-    label?: pulumi.Input<string>;
+    label?: pulumi.Input<string | undefined>;
     /**
      * The message the builds show for builds created by this schedule.
      */
-    message?: pulumi.Input<string>;
+    message?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the pipeline that this schedule belongs to.
      */
-    pipelineId?: pulumi.Input<string>;
+    pipelineId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the schedule.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -227,7 +244,7 @@ export interface ScheduleArgs {
     /**
      * The commit that the schedule should run on.
      */
-    commit?: pulumi.Input<string>;
+    commit?: pulumi.Input<string | undefined>;
     /**
      * The cronline that describes when the schedule should run. See[here](https://buildkite.com/docs/pipelines/scheduled-builds#schedule-intervals) for supported syntax.
      */
@@ -235,11 +252,11 @@ export interface ScheduleArgs {
     /**
      * Whether the schedule is enabled or not.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The environment variables that scheduled builds should use. An empty map (`{}`) is equivalent to omitting this attribute at the API level.
      */
-    env?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    env?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * A label to describe the schedule.
      */
@@ -247,7 +264,7 @@ export interface ScheduleArgs {
     /**
      * The message the builds show for builds created by this schedule.
      */
-    message?: pulumi.Input<string>;
+    message?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the pipeline that this schedule belongs to.
      */

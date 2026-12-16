@@ -32,8 +32,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -50,7 +50,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -85,8 +85,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -103,7 +103,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -138,8 +138,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -156,7 +156,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -191,8 +191,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -209,7 +209,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -244,8 +244,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -262,7 +262,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -297,8 +297,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -315,7 +315,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),
@@ -350,8 +350,8 @@ public final class BuildkiteFunctions {
      * import com.pulumi.buildkite.BuildkiteFunctions;
      * import com.pulumi.aws.SecurityGroup;
      * import com.pulumi.aws.SecurityGroupArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -368,7 +368,7 @@ public final class BuildkiteFunctions {
      *         // Create an AWS security group allowing ingress from Buildkite
      *         var fromBuildkite = new SecurityGroup("fromBuildkite", SecurityGroupArgs.builder()
      *             .name("from_buildkite")
-     *             .ingress(List.of(Map.ofEntries(
+     *             .ingress(Arrays.asList(Map.ofEntries(
      *                 Map.entry("fromPort", "*"),
      *                 Map.entry("toPort", "443"),
      *                 Map.entry("protocol", "tcp"),

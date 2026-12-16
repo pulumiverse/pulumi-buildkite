@@ -38,19 +38,11 @@ namespace Pulumiverse.Buildkite.Team
     [OutputType]
     public sealed class GetTeamsResult
     {
-        /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
         public readonly ImmutableArray<Outputs.GetTeamsTeamResult> Teams;
 
         [OutputConstructor]
-        private GetTeamsResult(
-            string id,
-
-            ImmutableArray<Outputs.GetTeamsTeamResult> teams)
+        private GetTeamsResult(ImmutableArray<Outputs.GetTeamsTeamResult> teams)
         {
-            Id = id;
             Teams = teams;
         }
     }

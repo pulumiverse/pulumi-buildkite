@@ -1,5 +1,6 @@
 # Overwrites mise configuration at .config/mise.toml
 [tools]
-golangci-lint = "2.5.0"
+golangci-lint = "2.16.0"
 "vfox-pulumi:pulumi/pulumi-converter-terraform" = "1.2.4"
 "vfox-pulumi:pulumi/pulumi-aws" = "6.83.0"
+"github:pulumi/pulumi-java" = "1.40.6" # pulumi-language-java; no longer bundled with the Pulumi CLI (>= 3.269)

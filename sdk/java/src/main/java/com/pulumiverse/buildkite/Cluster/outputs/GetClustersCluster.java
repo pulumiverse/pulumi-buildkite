@@ -14,6 +14,11 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
+     * @return The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+     * 
+     */
+    private String agentTracingServiceUuid;
+    /**
      * @return The color for the cluster.
      * 
      */
@@ -55,6 +60,13 @@ public final class GetClustersCluster {
     private String uuid;
 
     private GetClustersCluster() {}
+    /**
+     * @return The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+     * 
+     */
+    public String agentTracingServiceUuid() {
+        return this.agentTracingServiceUuid;
+    }
     /**
      * @return The color for the cluster.
      * 
@@ -121,6 +133,7 @@ public final class GetClustersCluster {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String agentTracingServiceUuid;
         private String color;
         private GetClustersClusterDefaultQueue defaultQueue;
         private String description;
@@ -132,6 +145,7 @@ public final class GetClustersCluster {
         public Builder() {}
         public Builder(GetClustersCluster defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.agentTracingServiceUuid = defaults.agentTracingServiceUuid;
     	      this.color = defaults.color;
     	      this.defaultQueue = defaults.defaultQueue;
     	      this.description = defaults.description;
@@ -142,6 +156,14 @@ public final class GetClustersCluster {
     	      this.uuid = defaults.uuid;
         }
 
+        @CustomType.Setter
+        public Builder agentTracingServiceUuid(String agentTracingServiceUuid) {
+            if (agentTracingServiceUuid == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "agentTracingServiceUuid");
+            }
+            this.agentTracingServiceUuid = agentTracingServiceUuid;
+            return this;
+        }
         @CustomType.Setter
         public Builder color(String color) {
             if (color == null) {
@@ -211,6 +233,7 @@ public final class GetClustersCluster {
         }
         public GetClustersCluster build() {
             final var _resultValue = new GetClustersCluster();
+            _resultValue.agentTracingServiceUuid = agentTracingServiceUuid;
             _resultValue.color = color;
             _resultValue.defaultQueue = defaultQueue;
             _resultValue.description = description;
