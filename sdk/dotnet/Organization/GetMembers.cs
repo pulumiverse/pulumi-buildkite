@@ -28,11 +28,18 @@ namespace Pulumiverse.Buildkite.Organization
         /// {
         ///     var members = Buildkite.Organization.GetMembers.Invoke();
         /// 
+        ///     // only the administrators that are in a given team
+        ///     var platformAdmins = Buildkite.Organization.GetMembers.Invoke(new()
+        ///     {
+        ///         Team = "platform",
+        ///         Role = "ADMIN",
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
-        public static Task<GetMembersResult> InvokeAsync(InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync<GetMembersResult>("buildkite:Organization/getMembers:getMembers", InvokeArgs.Empty, options.WithDefaults());
+        public static Task<GetMembersResult> InvokeAsync(GetMembersArgs? args = null, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync<GetMembersResult>("buildkite:Organization/getMembers:getMembers", args ?? new GetMembersArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
@@ -50,11 +57,18 @@ namespace Pulumiverse.Buildkite.Organization
         /// {
         ///     var members = Buildkite.Organization.GetMembers.Invoke();
         /// 
+        ///     // only the administrators that are in a given team
+        ///     var platformAdmins = Buildkite.Organization.GetMembers.Invoke(new()
+        ///     {
+        ///         Team = "platform",
+        ///         Role = "ADMIN",
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
-        public static Output<GetMembersResult> Invoke(InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetMembersResult>("buildkite:Organization/getMembers:getMembers", InvokeArgs.Empty, options.WithDefaults());
+        public static Output<GetMembersResult> Invoke(GetMembersInvokeArgs? args = null, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.Invoke<GetMembersResult>("buildkite:Organization/getMembers:getMembers", args ?? new GetMembersInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
@@ -72,31 +86,86 @@ namespace Pulumiverse.Buildkite.Organization
         /// {
         ///     var members = Buildkite.Organization.GetMembers.Invoke();
         /// 
+        ///     // only the administrators that are in a given team
+        ///     var platformAdmins = Buildkite.Organization.GetMembers.Invoke(new()
+        ///     {
+        ///         Team = "platform",
+        ///         Role = "ADMIN",
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
-        public static Output<GetMembersResult> Invoke(InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetMembersResult>("buildkite:Organization/getMembers:getMembers", InvokeArgs.Empty, options.WithDefaults());
+        public static Output<GetMembersResult> Invoke(GetMembersInvokeArgs args, InvokeOutputOptions options)
+            => global::Pulumi.Deployment.Instance.Invoke<GetMembersResult>("buildkite:Organization/getMembers:getMembers", args ?? new GetMembersInvokeArgs(), options.WithDefaults());
+    }
+
+
+    public sealed class GetMembersArgs : global::Pulumi.InvokeArgs
+    {
+        /// <summary>
+        /// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+        /// </summary>
+        [Input("role")]
+        public string? Role { get; set; }
+
+        /// <summary>
+        /// Only return members of the team with this slug.
+        /// </summary>
+        [Input("team")]
+        public string? Team { get; set; }
+
+        public GetMembersArgs()
+        {
+        }
+        public static new GetMembersArgs Empty => new GetMembersArgs();
+    }
+
+    public sealed class GetMembersInvokeArgs : global::Pulumi.InvokeArgs
+    {
+        /// <summary>
+        /// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+        /// </summary>
+        [Input("role")]
+        public Input<string>? Role { get; set; }
+
+        /// <summary>
+        /// Only return members of the team with this slug.
+        /// </summary>
+        [Input("team")]
+        public Input<string>? Team { get; set; }
+
+        public GetMembersInvokeArgs()
+        {
+        }
+        public static new GetMembersInvokeArgs Empty => new GetMembersInvokeArgs();
     }
 
 
     [OutputType]
     public sealed class GetMembersResult
     {
-        /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
         public readonly ImmutableArray<Outputs.GetMembersMemberResult> Members;
+        /// <summary>
+        /// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+        /// </summary>
+        public readonly string? Role;
+        /// <summary>
+        /// Only return members of the team with this slug.
+        /// </summary>
+        public readonly string? Team;
 
         [OutputConstructor]
         private GetMembersResult(
-            string id,
+            ImmutableArray<Outputs.GetMembersMemberResult> members,
 
-            ImmutableArray<Outputs.GetMembersMemberResult> members)
+            string? role,
+
+            string? team)
         {
-            Id = id;
             Members = members;
+            Role = role;
+            Team = team;
         }
     }
 }

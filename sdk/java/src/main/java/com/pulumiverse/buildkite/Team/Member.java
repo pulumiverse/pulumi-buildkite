@@ -25,12 +25,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Team.Team;
- * import com.pulumi.buildkite.Team.TeamArgs;
- * import com.pulumi.buildkite.Team.Member;
- * import com.pulumi.buildkite.Team.MemberArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Team.Team;
+ * import com.pulumiverse.buildkite.Team.TeamArgs;
+ * import com.pulumiverse.buildkite.Team.Member;
+ * import com.pulumiverse.buildkite.Team.MemberArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -51,7 +51,7 @@ import javax.annotation.Nullable;
  * 
  *         var aSmith = new Member("aSmith", MemberArgs.builder()
  *             .teamId(everyone.id())
- *             .userId("VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg==")
+ *             .userId("VXNlci0tLTkyZjlkMmJhLWJkM2QtNDM1Yi05N2NmLWQ3NmMwMDI0NWU3ZQ==")
  *             .role("MEMBER")
  *             .build());
  * 
@@ -86,6 +86,12 @@ import javax.annotation.Nullable;
  * 
  * ```sh
  * $ pulumi import buildkite:Team/member:Member a_smith VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg==
+ * ```
+ * 
+ * or using the team slug and the member&#39;s email (emails can change; the GraphQL ID is the stable identifier)
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Team/member:Member a_smith everyone/a.smith{@literal @}example.com
  * ```
  * 
  */

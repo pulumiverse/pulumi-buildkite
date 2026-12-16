@@ -37,8 +37,8 @@ namespace Pulumiverse.Buildkite.TestSuite
         /// 
         ///     var everyone = new Buildkite.TestSuite.Team("everyone", new()
         ///     {
+        ///         TestSuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         TeamId = team.Apply(getTeamResult =&gt; getTeamResult.Id),
-        ///         SuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         AccessLevel = "MANAGE_AND_READ",
         ///     });
         /// 
@@ -73,8 +73,8 @@ namespace Pulumiverse.Buildkite.TestSuite
         /// 
         ///     var everyone = new Buildkite.TestSuite.Team("everyone", new()
         ///     {
+        ///         TestSuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         TeamId = team.Apply(getTeamResult =&gt; getTeamResult.Id),
-        ///         SuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         AccessLevel = "MANAGE_AND_READ",
         ///     });
         /// 
@@ -109,8 +109,8 @@ namespace Pulumiverse.Buildkite.TestSuite
         /// 
         ///     var everyone = new Buildkite.TestSuite.Team("everyone", new()
         ///     {
+        ///         TestSuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         TeamId = team.Apply(getTeamResult =&gt; getTeamResult.Id),
-        ///         SuiteId = application.Apply(getTestSuiteResult =&gt; getTestSuiteResult.Id),
         ///         AccessLevel = "MANAGE_AND_READ",
         ///     });
         /// 

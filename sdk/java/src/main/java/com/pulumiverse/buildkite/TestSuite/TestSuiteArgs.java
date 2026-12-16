@@ -6,7 +6,9 @@ package com.pulumiverse.buildkite.TestSuite;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -15,6 +17,21 @@ import javax.annotation.Nullable;
 public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final TestSuiteArgs Empty = new TestSuiteArgs();
+
+    /**
+     * Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     * 
+     */
+    @Import(name="allowedTestStates")
+    private @Nullable Output<List<String>> allowedTestStates;
+
+    /**
+     * @return Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     * 
+     */
+    public Optional<Output<List<String>>> allowedTestStates() {
+        return Optional.ofNullable(this.allowedTestStates);
+    }
 
     /**
      * The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -77,6 +94,21 @@ public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     * 
+     */
+    @Import(name="flakyDetection")
+    private @Nullable Output<Boolean> flakyDetection;
+
+    /**
+     * @return Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     * 
+     */
+    public Optional<Output<Boolean>> flakyDetection() {
+        return Optional.ofNullable(this.flakyDetection);
+    }
+
+    /**
      * The name to give the test suite.
      * 
      */
@@ -121,16 +153,34 @@ public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
         return this.teamOwnerId;
     }
 
+    /**
+     * Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     * 
+     */
+    @Import(name="testStateManagement")
+    private @Nullable Output<Boolean> testStateManagement;
+
+    /**
+     * @return Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     * 
+     */
+    public Optional<Output<Boolean>> testStateManagement() {
+        return Optional.ofNullable(this.testStateManagement);
+    }
+
     private TestSuiteArgs() {}
 
     private TestSuiteArgs(TestSuiteArgs $) {
+        this.allowedTestStates = $.allowedTestStates;
         this.applicationName = $.applicationName;
         this.color = $.color;
         this.defaultBranch = $.defaultBranch;
         this.emoji = $.emoji;
+        this.flakyDetection = $.flakyDetection;
         this.name = $.name;
         this.oidcPolicy = $.oidcPolicy;
         this.teamOwnerId = $.teamOwnerId;
+        this.testStateManagement = $.testStateManagement;
     }
 
     public static Builder builder() {
@@ -149,6 +199,37 @@ public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(TestSuiteArgs defaults) {
             $ = new TestSuiteArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param allowedTestStates Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedTestStates(@Nullable Output<List<String>> allowedTestStates) {
+            $.allowedTestStates = allowedTestStates;
+            return this;
+        }
+
+        /**
+         * @param allowedTestStates Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedTestStates(List<String> allowedTestStates) {
+            return allowedTestStates(Output.of(allowedTestStates));
+        }
+
+        /**
+         * @param allowedTestStates Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedTestStates(String... allowedTestStates) {
+            return allowedTestStates(List.of(allowedTestStates));
         }
 
         /**
@@ -236,6 +317,27 @@ public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param flakyDetection Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flakyDetection(@Nullable Output<Boolean> flakyDetection) {
+            $.flakyDetection = flakyDetection;
+            return this;
+        }
+
+        /**
+         * @param flakyDetection Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flakyDetection(Boolean flakyDetection) {
+            return flakyDetection(Output.of(flakyDetection));
+        }
+
+        /**
          * @param name The name to give the test suite.
          * 
          * @return builder
@@ -296,6 +398,27 @@ public final class TestSuiteArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder teamOwnerId(String teamOwnerId) {
             return teamOwnerId(Output.of(teamOwnerId));
+        }
+
+        /**
+         * @param testStateManagement Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder testStateManagement(@Nullable Output<Boolean> testStateManagement) {
+            $.testStateManagement = testStateManagement;
+            return this;
+        }
+
+        /**
+         * @param testStateManagement Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder testStateManagement(Boolean testStateManagement) {
+            return testStateManagement(Output.of(testStateManagement));
         }
 
         public TestSuiteArgs build() {

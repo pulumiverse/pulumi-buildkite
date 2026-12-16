@@ -75,6 +75,17 @@ export class Team extends pulumi.CustomResource {
         return new Team(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Team resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:TestSuite/team:Team", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:TestSuite/team:Team';
 
@@ -151,19 +162,19 @@ export interface TeamState {
     /**
      * The access level the team has on the test suite. Either `READ_ONLY` or `MANAGE_AND_READ`.
      */
-    accessLevel?: pulumi.Input<string>;
+    accessLevel?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the team.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the test suite.
      */
-    testSuiteId?: pulumi.Input<string>;
+    testSuiteId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the test suite-team relationship.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**

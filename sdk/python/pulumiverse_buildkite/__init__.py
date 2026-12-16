@@ -56,10 +56,26 @@ _utilities.register(
  },
  {
   "pkg": "buildkite",
+  "mod": "Cluster/clusterAgentImage",
+  "fqn": "pulumiverse_buildkite.cluster",
+  "classes": {
+   "buildkite:Cluster/clusterAgentImage:ClusterAgentImage": "ClusterAgentImage"
+  }
+ },
+ {
+  "pkg": "buildkite",
   "mod": "Cluster/clusterAgentToken",
   "fqn": "pulumiverse_buildkite.cluster",
   "classes": {
    "buildkite:Cluster/clusterAgentToken:ClusterAgentToken": "ClusterAgentToken"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Cluster/clusterCacheRegistry",
+  "fqn": "pulumiverse_buildkite.cluster",
+  "classes": {
+   "buildkite:Cluster/clusterCacheRegistry:ClusterCacheRegistry": "ClusterCacheRegistry"
   }
  },
  {
@@ -104,10 +120,42 @@ _utilities.register(
  },
  {
   "pkg": "buildkite",
+  "mod": "Organization/deployable",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/deployable:Deployable": "Deployable"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Organization/membership",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/membership:Membership": "Membership"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Organization/notificationService",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/notificationService:NotificationService": "NotificationService"
+  }
+ },
+ {
+  "pkg": "buildkite",
   "mod": "Organization/organization",
   "fqn": "pulumiverse_buildkite.organization",
   "classes": {
    "buildkite:Organization/organization:Organization": "Organization"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Organization/pipelineSettings",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/pipelineSettings:PipelineSettings": "PipelineSettings"
   }
  },
  {
@@ -128,10 +176,26 @@ _utilities.register(
  },
  {
   "pkg": "buildkite",
+  "mod": "Organization/releaseResource",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/releaseResource:ReleaseResource": "ReleaseResource"
+  }
+ },
+ {
+  "pkg": "buildkite",
   "mod": "Organization/rule",
   "fqn": "pulumiverse_buildkite.organization",
   "classes": {
    "buildkite:Organization/rule:Rule": "Rule"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Organization/workloadIdentity",
+  "fqn": "pulumiverse_buildkite.organization",
+  "classes": {
+   "buildkite:Organization/workloadIdentity:WorkloadIdentity": "WorkloadIdentity"
   }
  },
  {
@@ -176,10 +240,26 @@ _utilities.register(
  },
  {
   "pkg": "buildkite",
+  "mod": "Pipeline/webhookTrigger",
+  "fqn": "pulumiverse_buildkite.pipeline",
+  "classes": {
+   "buildkite:Pipeline/webhookTrigger:WebhookTrigger": "WebhookTrigger"
+  }
+ },
+ {
+  "pkg": "buildkite",
   "mod": "Team/member",
   "fqn": "pulumiverse_buildkite.team",
   "classes": {
    "buildkite:Team/member:Member": "Member"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "Team/registry",
+  "fqn": "pulumiverse_buildkite.team",
+  "classes": {
+   "buildkite:Team/registry:Registry": "Registry"
   }
  },
  {
@@ -204,6 +284,14 @@ _utilities.register(
   "fqn": "pulumiverse_buildkite.testsuite",
   "classes": {
    "buildkite:TestSuite/testSuite:TestSuite": "TestSuite"
+  }
+ },
+ {
+  "pkg": "buildkite",
+  "mod": "TestSuite/workflow",
+  "fqn": "pulumiverse_buildkite.testsuite",
+  "classes": {
+   "buildkite:TestSuite/workflow:Workflow": "Workflow"
   }
  }
 ]

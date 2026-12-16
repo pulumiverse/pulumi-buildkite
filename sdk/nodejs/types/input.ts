@@ -9,21 +9,28 @@ export interface ProviderTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
-    create?: pulumi.Input<string>;
+    create?: pulumi.Input<string | undefined>;
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
      */
-    delete?: pulumi.Input<string>;
+    delete?: pulumi.Input<string | undefined>;
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
      */
-    read?: pulumi.Input<string>;
+    read?: pulumi.Input<string | undefined>;
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
-    update?: pulumi.Input<string>;
+    update?: pulumi.Input<string | undefined>;
 }
 export namespace Cluster {
+    export interface ClusterAgentImageTimeouts {
+        /**
+         * How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+         */
+        create?: pulumi.Input<string | undefined>;
+    }
+
     export interface ClusterQueueHostedAgents {
         /**
          * The instance shape to use for the Hosted Agent cluster queue. This can be a MacOS instance shape or a Linux instance shape.
@@ -34,14 +41,18 @@ export namespace Cluster {
          * - LINUX_AMD64_4X16
          * - LINUX_AMD64_8X32
          * - LINUX_AMD64_16X64
+         * - LINUX_AMD64_32X128
+         * - LINUX_AMD64_64X256
          * - LINUX_ARM64_2X4
          * - LINUX_ARM64_4X16
          * - LINUX_ARM64_8X32
          * - LINUX_ARM64_16X64
+         * - LINUX_ARM64_32X128
+         * - LINUX_ARM64_64X256
          */
         instanceShape: pulumi.Input<string>;
-        linux?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgentsLinux>;
-        mac?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgentsMac>;
+        linux?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgentsLinux | undefined>;
+        mac?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgentsMac | undefined>;
     }
 
     export interface ClusterQueueHostedAgentsLinux {
@@ -53,9 +64,9 @@ export namespace Cluster {
 
     export interface ClusterQueueHostedAgentsMac {
         /**
-         * Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+         * The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
          */
-        macosVersion?: pulumi.Input<string>;
+        macosVersion?: pulumi.Input<string | undefined>;
         /**
          * Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
          */
@@ -65,19 +76,154 @@ export namespace Cluster {
 }
 
 export namespace Organization {
+    export interface NotificationServiceAwsEventBridge {
+        /**
+         * The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+         */
+        awsAccountId?: pulumi.Input<string | undefined>;
+        /**
+         * The AWS region for the partner event source. Required on create and immutable.
+         */
+        awsRegion?: pulumi.Input<string | undefined>;
+        /**
+         * The AWS partner event source created for this service.
+         */
+        eventSourceName?: pulumi.Input<string | undefined>;
+        /**
+         * A build meta-data pattern to include in EventBridge payloads.
+         */
+        includeBuildMetaData?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NotificationServiceDatadogPipelineVisibility {
+        /**
+         * The Datadog API key. Required on create and masked by the API.
+         */
+        apiKey?: pulumi.Input<string | undefined>;
+        /**
+         * The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+         */
+        datadogSite?: pulumi.Input<string | undefined>;
+        /**
+         * Newline-delimited `key:value` tags attached to Datadog events.
+         */
+        datadogTags?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NotificationServiceOpenTelemetryTracing {
+        /**
+         * The OTLP HTTP endpoint. Required on create.
+         */
+        endpoint?: pulumi.Input<string | undefined>;
+        /**
+         * Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+         */
+        headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * Additional OpenTelemetry resource attributes.
+         */
+        resourceAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The OpenTelemetry service name. Defaults to `buildkite`.
+         */
+        serviceName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NotificationServiceWebhook {
+        /**
+         * The webhook event names to deliver.
+         */
+        events?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Whether to verify the webhook endpoint's TLS certificate.
+         */
+        tlsVerify?: pulumi.Input<boolean | undefined>;
+        /**
+         * The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+         */
+        token?: pulumi.Input<string | undefined>;
+        /**
+         * How the webhook token authenticates deliveries.
+         */
+        tokenMode?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+         */
+        tokenWo?: pulumi.Input<string | undefined>;
+        /**
+         * A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+         */
+        tokenWoVersion?: pulumi.Input<number | undefined>;
+        /**
+         * The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+         */
+        url?: pulumi.Input<string | undefined>;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+         */
+        urlWo?: pulumi.Input<string | undefined>;
+        /**
+         * A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+         */
+        urlWoVersion?: pulumi.Input<number | undefined>;
+        /**
+         * The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+         */
+        version?: pulumi.Input<number | undefined>;
+    }
+
+    export interface OrganizationAllowedApiIpEntry {
+        /**
+         * A description of up to 255 characters. Defaults to an empty string.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * An IP address or CIDR allowed to access the API.
+         */
+        ipAddress: pulumi.Input<string>;
+    }
+
+    export interface OrganizationAllowedBrowserIpEntry {
+        /**
+         * A description of up to 255 characters. Defaults to an empty string.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * An IPv4/IPv6 host or CIDR allowed browser access.
+         */
+        ipAddress: pulumi.Input<string>;
+    }
+
     export interface PortalCreatedBy {
         /**
          * The email of the user.
          */
-        email?: pulumi.Input<string>;
+        email?: pulumi.Input<string | undefined>;
         /**
          * The name of the user.
          */
-        name?: pulumi.Input<string>;
+        name?: pulumi.Input<string | undefined>;
         /**
          * The UUID of the user.
          */
-        uuid?: pulumi.Input<string>;
+        uuid?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkloadIdentityResourceGrant {
+        /**
+         * Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+         */
+        access: pulumi.Input<string>;
+        /**
+         * The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+         */
+        ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The type of resource to grant: `pipeline`, `team`, or `cluster`.
+         */
+        type: pulumi.Input<string>;
     }
 }
 
@@ -86,147 +232,191 @@ export namespace Pipeline {
         /**
          * Whether to create builds when branches are pushed.
          */
-        buildBranches?: pulumi.Input<boolean>;
+        buildBranches?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a GitHub check run completes. Useful for chaining CI workflows by triggering a Buildkite pipeline after another CI system finishes.
          */
-        buildCheckRunCompleted?: pulumi.Input<boolean>;
+        buildCheckRunCompleted?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a branch or tag is created on GitHub.
          */
-        buildCreateEvent?: pulumi.Input<boolean>;
+        buildCreateEvent?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a GitHub deployment status is created.
          */
-        buildDeploymentStatusCreated?: pulumi.Input<boolean>;
+        buildDeploymentStatusCreated?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds when an issue comment is created on a pull request.
          */
-        buildIssueCommentCreated?: pulumi.Input<boolean>;
+        buildIssueCommentCreated?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+         */
+        buildIssues?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
          */
-        buildMergeGroupChecksRequested?: pulumi.Input<boolean>;
+        buildMergeGroupChecksRequested?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds for pull requests when its base branch changes.
          */
-        buildPullRequestBaseBranchChanged?: pulumi.Input<boolean>;
+        buildPullRequestBaseBranchChanged?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a pull request is converted to a draft.
          */
-        buildPullRequestConvertedToDraft?: pulumi.Input<boolean>;
+        buildPullRequestConvertedToDraft?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestDequeued?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to create a build when a pull request is edited (i.e. its title or description).
+         */
+        buildPullRequestEdited?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds for pull requests from third-party forks.
          */
-        buildPullRequestForks?: pulumi.Input<boolean>;
+        buildPullRequestForks?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds for pull requests when labels are added or removed.
          */
-        buildPullRequestLabelsChanged?: pulumi.Input<boolean>;
+        buildPullRequestLabelsChanged?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to build the test merge commit (the merged result of a pull request with its base branch).
          */
-        buildPullRequestMergeCommits?: pulumi.Input<boolean>;
+        buildPullRequestMergeCommits?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a pull request changes to "Ready for review".
          */
-        buildPullRequestReadyForReview?: pulumi.Input<boolean>;
+        buildPullRequestReadyForReview?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestReopened?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestReviewCommentCreated?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a pull request review is dismissed.
          */
-        buildPullRequestReviewDismissed?: pulumi.Input<boolean>;
+        buildPullRequestReviewDismissed?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a review is requested on a pull request.
          */
-        buildPullRequestReviewRequested?: pulumi.Input<boolean>;
+        buildPullRequestReviewRequested?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a pull request review is submitted.
          */
-        buildPullRequestReviewSubmitted?: pulumi.Input<boolean>;
+        buildPullRequestReviewSubmitted?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestStacks?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds for commits that are part of a pull request.
          */
-        buildPullRequests?: pulumi.Input<boolean>;
+        buildPullRequests?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a GitHub release is created (including drafts).
          */
-        buildReleaseCreated?: pulumi.Input<boolean>;
+        buildReleaseCreated?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a GitHub release is published.
          */
-        buildReleasePublished?: pulumi.Input<boolean>;
+        buildReleasePublished?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a build when a GitHub release is published as final (excludes pre-releases and drafts).
          */
-        buildReleaseReleased?: pulumi.Input<boolean>;
+        buildReleaseReleased?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create builds when tags are pushed.
          */
-        buildTags?: pulumi.Input<boolean>;
+        buildTags?: pulumi.Input<boolean | undefined>;
         /**
          * Automatically cancel running builds for a branch if the branch is deleted.
          */
-        cancelDeletedBranchBuilds?: pulumi.Input<boolean>;
+        cancelDeletedBranchBuilds?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to cancel any running builds belonging to a removed merge group.
          */
-        cancelWhenMergeGroupDestroyed?: pulumi.Input<boolean>;
+        cancelWhenMergeGroupDestroyed?: pulumi.Input<boolean | undefined>;
         /**
          * The condition to evaluate when deciding if a build should run. This is only valid when `triggerMode` is `code`. More details available in [the documentation](https://buildkite.com/docs/pipelines/conditionals).
          */
-        filterCondition?: pulumi.Input<string>;
+        filterCondition?: pulumi.Input<string | undefined>;
         /**
          * Whether to filter builds to only run when the condition in `filterCondition` is true.
          */
-        filterEnabled?: pulumi.Input<boolean>;
+        filterEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+         */
+        githubWorkflowAccessTokensEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to prevent caching pull requests with the source branch matching the default branch.
          */
-        ignoreDefaultBranchPullRequests?: pulumi.Input<boolean>;
+        ignoreDefaultBranchPullRequests?: pulumi.Input<boolean | undefined>;
         /**
-         * The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+         * The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
          */
-        issueCommentCommandWord?: pulumi.Input<string>;
+        issueCommentCommandWord?: pulumi.Input<string | undefined>;
         /**
-         * The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+         * How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
          */
-        issueCommentMatchMode?: pulumi.Input<string>;
+        issueCommentMatchMode?: pulumi.Input<string | undefined>;
         /**
          * Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
          */
-        prefixPullRequestForkBranchNames?: pulumi.Input<boolean>;
+        prefixPullRequestForkBranchNames?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+         */
+        preventCustomStatusesFromUsingBuildkitePrefix?: pulumi.Input<boolean | undefined>;
         /**
          * The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
          */
-        publishBlockedAsPending?: pulumi.Input<boolean>;
+        publishBlockedAsPending?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to update the status of commits in Bitbucket, GitHub, or GitLab.
          */
-        publishCommitStatus?: pulumi.Input<boolean>;
+        publishCommitStatus?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to create a separate status for each job in a build, allowing you to see the status of each job directly in Bitbucket or GitHub.
          */
-        publishCommitStatusPerStep?: pulumi.Input<boolean>;
+        publishCommitStatusPerStep?: pulumi.Input<boolean | undefined>;
         /**
          * Filter pull requests builds by the branch filter.
          */
-        pullRequestBranchFilterConfiguration?: pulumi.Input<string>;
+        pullRequestBranchFilterConfiguration?: pulumi.Input<string | undefined>;
         /**
          * Filter pull request builds.
          */
-        pullRequestBranchFilterEnabled?: pulumi.Input<boolean>;
+        pullRequestBranchFilterEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+         */
+        reviewCommentCommandWord?: pulumi.Input<string | undefined>;
+        /**
+         * How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+         */
+        reviewCommentMatchMode?: pulumi.Input<string | undefined>;
         /**
          * Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
          */
-        separatePullRequestStatuses?: pulumi.Input<boolean>;
+        separatePullRequestStatuses?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+         */
+        skipBuildsForClosedPullRequests?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
          */
-        skipBuildsForExistingCommits?: pulumi.Input<boolean>;
+        skipBuildsForExistingCommits?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to skip creating a new build for a pull request if an existing build for the commit and branch already exists.
          */
-        skipPullRequestBuildsForExistingCommits?: pulumi.Input<boolean>;
+        skipPullRequestBuildsForExistingCommits?: pulumi.Input<boolean | undefined>;
         /**
          * What type of event to trigger builds on. Must be one of:
          * 	- `code` will create builds when code is pushed to GitHub.
@@ -234,22 +424,194 @@ export namespace Pipeline {
          * 	- `fork` will create builds when the GitHub repository is forked.
          * 	- `none` will not create any builds based on GitHub activity.
          *
-         * 	> `triggerMode` is only valid if the pipeline uses a GitHub repository.
-         * 	> If not set, the default value is `code` and other provider settings defaults are applied.
+         *     > `triggerMode` is only valid if the pipeline uses a GitHub repository.
+         *     > If not set, the default value is `code` and other provider settings defaults are applied.
          */
-        triggerMode?: pulumi.Input<string>;
+        triggerMode?: pulumi.Input<string | undefined>;
         /**
          * When enabled, agents performing a git diff to determine steps to upload based on [`ifChanged`](https://buildkite.com/docs/pipelines/configure/step-types/command-step#agent-applied-attributes)comparisons will use the base commit that points to the previous merge group rather than the base branch
          */
-        useMergeGroupBaseCommitForGitDiffBase?: pulumi.Input<boolean>;
+        useMergeGroupBaseCommitForGitDiffBase?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to use step keys as commit status names for per-step commit statuses. Requires `publishCommitStatus` and `publishCommitStatusPerStep` to also be enabled. Defaults to false.
          */
-        useStepKeyAsCommitStatus?: pulumi.Input<boolean>;
+        useStepKeyAsCommitStatus?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface WebhookTriggerBuild {
+        /**
+         * Branch to build. Must not be empty; omit to use the pipeline default.
+         */
+        branch?: pulumi.Input<string | undefined>;
+        /**
+         * Commit to build, such as HEAD. Must not be empty; omit to use the default.
+         */
+        commit?: pulumi.Input<string | undefined>;
+        /**
+         * Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+         */
+        environment?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * Build message.
+         */
+        message?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WebhookTriggerEffectiveBuild {
+        /**
+         * Effective branch.
+         */
+        branch?: pulumi.Input<string | undefined>;
+        /**
+         * Effective commit.
+         */
+        commit?: pulumi.Input<string | undefined>;
+        /**
+         * Effective build message.
+         */
+        message?: pulumi.Input<string | undefined>;
     }
 }
 
 export namespace Team {
+}
+
+export namespace TestSuite {
+    export interface WorkflowAlarmAction {
+        /**
+         * Slack channel.
+         */
+        channel?: pulumi.Input<string | undefined>;
+        /**
+         * Linear issue description Liquid template.
+         */
+        descriptionTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * Webhook HTTP(S) URL, at most 2048 characters.
+         */
+        endpoint?: pulumi.Input<string | undefined>;
+        /**
+         * Normalized label name for label actions. Missing labels are created by the API.
+         */
+        label?: pulumi.Input<string | undefined>;
+        /**
+         * Team UUID from Linear, accessible to the organization's integration.
+         */
+        linearTeamId?: pulumi.Input<string | undefined>;
+        /**
+         * Slack Liquid message template, maximum 1000 characters.
+         */
+        messageTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * Slack notification service UUID from the notification services API (`readNotificationServices` scope), not a native Slack ID.
+         */
+        slackWorkspaceId?: pulumi.Input<string | undefined>;
+        /**
+         * Test state for `changeState`. Requires state management on the suite.
+         */
+        state?: pulumi.Input<string | undefined>;
+        /**
+         * Linear issue title Liquid template.
+         */
+        titleTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * One of `addLabel`, `removeLabel`, `changeState`, `sendWebhookNotification`, `sendSlackNotification`, or `createLinearIssue`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface WorkflowFilter {
+        /**
+         * Tag key: at most 64 bytes, starting with a letter.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * One of `is`, `isNot`, or `startsWith`.
+         */
+        operator: pulumi.Input<string>;
+        /**
+         * Nonempty tag value, at most 128 bytes, with no surrounding whitespace.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface WorkflowMonitor {
+        /**
+         * Duration aggregation. Only `p50` is supported.
+         */
+        aggregation?: pulumi.Input<string | undefined>;
+        /**
+         * Score alarm threshold, from 0 to 1. Minimum 0.025 for probabilistic flakiness. Transition-count scores allow at most three decimal places.
+         */
+        alarmThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Duration alarm threshold in integer milliseconds, from 0 to 3600000.
+         */
+        alarmThresholdMs?: pulumi.Input<number | undefined>;
+        /**
+         * Duration evaluation window, from 1 to 100.
+         */
+        evaluationWindow?: pulumi.Input<number | undefined>;
+        /**
+         * Score recovery threshold, from 0 to 1. Transition-count scores allow at most three decimal places.
+         */
+        recoverThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Duration recovery threshold in integer milliseconds, from 0 to 3600000.
+         */
+        recoverThresholdMs?: pulumi.Input<number | undefined>;
+        /**
+         * One of `transitionCount`, `probabilisticFlakiness`, `durationThreshold`, `passedOnRetry`, or `newTest`. Changing the type replaces the workflow. `newTest` requires an existing run and cannot have recovery actions.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Transition-count window size, from 2 to 1000.
+         */
+        windowSize?: pulumi.Input<number | undefined>;
+    }
+
+    export interface WorkflowRecoverAction {
+        /**
+         * Slack channel.
+         */
+        channel?: pulumi.Input<string | undefined>;
+        /**
+         * Linear issue description Liquid template.
+         */
+        descriptionTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * Webhook HTTP(S) URL, at most 2048 characters.
+         */
+        endpoint?: pulumi.Input<string | undefined>;
+        /**
+         * Normalized label name for label actions. Missing labels are created by the API.
+         */
+        label?: pulumi.Input<string | undefined>;
+        /**
+         * Team UUID from Linear, accessible to the organization's integration.
+         */
+        linearTeamId?: pulumi.Input<string | undefined>;
+        /**
+         * Slack Liquid message template, maximum 1000 characters.
+         */
+        messageTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * Slack notification service UUID from the notification services API (`readNotificationServices` scope), not a native Slack ID.
+         */
+        slackWorkspaceId?: pulumi.Input<string | undefined>;
+        /**
+         * Test state for `changeState`. Requires state management on the suite.
+         */
+        state?: pulumi.Input<string | undefined>;
+        /**
+         * Linear issue title Liquid template.
+         */
+        titleTemplate?: pulumi.Input<string | undefined>;
+        /**
+         * One of `addLabel`, `removeLabel`, `changeState`, `sendWebhookNotification`, `sendSlackNotification`, or `createLinearIssue`.
+         */
+        type: pulumi.Input<string>;
+    }
 }
 
 export namespace config {

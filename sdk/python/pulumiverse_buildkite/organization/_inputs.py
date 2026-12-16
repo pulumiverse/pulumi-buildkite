@@ -15,20 +15,592 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'NotificationServiceAwsEventBridgeArgs',
+    'NotificationServiceAwsEventBridgeArgsDict',
+    'NotificationServiceDatadogPipelineVisibilityArgs',
+    'NotificationServiceDatadogPipelineVisibilityArgsDict',
+    'NotificationServiceOpenTelemetryTracingArgs',
+    'NotificationServiceOpenTelemetryTracingArgsDict',
+    'NotificationServiceWebhookArgs',
+    'NotificationServiceWebhookArgsDict',
+    'OrganizationAllowedApiIpEntryArgs',
+    'OrganizationAllowedApiIpEntryArgsDict',
+    'OrganizationAllowedBrowserIpEntryArgs',
+    'OrganizationAllowedBrowserIpEntryArgsDict',
     'PortalCreatedByArgs',
     'PortalCreatedByArgsDict',
+    'WorkloadIdentityResourceGrantArgs',
+    'WorkloadIdentityResourceGrantArgsDict',
 ]
 
+class NotificationServiceAwsEventBridgeArgsDict(TypedDict):
+    aws_account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+    """
+    aws_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The AWS region for the partner event source. Required on create and immutable.
+    """
+    event_source_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The AWS partner event source created for this service.
+    """
+    include_build_meta_data: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A build meta-data pattern to include in EventBridge payloads.
+    """
+
+@pulumi.input_type
+class NotificationServiceAwsEventBridgeArgs:
+    def __init__(__self__, *,
+                 aws_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 event_source_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_build_meta_data: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] aws_account_id: The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+        :param pulumi.Input[_builtins.str] aws_region: The AWS region for the partner event source. Required on create and immutable.
+        :param pulumi.Input[_builtins.str] event_source_name: The AWS partner event source created for this service.
+        :param pulumi.Input[_builtins.str] include_build_meta_data: A build meta-data pattern to include in EventBridge payloads.
+        """
+        if aws_account_id is not None:
+            pulumi.set(__self__, "aws_account_id", aws_account_id)
+        if aws_region is not None:
+            pulumi.set(__self__, "aws_region", aws_region)
+        if event_source_name is not None:
+            pulumi.set(__self__, "event_source_name", event_source_name)
+        if include_build_meta_data is not None:
+            pulumi.set(__self__, "include_build_meta_data", include_build_meta_data)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccountId")
+    def aws_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+        """
+        return pulumi.get(self, "aws_account_id")
+
+    @aws_account_id.setter
+    def aws_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsRegion")
+    def aws_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The AWS region for the partner event source. Required on create and immutable.
+        """
+        return pulumi.get(self, "aws_region")
+
+    @aws_region.setter
+    def aws_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="eventSourceName")
+    def event_source_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The AWS partner event source created for this service.
+        """
+        return pulumi.get(self, "event_source_name")
+
+    @event_source_name.setter
+    def event_source_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "event_source_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includeBuildMetaData")
+    def include_build_meta_data(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A build meta-data pattern to include in EventBridge payloads.
+        """
+        return pulumi.get(self, "include_build_meta_data")
+
+    @include_build_meta_data.setter
+    def include_build_meta_data(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "include_build_meta_data", value)
+
+
+class NotificationServiceDatadogPipelineVisibilityArgsDict(TypedDict):
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Datadog API key. Required on create and masked by the API.
+    """
+    datadog_site: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+    """
+    datadog_tags: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Newline-delimited `key:value` tags attached to Datadog events.
+    """
+
+@pulumi.input_type
+class NotificationServiceDatadogPipelineVisibilityArgs:
+    def __init__(__self__, *,
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 datadog_site: pulumi.Input[Optional[_builtins.str]] = None,
+                 datadog_tags: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] api_key: The Datadog API key. Required on create and masked by the API.
+        :param pulumi.Input[_builtins.str] datadog_site: The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+        :param pulumi.Input[_builtins.str] datadog_tags: Newline-delimited `key:value` tags attached to Datadog events.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if datadog_site is not None:
+            pulumi.set(__self__, "datadog_site", datadog_site)
+        if datadog_tags is not None:
+            pulumi.set(__self__, "datadog_tags", datadog_tags)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Datadog API key. Required on create and masked by the API.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="datadogSite")
+    def datadog_site(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+        """
+        return pulumi.get(self, "datadog_site")
+
+    @datadog_site.setter
+    def datadog_site(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "datadog_site", value)
+
+    @_builtins.property
+    @pulumi.getter(name="datadogTags")
+    def datadog_tags(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Newline-delimited `key:value` tags attached to Datadog events.
+        """
+        return pulumi.get(self, "datadog_tags")
+
+    @datadog_tags.setter
+    def datadog_tags(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "datadog_tags", value)
+
+
+class NotificationServiceOpenTelemetryTracingArgsDict(TypedDict):
+    endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The OTLP HTTP endpoint. Required on create.
+    """
+    headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+    """
+    resource_attributes: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional OpenTelemetry resource attributes.
+    """
+    service_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The OpenTelemetry service name. Defaults to `buildkite`.
+    """
+
+@pulumi.input_type
+class NotificationServiceOpenTelemetryTracingArgs:
+    def __init__(__self__, *,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 resource_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 service_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] endpoint: The OTLP HTTP endpoint. Required on create.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] resource_attributes: Additional OpenTelemetry resource attributes.
+        :param pulumi.Input[_builtins.str] service_name: The OpenTelemetry service name. Defaults to `buildkite`.
+        """
+        if endpoint is not None:
+            pulumi.set(__self__, "endpoint", endpoint)
+        if headers is not None:
+            pulumi.set(__self__, "headers", headers)
+        if resource_attributes is not None:
+            pulumi.set(__self__, "resource_attributes", resource_attributes)
+        if service_name is not None:
+            pulumi.set(__self__, "service_name", service_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OTLP HTTP endpoint. Required on create.
+        """
+        return pulumi.get(self, "endpoint")
+
+    @endpoint.setter
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+        """
+        return pulumi.get(self, "headers")
+
+    @headers.setter
+    def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceAttributes")
+    def resource_attributes(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional OpenTelemetry resource attributes.
+        """
+        return pulumi.get(self, "resource_attributes")
+
+    @resource_attributes.setter
+    def resource_attributes(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "resource_attributes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceName")
+    def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OpenTelemetry service name. Defaults to `buildkite`.
+        """
+        return pulumi.get(self, "service_name")
+
+    @service_name.setter
+    def service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "service_name", value)
+
+
+class NotificationServiceWebhookArgsDict(TypedDict):
+    events: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The webhook event names to deliver.
+    """
+    tls_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to verify the webhook endpoint's TLS certificate.
+    """
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `token_wo` to keep the token out of state.
+    """
+    token_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How the webhook token authenticates deliveries.
+    """
+    token_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `token_wo_version`. Conflicts with `token`. Sent on creation and when `token_wo_version` changes; changes made outside Terraform cannot be detected.
+    """
+    token_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    A positive version number for `token_wo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `token_wo`.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The URL that receives webhook deliveries. Stored in Terraform state; use `url_wo` for URLs containing credentials. Set either `url` or `url_wo` when creating a webhook service.
+    """
+    url_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `url_wo_version`. Conflicts with `url`. Sent on creation and when `url_wo_version` changes; changes made outside Terraform cannot be detected.
+    """
+    url_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    A positive version number for `url_wo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `url_wo`.
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+    """
+
+@pulumi.input_type
+class NotificationServiceWebhookArgs:
+    def __init__(__self__, *,
+                 events: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tls_verify: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 url_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 url_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 version: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] events: The webhook event names to deliver.
+        :param pulumi.Input[_builtins.bool] tls_verify: Whether to verify the webhook endpoint's TLS certificate.
+        :param pulumi.Input[_builtins.str] token: The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `token_wo` to keep the token out of state.
+        :param pulumi.Input[_builtins.str] token_mode: How the webhook token authenticates deliveries.
+        :param pulumi.Input[_builtins.str] token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `token_wo_version`. Conflicts with `token`. Sent on creation and when `token_wo_version` changes; changes made outside Terraform cannot be detected.
+        :param pulumi.Input[_builtins.int] token_wo_version: A positive version number for `token_wo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `token_wo`.
+        :param pulumi.Input[_builtins.str] url: The URL that receives webhook deliveries. Stored in Terraform state; use `url_wo` for URLs containing credentials. Set either `url` or `url_wo` when creating a webhook service.
+        :param pulumi.Input[_builtins.str] url_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `url_wo_version`. Conflicts with `url`. Sent on creation and when `url_wo_version` changes; changes made outside Terraform cannot be detected.
+        :param pulumi.Input[_builtins.int] url_wo_version: A positive version number for `url_wo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `url_wo`.
+        :param pulumi.Input[_builtins.int] version: The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+        """
+        if events is not None:
+            pulumi.set(__self__, "events", events)
+        if tls_verify is not None:
+            pulumi.set(__self__, "tls_verify", tls_verify)
+        if token is not None:
+            pulumi.set(__self__, "token", token)
+        if token_mode is not None:
+            pulumi.set(__self__, "token_mode", token_mode)
+        if token_wo is not None:
+            pulumi.set(__self__, "token_wo", token_wo)
+        if token_wo_version is not None:
+            pulumi.set(__self__, "token_wo_version", token_wo_version)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if url_wo is not None:
+            pulumi.set(__self__, "url_wo", url_wo)
+        if url_wo_version is not None:
+            pulumi.set(__self__, "url_wo_version", url_wo_version)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def events(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The webhook event names to deliver.
+        """
+        return pulumi.get(self, "events")
+
+    @events.setter
+    def events(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "events", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tlsVerify")
+    def tls_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to verify the webhook endpoint's TLS certificate.
+        """
+        return pulumi.get(self, "tls_verify")
+
+    @tls_verify.setter
+    def tls_verify(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "tls_verify", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `token_wo` to keep the token out of state.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenMode")
+    def token_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How the webhook token authenticates deliveries.
+        """
+        return pulumi.get(self, "token_mode")
+
+    @token_mode.setter
+    def token_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWo")
+    def token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `token_wo_version`. Conflicts with `token`. Sent on creation and when `token_wo_version` changes; changes made outside Terraform cannot be detected.
+        """
+        return pulumi.get(self, "token_wo")
+
+    @token_wo.setter
+    def token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenWoVersion")
+    def token_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        A positive version number for `token_wo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `token_wo`.
+        """
+        return pulumi.get(self, "token_wo_version")
+
+    @token_wo_version.setter
+    def token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "token_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The URL that receives webhook deliveries. Stored in Terraform state; use `url_wo` for URLs containing credentials. Set either `url` or `url_wo` when creating a webhook service.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlWo")
+    def url_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `url_wo_version`. Conflicts with `url`. Sent on creation and when `url_wo_version` changes; changes made outside Terraform cannot be detected.
+        """
+        return pulumi.get(self, "url_wo")
+
+    @url_wo.setter
+    def url_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="urlWoVersion")
+    def url_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        A positive version number for `url_wo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `url_wo`.
+        """
+        return pulumi.get(self, "url_wo_version")
+
+    @url_wo_version.setter
+    def url_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "url_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "version", value)
+
+
+class OrganizationAllowedApiIpEntryArgsDict(TypedDict):
+    ip_address: pulumi.Input[_builtins.str]
+    """
+    An IP address or CIDR allowed to access the API.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A description of up to 255 characters. Defaults to an empty string.
+    """
+
+@pulumi.input_type
+class OrganizationAllowedApiIpEntryArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: An IP address or CIDR allowed to access the API.
+        :param pulumi.Input[_builtins.str] description: A description of up to 255 characters. Defaults to an empty string.
+        """
+        pulumi.set(__self__, "ip_address", ip_address)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[_builtins.str]:
+        """
+        An IP address or CIDR allowed to access the API.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A description of up to 255 characters. Defaults to an empty string.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+
+class OrganizationAllowedBrowserIpEntryArgsDict(TypedDict):
+    ip_address: pulumi.Input[_builtins.str]
+    """
+    An IPv4/IPv6 host or CIDR allowed browser access.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A description of up to 255 characters. Defaults to an empty string.
+    """
+
+@pulumi.input_type
+class OrganizationAllowedBrowserIpEntryArgs:
+    def __init__(__self__, *,
+                 ip_address: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ip_address: An IPv4/IPv6 host or CIDR allowed browser access.
+        :param pulumi.Input[_builtins.str] description: A description of up to 255 characters. Defaults to an empty string.
+        """
+        pulumi.set(__self__, "ip_address", ip_address)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> pulumi.Input[_builtins.str]:
+        """
+        An IPv4/IPv6 host or CIDR allowed browser access.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @ip_address.setter
+    def ip_address(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A description of up to 255 characters. Defaults to an empty string.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+
 class PortalCreatedByArgsDict(TypedDict):
-    email: NotRequired[pulumi.Input[_builtins.str]]
+    email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The email of the user.
     """
-    name: NotRequired[pulumi.Input[_builtins.str]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the user.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UUID of the user.
     """
@@ -36,9 +608,9 @@ class PortalCreatedByArgsDict(TypedDict):
 @pulumi.input_type
 class PortalCreatedByArgs:
     def __init__(__self__, *,
-                 email: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None):
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] email: The email of the user.
         :param pulumi.Input[_builtins.str] name: The name of the user.
@@ -53,38 +625,105 @@ class PortalCreatedByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The email of the user.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the user.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UUID of the user.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
+
+
+class WorkloadIdentityResourceGrantArgsDict(TypedDict):
+    access: pulumi.Input[_builtins.str]
+    """
+    Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The type of resource to grant: `pipeline`, `team`, or `cluster`.
+    """
+    ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+    """
+
+@pulumi.input_type
+class WorkloadIdentityResourceGrantArgs:
+    def __init__(__self__, *,
+                 access: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] access: Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+        :param pulumi.Input[_builtins.str] type: The type of resource to grant: `pipeline`, `team`, or `cluster`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ids: The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+        """
+        pulumi.set(__self__, "access", access)
+        pulumi.set(__self__, "type", type)
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+
+    @_builtins.property
+    @pulumi.getter
+    def access(self) -> pulumi.Input[_builtins.str]:
+        """
+        Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+        """
+        return pulumi.get(self, "access")
+
+    @access.setter
+    def access(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "access", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The type of resource to grant: `pipeline`, `team`, or `cluster`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+        """
+        return pulumi.get(self, "ids")
+
+    @ids.setter
+    def ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ids", value)
 
 

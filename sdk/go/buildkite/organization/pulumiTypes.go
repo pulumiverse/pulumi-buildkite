@@ -13,6 +13,1097 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type NotificationServiceAwsEventBridge struct {
+	// The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+	AwsAccountId *string `pulumi:"awsAccountId"`
+	// The AWS region for the partner event source. Required on create and immutable.
+	AwsRegion *string `pulumi:"awsRegion"`
+	// The AWS partner event source created for this service.
+	EventSourceName *string `pulumi:"eventSourceName"`
+	// A build meta-data pattern to include in EventBridge payloads.
+	IncludeBuildMetaData *string `pulumi:"includeBuildMetaData"`
+}
+
+// NotificationServiceAwsEventBridgeInput is an input type that accepts NotificationServiceAwsEventBridgeArgs and NotificationServiceAwsEventBridgeOutput values.
+// You can construct a concrete instance of `NotificationServiceAwsEventBridgeInput` via:
+//
+//	NotificationServiceAwsEventBridgeArgs{...}
+type NotificationServiceAwsEventBridgeInput interface {
+	pulumi.Input
+
+	ToNotificationServiceAwsEventBridgeOutput() NotificationServiceAwsEventBridgeOutput
+	ToNotificationServiceAwsEventBridgeOutputWithContext(context.Context) NotificationServiceAwsEventBridgeOutput
+}
+
+type NotificationServiceAwsEventBridgeArgs struct {
+	// The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+	AwsAccountId pulumi.StringPtrInput `pulumi:"awsAccountId"`
+	// The AWS region for the partner event source. Required on create and immutable.
+	AwsRegion pulumi.StringPtrInput `pulumi:"awsRegion"`
+	// The AWS partner event source created for this service.
+	EventSourceName pulumi.StringPtrInput `pulumi:"eventSourceName"`
+	// A build meta-data pattern to include in EventBridge payloads.
+	IncludeBuildMetaData pulumi.StringPtrInput `pulumi:"includeBuildMetaData"`
+}
+
+func (NotificationServiceAwsEventBridgeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceAwsEventBridge)(nil)).Elem()
+}
+
+func (i NotificationServiceAwsEventBridgeArgs) ToNotificationServiceAwsEventBridgeOutput() NotificationServiceAwsEventBridgeOutput {
+	return i.ToNotificationServiceAwsEventBridgeOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceAwsEventBridgeArgs) ToNotificationServiceAwsEventBridgeOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceAwsEventBridgeOutput)
+}
+
+func (i NotificationServiceAwsEventBridgeArgs) ToNotificationServiceAwsEventBridgePtrOutput() NotificationServiceAwsEventBridgePtrOutput {
+	return i.ToNotificationServiceAwsEventBridgePtrOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceAwsEventBridgeArgs) ToNotificationServiceAwsEventBridgePtrOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceAwsEventBridgeOutput).ToNotificationServiceAwsEventBridgePtrOutputWithContext(ctx)
+}
+
+// NotificationServiceAwsEventBridgePtrInput is an input type that accepts NotificationServiceAwsEventBridgeArgs, NotificationServiceAwsEventBridgePtr and NotificationServiceAwsEventBridgePtrOutput values.
+// You can construct a concrete instance of `NotificationServiceAwsEventBridgePtrInput` via:
+//
+//	        NotificationServiceAwsEventBridgeArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationServiceAwsEventBridgePtrInput interface {
+	pulumi.Input
+
+	ToNotificationServiceAwsEventBridgePtrOutput() NotificationServiceAwsEventBridgePtrOutput
+	ToNotificationServiceAwsEventBridgePtrOutputWithContext(context.Context) NotificationServiceAwsEventBridgePtrOutput
+}
+
+type notificationServiceAwsEventBridgePtrType NotificationServiceAwsEventBridgeArgs
+
+func NotificationServiceAwsEventBridgePtr(v *NotificationServiceAwsEventBridgeArgs) NotificationServiceAwsEventBridgePtrInput {
+	return (*notificationServiceAwsEventBridgePtrType)(v)
+}
+
+func (*notificationServiceAwsEventBridgePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceAwsEventBridge)(nil)).Elem()
+}
+
+func (i *notificationServiceAwsEventBridgePtrType) ToNotificationServiceAwsEventBridgePtrOutput() NotificationServiceAwsEventBridgePtrOutput {
+	return i.ToNotificationServiceAwsEventBridgePtrOutputWithContext(context.Background())
+}
+
+func (i *notificationServiceAwsEventBridgePtrType) ToNotificationServiceAwsEventBridgePtrOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceAwsEventBridgePtrOutput)
+}
+
+type NotificationServiceAwsEventBridgeOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceAwsEventBridgeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceAwsEventBridge)(nil)).Elem()
+}
+
+func (o NotificationServiceAwsEventBridgeOutput) ToNotificationServiceAwsEventBridgeOutput() NotificationServiceAwsEventBridgeOutput {
+	return o
+}
+
+func (o NotificationServiceAwsEventBridgeOutput) ToNotificationServiceAwsEventBridgeOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgeOutput {
+	return o
+}
+
+func (o NotificationServiceAwsEventBridgeOutput) ToNotificationServiceAwsEventBridgePtrOutput() NotificationServiceAwsEventBridgePtrOutput {
+	return o.ToNotificationServiceAwsEventBridgePtrOutputWithContext(context.Background())
+}
+
+func (o NotificationServiceAwsEventBridgeOutput) ToNotificationServiceAwsEventBridgePtrOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationServiceAwsEventBridge) *NotificationServiceAwsEventBridge {
+		return &v
+	}).(NotificationServiceAwsEventBridgePtrOutput)
+}
+
+// The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+func (o NotificationServiceAwsEventBridgeOutput) AwsAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceAwsEventBridge) *string { return v.AwsAccountId }).(pulumi.StringPtrOutput)
+}
+
+// The AWS region for the partner event source. Required on create and immutable.
+func (o NotificationServiceAwsEventBridgeOutput) AwsRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceAwsEventBridge) *string { return v.AwsRegion }).(pulumi.StringPtrOutput)
+}
+
+// The AWS partner event source created for this service.
+func (o NotificationServiceAwsEventBridgeOutput) EventSourceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceAwsEventBridge) *string { return v.EventSourceName }).(pulumi.StringPtrOutput)
+}
+
+// A build meta-data pattern to include in EventBridge payloads.
+func (o NotificationServiceAwsEventBridgeOutput) IncludeBuildMetaData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceAwsEventBridge) *string { return v.IncludeBuildMetaData }).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceAwsEventBridgePtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceAwsEventBridgePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceAwsEventBridge)(nil)).Elem()
+}
+
+func (o NotificationServiceAwsEventBridgePtrOutput) ToNotificationServiceAwsEventBridgePtrOutput() NotificationServiceAwsEventBridgePtrOutput {
+	return o
+}
+
+func (o NotificationServiceAwsEventBridgePtrOutput) ToNotificationServiceAwsEventBridgePtrOutputWithContext(ctx context.Context) NotificationServiceAwsEventBridgePtrOutput {
+	return o
+}
+
+func (o NotificationServiceAwsEventBridgePtrOutput) Elem() NotificationServiceAwsEventBridgeOutput {
+	return o.ApplyT(func(v *NotificationServiceAwsEventBridge) NotificationServiceAwsEventBridge {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationServiceAwsEventBridge
+		return ret
+	}).(NotificationServiceAwsEventBridgeOutput)
+}
+
+// The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+func (o NotificationServiceAwsEventBridgePtrOutput) AwsAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceAwsEventBridge) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AwsAccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The AWS region for the partner event source. Required on create and immutable.
+func (o NotificationServiceAwsEventBridgePtrOutput) AwsRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceAwsEventBridge) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AwsRegion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The AWS partner event source created for this service.
+func (o NotificationServiceAwsEventBridgePtrOutput) EventSourceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceAwsEventBridge) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EventSourceName
+	}).(pulumi.StringPtrOutput)
+}
+
+// A build meta-data pattern to include in EventBridge payloads.
+func (o NotificationServiceAwsEventBridgePtrOutput) IncludeBuildMetaData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceAwsEventBridge) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeBuildMetaData
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceDatadogPipelineVisibility struct {
+	// The Datadog API key. Required on create and masked by the API.
+	ApiKey *string `pulumi:"apiKey"`
+	// The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+	DatadogSite *string `pulumi:"datadogSite"`
+	// Newline-delimited `key:value` tags attached to Datadog events.
+	DatadogTags *string `pulumi:"datadogTags"`
+}
+
+// NotificationServiceDatadogPipelineVisibilityInput is an input type that accepts NotificationServiceDatadogPipelineVisibilityArgs and NotificationServiceDatadogPipelineVisibilityOutput values.
+// You can construct a concrete instance of `NotificationServiceDatadogPipelineVisibilityInput` via:
+//
+//	NotificationServiceDatadogPipelineVisibilityArgs{...}
+type NotificationServiceDatadogPipelineVisibilityInput interface {
+	pulumi.Input
+
+	ToNotificationServiceDatadogPipelineVisibilityOutput() NotificationServiceDatadogPipelineVisibilityOutput
+	ToNotificationServiceDatadogPipelineVisibilityOutputWithContext(context.Context) NotificationServiceDatadogPipelineVisibilityOutput
+}
+
+type NotificationServiceDatadogPipelineVisibilityArgs struct {
+	// The Datadog API key. Required on create and masked by the API.
+	ApiKey pulumi.StringPtrInput `pulumi:"apiKey"`
+	// The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+	DatadogSite pulumi.StringPtrInput `pulumi:"datadogSite"`
+	// Newline-delimited `key:value` tags attached to Datadog events.
+	DatadogTags pulumi.StringPtrInput `pulumi:"datadogTags"`
+}
+
+func (NotificationServiceDatadogPipelineVisibilityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceDatadogPipelineVisibility)(nil)).Elem()
+}
+
+func (i NotificationServiceDatadogPipelineVisibilityArgs) ToNotificationServiceDatadogPipelineVisibilityOutput() NotificationServiceDatadogPipelineVisibilityOutput {
+	return i.ToNotificationServiceDatadogPipelineVisibilityOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceDatadogPipelineVisibilityArgs) ToNotificationServiceDatadogPipelineVisibilityOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceDatadogPipelineVisibilityOutput)
+}
+
+func (i NotificationServiceDatadogPipelineVisibilityArgs) ToNotificationServiceDatadogPipelineVisibilityPtrOutput() NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return i.ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceDatadogPipelineVisibilityArgs) ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceDatadogPipelineVisibilityOutput).ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(ctx)
+}
+
+// NotificationServiceDatadogPipelineVisibilityPtrInput is an input type that accepts NotificationServiceDatadogPipelineVisibilityArgs, NotificationServiceDatadogPipelineVisibilityPtr and NotificationServiceDatadogPipelineVisibilityPtrOutput values.
+// You can construct a concrete instance of `NotificationServiceDatadogPipelineVisibilityPtrInput` via:
+//
+//	        NotificationServiceDatadogPipelineVisibilityArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationServiceDatadogPipelineVisibilityPtrInput interface {
+	pulumi.Input
+
+	ToNotificationServiceDatadogPipelineVisibilityPtrOutput() NotificationServiceDatadogPipelineVisibilityPtrOutput
+	ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(context.Context) NotificationServiceDatadogPipelineVisibilityPtrOutput
+}
+
+type notificationServiceDatadogPipelineVisibilityPtrType NotificationServiceDatadogPipelineVisibilityArgs
+
+func NotificationServiceDatadogPipelineVisibilityPtr(v *NotificationServiceDatadogPipelineVisibilityArgs) NotificationServiceDatadogPipelineVisibilityPtrInput {
+	return (*notificationServiceDatadogPipelineVisibilityPtrType)(v)
+}
+
+func (*notificationServiceDatadogPipelineVisibilityPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceDatadogPipelineVisibility)(nil)).Elem()
+}
+
+func (i *notificationServiceDatadogPipelineVisibilityPtrType) ToNotificationServiceDatadogPipelineVisibilityPtrOutput() NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return i.ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationServiceDatadogPipelineVisibilityPtrType) ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceDatadogPipelineVisibilityPtrOutput)
+}
+
+type NotificationServiceDatadogPipelineVisibilityOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceDatadogPipelineVisibilityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceDatadogPipelineVisibility)(nil)).Elem()
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityOutput) ToNotificationServiceDatadogPipelineVisibilityOutput() NotificationServiceDatadogPipelineVisibilityOutput {
+	return o
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityOutput) ToNotificationServiceDatadogPipelineVisibilityOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityOutput {
+	return o
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityOutput) ToNotificationServiceDatadogPipelineVisibilityPtrOutput() NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return o.ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityOutput) ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationServiceDatadogPipelineVisibility) *NotificationServiceDatadogPipelineVisibility {
+		return &v
+	}).(NotificationServiceDatadogPipelineVisibilityPtrOutput)
+}
+
+// The Datadog API key. Required on create and masked by the API.
+func (o NotificationServiceDatadogPipelineVisibilityOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceDatadogPipelineVisibility) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+func (o NotificationServiceDatadogPipelineVisibilityOutput) DatadogSite() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceDatadogPipelineVisibility) *string { return v.DatadogSite }).(pulumi.StringPtrOutput)
+}
+
+// Newline-delimited `key:value` tags attached to Datadog events.
+func (o NotificationServiceDatadogPipelineVisibilityOutput) DatadogTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceDatadogPipelineVisibility) *string { return v.DatadogTags }).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceDatadogPipelineVisibilityPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceDatadogPipelineVisibilityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceDatadogPipelineVisibility)(nil)).Elem()
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) ToNotificationServiceDatadogPipelineVisibilityPtrOutput() NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return o
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) ToNotificationServiceDatadogPipelineVisibilityPtrOutputWithContext(ctx context.Context) NotificationServiceDatadogPipelineVisibilityPtrOutput {
+	return o
+}
+
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) Elem() NotificationServiceDatadogPipelineVisibilityOutput {
+	return o.ApplyT(func(v *NotificationServiceDatadogPipelineVisibility) NotificationServiceDatadogPipelineVisibility {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationServiceDatadogPipelineVisibility
+		return ret
+	}).(NotificationServiceDatadogPipelineVisibilityOutput)
+}
+
+// The Datadog API key. Required on create and masked by the API.
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) ApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceDatadogPipelineVisibility) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) DatadogSite() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceDatadogPipelineVisibility) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DatadogSite
+	}).(pulumi.StringPtrOutput)
+}
+
+// Newline-delimited `key:value` tags attached to Datadog events.
+func (o NotificationServiceDatadogPipelineVisibilityPtrOutput) DatadogTags() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceDatadogPipelineVisibility) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DatadogTags
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceOpenTelemetryTracing struct {
+	// The OTLP HTTP endpoint. Required on create.
+	Endpoint *string `pulumi:"endpoint"`
+	// Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+	Headers map[string]string `pulumi:"headers"`
+	// Additional OpenTelemetry resource attributes.
+	ResourceAttributes map[string]string `pulumi:"resourceAttributes"`
+	// The OpenTelemetry service name. Defaults to `buildkite`.
+	ServiceName *string `pulumi:"serviceName"`
+}
+
+// NotificationServiceOpenTelemetryTracingInput is an input type that accepts NotificationServiceOpenTelemetryTracingArgs and NotificationServiceOpenTelemetryTracingOutput values.
+// You can construct a concrete instance of `NotificationServiceOpenTelemetryTracingInput` via:
+//
+//	NotificationServiceOpenTelemetryTracingArgs{...}
+type NotificationServiceOpenTelemetryTracingInput interface {
+	pulumi.Input
+
+	ToNotificationServiceOpenTelemetryTracingOutput() NotificationServiceOpenTelemetryTracingOutput
+	ToNotificationServiceOpenTelemetryTracingOutputWithContext(context.Context) NotificationServiceOpenTelemetryTracingOutput
+}
+
+type NotificationServiceOpenTelemetryTracingArgs struct {
+	// The OTLP HTTP endpoint. Required on create.
+	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
+	// Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+	Headers pulumi.StringMapInput `pulumi:"headers"`
+	// Additional OpenTelemetry resource attributes.
+	ResourceAttributes pulumi.StringMapInput `pulumi:"resourceAttributes"`
+	// The OpenTelemetry service name. Defaults to `buildkite`.
+	ServiceName pulumi.StringPtrInput `pulumi:"serviceName"`
+}
+
+func (NotificationServiceOpenTelemetryTracingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceOpenTelemetryTracing)(nil)).Elem()
+}
+
+func (i NotificationServiceOpenTelemetryTracingArgs) ToNotificationServiceOpenTelemetryTracingOutput() NotificationServiceOpenTelemetryTracingOutput {
+	return i.ToNotificationServiceOpenTelemetryTracingOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceOpenTelemetryTracingArgs) ToNotificationServiceOpenTelemetryTracingOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceOpenTelemetryTracingOutput)
+}
+
+func (i NotificationServiceOpenTelemetryTracingArgs) ToNotificationServiceOpenTelemetryTracingPtrOutput() NotificationServiceOpenTelemetryTracingPtrOutput {
+	return i.ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceOpenTelemetryTracingArgs) ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceOpenTelemetryTracingOutput).ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(ctx)
+}
+
+// NotificationServiceOpenTelemetryTracingPtrInput is an input type that accepts NotificationServiceOpenTelemetryTracingArgs, NotificationServiceOpenTelemetryTracingPtr and NotificationServiceOpenTelemetryTracingPtrOutput values.
+// You can construct a concrete instance of `NotificationServiceOpenTelemetryTracingPtrInput` via:
+//
+//	        NotificationServiceOpenTelemetryTracingArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationServiceOpenTelemetryTracingPtrInput interface {
+	pulumi.Input
+
+	ToNotificationServiceOpenTelemetryTracingPtrOutput() NotificationServiceOpenTelemetryTracingPtrOutput
+	ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(context.Context) NotificationServiceOpenTelemetryTracingPtrOutput
+}
+
+type notificationServiceOpenTelemetryTracingPtrType NotificationServiceOpenTelemetryTracingArgs
+
+func NotificationServiceOpenTelemetryTracingPtr(v *NotificationServiceOpenTelemetryTracingArgs) NotificationServiceOpenTelemetryTracingPtrInput {
+	return (*notificationServiceOpenTelemetryTracingPtrType)(v)
+}
+
+func (*notificationServiceOpenTelemetryTracingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceOpenTelemetryTracing)(nil)).Elem()
+}
+
+func (i *notificationServiceOpenTelemetryTracingPtrType) ToNotificationServiceOpenTelemetryTracingPtrOutput() NotificationServiceOpenTelemetryTracingPtrOutput {
+	return i.ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationServiceOpenTelemetryTracingPtrType) ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceOpenTelemetryTracingPtrOutput)
+}
+
+type NotificationServiceOpenTelemetryTracingOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceOpenTelemetryTracingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceOpenTelemetryTracing)(nil)).Elem()
+}
+
+func (o NotificationServiceOpenTelemetryTracingOutput) ToNotificationServiceOpenTelemetryTracingOutput() NotificationServiceOpenTelemetryTracingOutput {
+	return o
+}
+
+func (o NotificationServiceOpenTelemetryTracingOutput) ToNotificationServiceOpenTelemetryTracingOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingOutput {
+	return o
+}
+
+func (o NotificationServiceOpenTelemetryTracingOutput) ToNotificationServiceOpenTelemetryTracingPtrOutput() NotificationServiceOpenTelemetryTracingPtrOutput {
+	return o.ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationServiceOpenTelemetryTracingOutput) ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationServiceOpenTelemetryTracing) *NotificationServiceOpenTelemetryTracing {
+		return &v
+	}).(NotificationServiceOpenTelemetryTracingPtrOutput)
+}
+
+// The OTLP HTTP endpoint. Required on create.
+func (o NotificationServiceOpenTelemetryTracingOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceOpenTelemetryTracing) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+// Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+func (o NotificationServiceOpenTelemetryTracingOutput) Headers() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationServiceOpenTelemetryTracing) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
+}
+
+// Additional OpenTelemetry resource attributes.
+func (o NotificationServiceOpenTelemetryTracingOutput) ResourceAttributes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationServiceOpenTelemetryTracing) map[string]string { return v.ResourceAttributes }).(pulumi.StringMapOutput)
+}
+
+// The OpenTelemetry service name. Defaults to `buildkite`.
+func (o NotificationServiceOpenTelemetryTracingOutput) ServiceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceOpenTelemetryTracing) *string { return v.ServiceName }).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceOpenTelemetryTracingPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceOpenTelemetryTracingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceOpenTelemetryTracing)(nil)).Elem()
+}
+
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) ToNotificationServiceOpenTelemetryTracingPtrOutput() NotificationServiceOpenTelemetryTracingPtrOutput {
+	return o
+}
+
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) ToNotificationServiceOpenTelemetryTracingPtrOutputWithContext(ctx context.Context) NotificationServiceOpenTelemetryTracingPtrOutput {
+	return o
+}
+
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) Elem() NotificationServiceOpenTelemetryTracingOutput {
+	return o.ApplyT(func(v *NotificationServiceOpenTelemetryTracing) NotificationServiceOpenTelemetryTracing {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationServiceOpenTelemetryTracing
+		return ret
+	}).(NotificationServiceOpenTelemetryTracingOutput)
+}
+
+// The OTLP HTTP endpoint. Required on create.
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceOpenTelemetryTracing) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+// Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) Headers() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationServiceOpenTelemetryTracing) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Headers
+	}).(pulumi.StringMapOutput)
+}
+
+// Additional OpenTelemetry resource attributes.
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) ResourceAttributes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationServiceOpenTelemetryTracing) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceAttributes
+	}).(pulumi.StringMapOutput)
+}
+
+// The OpenTelemetry service name. Defaults to `buildkite`.
+func (o NotificationServiceOpenTelemetryTracingPtrOutput) ServiceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceOpenTelemetryTracing) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ServiceName
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationServiceWebhook struct {
+	// The webhook event names to deliver.
+	Events []string `pulumi:"events"`
+	// Whether to verify the webhook endpoint's TLS certificate.
+	TlsVerify *bool `pulumi:"tlsVerify"`
+	// The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+	Token *string `pulumi:"token"`
+	// How the webhook token authenticates deliveries.
+	TokenMode *string `pulumi:"tokenMode"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+	TokenWo *string `pulumi:"tokenWo"`
+	// A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+	TokenWoVersion *int `pulumi:"tokenWoVersion"`
+	// The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+	Url *string `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+	UrlWo *string `pulumi:"urlWo"`
+	// A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+	UrlWoVersion *int `pulumi:"urlWoVersion"`
+	// The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+	Version *int `pulumi:"version"`
+}
+
+// NotificationServiceWebhookInput is an input type that accepts NotificationServiceWebhookArgs and NotificationServiceWebhookOutput values.
+// You can construct a concrete instance of `NotificationServiceWebhookInput` via:
+//
+//	NotificationServiceWebhookArgs{...}
+type NotificationServiceWebhookInput interface {
+	pulumi.Input
+
+	ToNotificationServiceWebhookOutput() NotificationServiceWebhookOutput
+	ToNotificationServiceWebhookOutputWithContext(context.Context) NotificationServiceWebhookOutput
+}
+
+type NotificationServiceWebhookArgs struct {
+	// The webhook event names to deliver.
+	Events pulumi.StringArrayInput `pulumi:"events"`
+	// Whether to verify the webhook endpoint's TLS certificate.
+	TlsVerify pulumi.BoolPtrInput `pulumi:"tlsVerify"`
+	// The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// How the webhook token authenticates deliveries.
+	TokenMode pulumi.StringPtrInput `pulumi:"tokenMode"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+	TokenWo pulumi.StringPtrInput `pulumi:"tokenWo"`
+	// A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+	TokenWoVersion pulumi.IntPtrInput `pulumi:"tokenWoVersion"`
+	// The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+	UrlWo pulumi.StringPtrInput `pulumi:"urlWo"`
+	// A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+	UrlWoVersion pulumi.IntPtrInput `pulumi:"urlWoVersion"`
+	// The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+	Version pulumi.IntPtrInput `pulumi:"version"`
+}
+
+func (NotificationServiceWebhookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceWebhook)(nil)).Elem()
+}
+
+func (i NotificationServiceWebhookArgs) ToNotificationServiceWebhookOutput() NotificationServiceWebhookOutput {
+	return i.ToNotificationServiceWebhookOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceWebhookArgs) ToNotificationServiceWebhookOutputWithContext(ctx context.Context) NotificationServiceWebhookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceWebhookOutput)
+}
+
+func (i NotificationServiceWebhookArgs) ToNotificationServiceWebhookPtrOutput() NotificationServiceWebhookPtrOutput {
+	return i.ToNotificationServiceWebhookPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationServiceWebhookArgs) ToNotificationServiceWebhookPtrOutputWithContext(ctx context.Context) NotificationServiceWebhookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceWebhookOutput).ToNotificationServiceWebhookPtrOutputWithContext(ctx)
+}
+
+// NotificationServiceWebhookPtrInput is an input type that accepts NotificationServiceWebhookArgs, NotificationServiceWebhookPtr and NotificationServiceWebhookPtrOutput values.
+// You can construct a concrete instance of `NotificationServiceWebhookPtrInput` via:
+//
+//	        NotificationServiceWebhookArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationServiceWebhookPtrInput interface {
+	pulumi.Input
+
+	ToNotificationServiceWebhookPtrOutput() NotificationServiceWebhookPtrOutput
+	ToNotificationServiceWebhookPtrOutputWithContext(context.Context) NotificationServiceWebhookPtrOutput
+}
+
+type notificationServiceWebhookPtrType NotificationServiceWebhookArgs
+
+func NotificationServiceWebhookPtr(v *NotificationServiceWebhookArgs) NotificationServiceWebhookPtrInput {
+	return (*notificationServiceWebhookPtrType)(v)
+}
+
+func (*notificationServiceWebhookPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceWebhook)(nil)).Elem()
+}
+
+func (i *notificationServiceWebhookPtrType) ToNotificationServiceWebhookPtrOutput() NotificationServiceWebhookPtrOutput {
+	return i.ToNotificationServiceWebhookPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationServiceWebhookPtrType) ToNotificationServiceWebhookPtrOutputWithContext(ctx context.Context) NotificationServiceWebhookPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationServiceWebhookPtrOutput)
+}
+
+type NotificationServiceWebhookOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceWebhookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationServiceWebhook)(nil)).Elem()
+}
+
+func (o NotificationServiceWebhookOutput) ToNotificationServiceWebhookOutput() NotificationServiceWebhookOutput {
+	return o
+}
+
+func (o NotificationServiceWebhookOutput) ToNotificationServiceWebhookOutputWithContext(ctx context.Context) NotificationServiceWebhookOutput {
+	return o
+}
+
+func (o NotificationServiceWebhookOutput) ToNotificationServiceWebhookPtrOutput() NotificationServiceWebhookPtrOutput {
+	return o.ToNotificationServiceWebhookPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationServiceWebhookOutput) ToNotificationServiceWebhookPtrOutputWithContext(ctx context.Context) NotificationServiceWebhookPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationServiceWebhook) *NotificationServiceWebhook {
+		return &v
+	}).(NotificationServiceWebhookPtrOutput)
+}
+
+// The webhook event names to deliver.
+func (o NotificationServiceWebhookOutput) Events() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) []string { return v.Events }).(pulumi.StringArrayOutput)
+}
+
+// Whether to verify the webhook endpoint's TLS certificate.
+func (o NotificationServiceWebhookOutput) TlsVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *bool { return v.TlsVerify }).(pulumi.BoolPtrOutput)
+}
+
+// The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+func (o NotificationServiceWebhookOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// How the webhook token authenticates deliveries.
+func (o NotificationServiceWebhookOutput) TokenMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *string { return v.TokenMode }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+func (o NotificationServiceWebhookOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *string { return v.TokenWo }).(pulumi.StringPtrOutput)
+}
+
+// A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+func (o NotificationServiceWebhookOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *int { return v.TokenWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+func (o NotificationServiceWebhookOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+func (o NotificationServiceWebhookOutput) UrlWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *string { return v.UrlWo }).(pulumi.StringPtrOutput)
+}
+
+// A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+func (o NotificationServiceWebhookOutput) UrlWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *int { return v.UrlWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+func (o NotificationServiceWebhookOutput) Version() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationServiceWebhook) *int { return v.Version }).(pulumi.IntPtrOutput)
+}
+
+type NotificationServiceWebhookPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationServiceWebhookPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationServiceWebhook)(nil)).Elem()
+}
+
+func (o NotificationServiceWebhookPtrOutput) ToNotificationServiceWebhookPtrOutput() NotificationServiceWebhookPtrOutput {
+	return o
+}
+
+func (o NotificationServiceWebhookPtrOutput) ToNotificationServiceWebhookPtrOutputWithContext(ctx context.Context) NotificationServiceWebhookPtrOutput {
+	return o
+}
+
+func (o NotificationServiceWebhookPtrOutput) Elem() NotificationServiceWebhookOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) NotificationServiceWebhook {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationServiceWebhook
+		return ret
+	}).(NotificationServiceWebhookOutput)
+}
+
+// The webhook event names to deliver.
+func (o NotificationServiceWebhookPtrOutput) Events() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Events
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether to verify the webhook endpoint's TLS certificate.
+func (o NotificationServiceWebhookPtrOutput) TlsVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TlsVerify
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+func (o NotificationServiceWebhookPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// How the webhook token authenticates deliveries.
+func (o NotificationServiceWebhookPtrOutput) TokenMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+func (o NotificationServiceWebhookPtrOutput) TokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+func (o NotificationServiceWebhookPtrOutput) TokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TokenWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
+// The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+func (o NotificationServiceWebhookPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+func (o NotificationServiceWebhookPtrOutput) UrlWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UrlWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+func (o NotificationServiceWebhookPtrOutput) UrlWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UrlWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
+// The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+func (o NotificationServiceWebhookPtrOutput) Version() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationServiceWebhook) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.IntPtrOutput)
+}
+
+type OrganizationAllowedApiIpEntry struct {
+	// A description of up to 255 characters. Defaults to an empty string.
+	Description *string `pulumi:"description"`
+	// An IP address or CIDR allowed to access the API.
+	IpAddress string `pulumi:"ipAddress"`
+}
+
+// OrganizationAllowedApiIpEntryInput is an input type that accepts OrganizationAllowedApiIpEntryArgs and OrganizationAllowedApiIpEntryOutput values.
+// You can construct a concrete instance of `OrganizationAllowedApiIpEntryInput` via:
+//
+//	OrganizationAllowedApiIpEntryArgs{...}
+type OrganizationAllowedApiIpEntryInput interface {
+	pulumi.Input
+
+	ToOrganizationAllowedApiIpEntryOutput() OrganizationAllowedApiIpEntryOutput
+	ToOrganizationAllowedApiIpEntryOutputWithContext(context.Context) OrganizationAllowedApiIpEntryOutput
+}
+
+type OrganizationAllowedApiIpEntryArgs struct {
+	// A description of up to 255 characters. Defaults to an empty string.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// An IP address or CIDR allowed to access the API.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+}
+
+func (OrganizationAllowedApiIpEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAllowedApiIpEntry)(nil)).Elem()
+}
+
+func (i OrganizationAllowedApiIpEntryArgs) ToOrganizationAllowedApiIpEntryOutput() OrganizationAllowedApiIpEntryOutput {
+	return i.ToOrganizationAllowedApiIpEntryOutputWithContext(context.Background())
+}
+
+func (i OrganizationAllowedApiIpEntryArgs) ToOrganizationAllowedApiIpEntryOutputWithContext(ctx context.Context) OrganizationAllowedApiIpEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAllowedApiIpEntryOutput)
+}
+
+// OrganizationAllowedApiIpEntryArrayInput is an input type that accepts OrganizationAllowedApiIpEntryArray and OrganizationAllowedApiIpEntryArrayOutput values.
+// You can construct a concrete instance of `OrganizationAllowedApiIpEntryArrayInput` via:
+//
+//	OrganizationAllowedApiIpEntryArray{ OrganizationAllowedApiIpEntryArgs{...} }
+type OrganizationAllowedApiIpEntryArrayInput interface {
+	pulumi.Input
+
+	ToOrganizationAllowedApiIpEntryArrayOutput() OrganizationAllowedApiIpEntryArrayOutput
+	ToOrganizationAllowedApiIpEntryArrayOutputWithContext(context.Context) OrganizationAllowedApiIpEntryArrayOutput
+}
+
+type OrganizationAllowedApiIpEntryArray []OrganizationAllowedApiIpEntryInput
+
+func (OrganizationAllowedApiIpEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAllowedApiIpEntry)(nil)).Elem()
+}
+
+func (i OrganizationAllowedApiIpEntryArray) ToOrganizationAllowedApiIpEntryArrayOutput() OrganizationAllowedApiIpEntryArrayOutput {
+	return i.ToOrganizationAllowedApiIpEntryArrayOutputWithContext(context.Background())
+}
+
+func (i OrganizationAllowedApiIpEntryArray) ToOrganizationAllowedApiIpEntryArrayOutputWithContext(ctx context.Context) OrganizationAllowedApiIpEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAllowedApiIpEntryArrayOutput)
+}
+
+type OrganizationAllowedApiIpEntryOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAllowedApiIpEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAllowedApiIpEntry)(nil)).Elem()
+}
+
+func (o OrganizationAllowedApiIpEntryOutput) ToOrganizationAllowedApiIpEntryOutput() OrganizationAllowedApiIpEntryOutput {
+	return o
+}
+
+func (o OrganizationAllowedApiIpEntryOutput) ToOrganizationAllowedApiIpEntryOutputWithContext(ctx context.Context) OrganizationAllowedApiIpEntryOutput {
+	return o
+}
+
+// A description of up to 255 characters. Defaults to an empty string.
+func (o OrganizationAllowedApiIpEntryOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OrganizationAllowedApiIpEntry) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// An IP address or CIDR allowed to access the API.
+func (o OrganizationAllowedApiIpEntryOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationAllowedApiIpEntry) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+type OrganizationAllowedApiIpEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAllowedApiIpEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAllowedApiIpEntry)(nil)).Elem()
+}
+
+func (o OrganizationAllowedApiIpEntryArrayOutput) ToOrganizationAllowedApiIpEntryArrayOutput() OrganizationAllowedApiIpEntryArrayOutput {
+	return o
+}
+
+func (o OrganizationAllowedApiIpEntryArrayOutput) ToOrganizationAllowedApiIpEntryArrayOutputWithContext(ctx context.Context) OrganizationAllowedApiIpEntryArrayOutput {
+	return o
+}
+
+func (o OrganizationAllowedApiIpEntryArrayOutput) Index(i pulumi.IntInput) OrganizationAllowedApiIpEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OrganizationAllowedApiIpEntry {
+		return vs[0].([]OrganizationAllowedApiIpEntry)[vs[1].(int)]
+	}).(OrganizationAllowedApiIpEntryOutput)
+}
+
+type OrganizationAllowedBrowserIpEntry struct {
+	// A description of up to 255 characters. Defaults to an empty string.
+	Description *string `pulumi:"description"`
+	// An IPv4/IPv6 host or CIDR allowed browser access.
+	IpAddress string `pulumi:"ipAddress"`
+}
+
+// OrganizationAllowedBrowserIpEntryInput is an input type that accepts OrganizationAllowedBrowserIpEntryArgs and OrganizationAllowedBrowserIpEntryOutput values.
+// You can construct a concrete instance of `OrganizationAllowedBrowserIpEntryInput` via:
+//
+//	OrganizationAllowedBrowserIpEntryArgs{...}
+type OrganizationAllowedBrowserIpEntryInput interface {
+	pulumi.Input
+
+	ToOrganizationAllowedBrowserIpEntryOutput() OrganizationAllowedBrowserIpEntryOutput
+	ToOrganizationAllowedBrowserIpEntryOutputWithContext(context.Context) OrganizationAllowedBrowserIpEntryOutput
+}
+
+type OrganizationAllowedBrowserIpEntryArgs struct {
+	// A description of up to 255 characters. Defaults to an empty string.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// An IPv4/IPv6 host or CIDR allowed browser access.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
+}
+
+func (OrganizationAllowedBrowserIpEntryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAllowedBrowserIpEntry)(nil)).Elem()
+}
+
+func (i OrganizationAllowedBrowserIpEntryArgs) ToOrganizationAllowedBrowserIpEntryOutput() OrganizationAllowedBrowserIpEntryOutput {
+	return i.ToOrganizationAllowedBrowserIpEntryOutputWithContext(context.Background())
+}
+
+func (i OrganizationAllowedBrowserIpEntryArgs) ToOrganizationAllowedBrowserIpEntryOutputWithContext(ctx context.Context) OrganizationAllowedBrowserIpEntryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAllowedBrowserIpEntryOutput)
+}
+
+// OrganizationAllowedBrowserIpEntryArrayInput is an input type that accepts OrganizationAllowedBrowserIpEntryArray and OrganizationAllowedBrowserIpEntryArrayOutput values.
+// You can construct a concrete instance of `OrganizationAllowedBrowserIpEntryArrayInput` via:
+//
+//	OrganizationAllowedBrowserIpEntryArray{ OrganizationAllowedBrowserIpEntryArgs{...} }
+type OrganizationAllowedBrowserIpEntryArrayInput interface {
+	pulumi.Input
+
+	ToOrganizationAllowedBrowserIpEntryArrayOutput() OrganizationAllowedBrowserIpEntryArrayOutput
+	ToOrganizationAllowedBrowserIpEntryArrayOutputWithContext(context.Context) OrganizationAllowedBrowserIpEntryArrayOutput
+}
+
+type OrganizationAllowedBrowserIpEntryArray []OrganizationAllowedBrowserIpEntryInput
+
+func (OrganizationAllowedBrowserIpEntryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAllowedBrowserIpEntry)(nil)).Elem()
+}
+
+func (i OrganizationAllowedBrowserIpEntryArray) ToOrganizationAllowedBrowserIpEntryArrayOutput() OrganizationAllowedBrowserIpEntryArrayOutput {
+	return i.ToOrganizationAllowedBrowserIpEntryArrayOutputWithContext(context.Background())
+}
+
+func (i OrganizationAllowedBrowserIpEntryArray) ToOrganizationAllowedBrowserIpEntryArrayOutputWithContext(ctx context.Context) OrganizationAllowedBrowserIpEntryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationAllowedBrowserIpEntryArrayOutput)
+}
+
+type OrganizationAllowedBrowserIpEntryOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAllowedBrowserIpEntryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationAllowedBrowserIpEntry)(nil)).Elem()
+}
+
+func (o OrganizationAllowedBrowserIpEntryOutput) ToOrganizationAllowedBrowserIpEntryOutput() OrganizationAllowedBrowserIpEntryOutput {
+	return o
+}
+
+func (o OrganizationAllowedBrowserIpEntryOutput) ToOrganizationAllowedBrowserIpEntryOutputWithContext(ctx context.Context) OrganizationAllowedBrowserIpEntryOutput {
+	return o
+}
+
+// A description of up to 255 characters. Defaults to an empty string.
+func (o OrganizationAllowedBrowserIpEntryOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OrganizationAllowedBrowserIpEntry) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// An IPv4/IPv6 host or CIDR allowed browser access.
+func (o OrganizationAllowedBrowserIpEntryOutput) IpAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationAllowedBrowserIpEntry) string { return v.IpAddress }).(pulumi.StringOutput)
+}
+
+type OrganizationAllowedBrowserIpEntryArrayOutput struct{ *pulumi.OutputState }
+
+func (OrganizationAllowedBrowserIpEntryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OrganizationAllowedBrowserIpEntry)(nil)).Elem()
+}
+
+func (o OrganizationAllowedBrowserIpEntryArrayOutput) ToOrganizationAllowedBrowserIpEntryArrayOutput() OrganizationAllowedBrowserIpEntryArrayOutput {
+	return o
+}
+
+func (o OrganizationAllowedBrowserIpEntryArrayOutput) ToOrganizationAllowedBrowserIpEntryArrayOutputWithContext(ctx context.Context) OrganizationAllowedBrowserIpEntryArrayOutput {
+	return o
+}
+
+func (o OrganizationAllowedBrowserIpEntryArrayOutput) Index(i pulumi.IntInput) OrganizationAllowedBrowserIpEntryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OrganizationAllowedBrowserIpEntry {
+		return vs[0].([]OrganizationAllowedBrowserIpEntry)[vs[1].(int)]
+	}).(OrganizationAllowedBrowserIpEntryOutput)
+}
+
 type PortalCreatedBy struct {
 	// The email of the user.
 	Email *string `pulumi:"email"`
@@ -186,6 +1277,121 @@ func (o PortalCreatedByPtrOutput) Uuid() pulumi.StringPtrOutput {
 		}
 		return v.Uuid
 	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadIdentityResourceGrant struct {
+	// Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+	Access string `pulumi:"access"`
+	// The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+	Ids []string `pulumi:"ids"`
+	// The type of resource to grant: `pipeline`, `team`, or `cluster`.
+	Type string `pulumi:"type"`
+}
+
+// WorkloadIdentityResourceGrantInput is an input type that accepts WorkloadIdentityResourceGrantArgs and WorkloadIdentityResourceGrantOutput values.
+// You can construct a concrete instance of `WorkloadIdentityResourceGrantInput` via:
+//
+//	WorkloadIdentityResourceGrantArgs{...}
+type WorkloadIdentityResourceGrantInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityResourceGrantOutput() WorkloadIdentityResourceGrantOutput
+	ToWorkloadIdentityResourceGrantOutputWithContext(context.Context) WorkloadIdentityResourceGrantOutput
+}
+
+type WorkloadIdentityResourceGrantArgs struct {
+	// Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+	Access pulumi.StringInput `pulumi:"access"`
+	// The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// The type of resource to grant: `pipeline`, `team`, or `cluster`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (WorkloadIdentityResourceGrantArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityResourceGrant)(nil)).Elem()
+}
+
+func (i WorkloadIdentityResourceGrantArgs) ToWorkloadIdentityResourceGrantOutput() WorkloadIdentityResourceGrantOutput {
+	return i.ToWorkloadIdentityResourceGrantOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityResourceGrantArgs) ToWorkloadIdentityResourceGrantOutputWithContext(ctx context.Context) WorkloadIdentityResourceGrantOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityResourceGrantOutput)
+}
+
+// WorkloadIdentityResourceGrantArrayInput is an input type that accepts WorkloadIdentityResourceGrantArray and WorkloadIdentityResourceGrantArrayOutput values.
+// You can construct a concrete instance of `WorkloadIdentityResourceGrantArrayInput` via:
+//
+//	WorkloadIdentityResourceGrantArray{ WorkloadIdentityResourceGrantArgs{...} }
+type WorkloadIdentityResourceGrantArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityResourceGrantArrayOutput() WorkloadIdentityResourceGrantArrayOutput
+	ToWorkloadIdentityResourceGrantArrayOutputWithContext(context.Context) WorkloadIdentityResourceGrantArrayOutput
+}
+
+type WorkloadIdentityResourceGrantArray []WorkloadIdentityResourceGrantInput
+
+func (WorkloadIdentityResourceGrantArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityResourceGrant)(nil)).Elem()
+}
+
+func (i WorkloadIdentityResourceGrantArray) ToWorkloadIdentityResourceGrantArrayOutput() WorkloadIdentityResourceGrantArrayOutput {
+	return i.ToWorkloadIdentityResourceGrantArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityResourceGrantArray) ToWorkloadIdentityResourceGrantArrayOutputWithContext(ctx context.Context) WorkloadIdentityResourceGrantArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityResourceGrantArrayOutput)
+}
+
+type WorkloadIdentityResourceGrantOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityResourceGrantOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityResourceGrant)(nil)).Elem()
+}
+
+func (o WorkloadIdentityResourceGrantOutput) ToWorkloadIdentityResourceGrantOutput() WorkloadIdentityResourceGrantOutput {
+	return o
+}
+
+func (o WorkloadIdentityResourceGrantOutput) ToWorkloadIdentityResourceGrantOutputWithContext(ctx context.Context) WorkloadIdentityResourceGrantOutput {
+	return o
+}
+
+// Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+func (o WorkloadIdentityResourceGrantOutput) Access() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityResourceGrant) string { return v.Access }).(pulumi.StringOutput)
+}
+
+// The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+func (o WorkloadIdentityResourceGrantOutput) Ids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkloadIdentityResourceGrant) []string { return v.Ids }).(pulumi.StringArrayOutput)
+}
+
+// The type of resource to grant: `pipeline`, `team`, or `cluster`.
+func (o WorkloadIdentityResourceGrantOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityResourceGrant) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type WorkloadIdentityResourceGrantArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityResourceGrantArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityResourceGrant)(nil)).Elem()
+}
+
+func (o WorkloadIdentityResourceGrantArrayOutput) ToWorkloadIdentityResourceGrantArrayOutput() WorkloadIdentityResourceGrantArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityResourceGrantArrayOutput) ToWorkloadIdentityResourceGrantArrayOutputWithContext(ctx context.Context) WorkloadIdentityResourceGrantArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityResourceGrantArrayOutput) Index(i pulumi.IntInput) WorkloadIdentityResourceGrantOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadIdentityResourceGrant {
+		return vs[0].([]WorkloadIdentityResourceGrant)[vs[1].(int)]
+	}).(WorkloadIdentityResourceGrantOutput)
 }
 
 type GetMembersMember struct {
@@ -622,16 +1828,44 @@ func (o GetPortalsPortalCreatedByOutput) Uuid() pulumi.StringOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceAwsEventBridgeInput)(nil)).Elem(), NotificationServiceAwsEventBridgeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceAwsEventBridgePtrInput)(nil)).Elem(), NotificationServiceAwsEventBridgeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceDatadogPipelineVisibilityInput)(nil)).Elem(), NotificationServiceDatadogPipelineVisibilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceDatadogPipelineVisibilityPtrInput)(nil)).Elem(), NotificationServiceDatadogPipelineVisibilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceOpenTelemetryTracingInput)(nil)).Elem(), NotificationServiceOpenTelemetryTracingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceOpenTelemetryTracingPtrInput)(nil)).Elem(), NotificationServiceOpenTelemetryTracingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceWebhookInput)(nil)).Elem(), NotificationServiceWebhookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationServiceWebhookPtrInput)(nil)).Elem(), NotificationServiceWebhookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAllowedApiIpEntryInput)(nil)).Elem(), OrganizationAllowedApiIpEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAllowedApiIpEntryArrayInput)(nil)).Elem(), OrganizationAllowedApiIpEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAllowedBrowserIpEntryInput)(nil)).Elem(), OrganizationAllowedBrowserIpEntryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationAllowedBrowserIpEntryArrayInput)(nil)).Elem(), OrganizationAllowedBrowserIpEntryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PortalCreatedByInput)(nil)).Elem(), PortalCreatedByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PortalCreatedByPtrInput)(nil)).Elem(), PortalCreatedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityResourceGrantInput)(nil)).Elem(), WorkloadIdentityResourceGrantArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityResourceGrantArrayInput)(nil)).Elem(), WorkloadIdentityResourceGrantArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersMemberInput)(nil)).Elem(), GetMembersMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersMemberArrayInput)(nil)).Elem(), GetMembersMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPortalCreatedByInput)(nil)).Elem(), GetPortalCreatedByArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPortalsPortalInput)(nil)).Elem(), GetPortalsPortalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPortalsPortalArrayInput)(nil)).Elem(), GetPortalsPortalArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPortalsPortalCreatedByInput)(nil)).Elem(), GetPortalsPortalCreatedByArgs{})
+	pulumi.RegisterOutputType(NotificationServiceAwsEventBridgeOutput{})
+	pulumi.RegisterOutputType(NotificationServiceAwsEventBridgePtrOutput{})
+	pulumi.RegisterOutputType(NotificationServiceDatadogPipelineVisibilityOutput{})
+	pulumi.RegisterOutputType(NotificationServiceDatadogPipelineVisibilityPtrOutput{})
+	pulumi.RegisterOutputType(NotificationServiceOpenTelemetryTracingOutput{})
+	pulumi.RegisterOutputType(NotificationServiceOpenTelemetryTracingPtrOutput{})
+	pulumi.RegisterOutputType(NotificationServiceWebhookOutput{})
+	pulumi.RegisterOutputType(NotificationServiceWebhookPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationAllowedApiIpEntryOutput{})
+	pulumi.RegisterOutputType(OrganizationAllowedApiIpEntryArrayOutput{})
+	pulumi.RegisterOutputType(OrganizationAllowedBrowserIpEntryOutput{})
+	pulumi.RegisterOutputType(OrganizationAllowedBrowserIpEntryArrayOutput{})
 	pulumi.RegisterOutputType(PortalCreatedByOutput{})
 	pulumi.RegisterOutputType(PortalCreatedByPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityResourceGrantOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityResourceGrantArrayOutput{})
 	pulumi.RegisterOutputType(GetMembersMemberOutput{})
 	pulumi.RegisterOutputType(GetMembersMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetPortalCreatedByOutput{})

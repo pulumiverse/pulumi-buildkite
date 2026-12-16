@@ -20,6 +20,11 @@ export type TestSuite = import("./testSuite").TestSuite;
 export const TestSuite: typeof import("./testSuite").TestSuite = null as any;
 utilities.lazyLoad(exports, ["TestSuite"], () => require("./testSuite"));
 
+export { WorkflowArgs, WorkflowState } from "./workflow";
+export type Workflow = import("./workflow").Workflow;
+export const Workflow: typeof import("./workflow").Workflow = null as any;
+utilities.lazyLoad(exports, ["Workflow"], () => require("./workflow"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -29,6 +34,8 @@ const _module = {
                 return new Team(name, <any>undefined, { urn })
             case "buildkite:TestSuite/testSuite:TestSuite":
                 return new TestSuite(name, <any>undefined, { urn })
+            case "buildkite:TestSuite/workflow:Workflow":
+                return new Workflow(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -36,3 +43,4 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("buildkite", "TestSuite/team", _module)
 pulumi.runtime.registerResourceModule("buildkite", "TestSuite/testSuite", _module)
+pulumi.runtime.registerResourceModule("buildkite", "TestSuite/workflow", _module)

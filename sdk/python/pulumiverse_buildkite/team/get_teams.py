@@ -27,21 +27,10 @@ class GetTeamsResult:
     """
     A collection of values returned by getTeams.
     """
-    def __init__(__self__, id=None, teams=None):
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
+    def __init__(__self__, teams=None):
         if teams and not isinstance(teams, list):
             raise TypeError("Expected argument 'teams' to be a list")
         pulumi.set(__self__, "teams", teams)
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
@@ -55,7 +44,6 @@ class AwaitableGetTeamsResult(GetTeamsResult):
         if False:
             yield self
         return GetTeamsResult(
-            id=self.id,
             teams=self.teams)
 
 
@@ -69,7 +57,6 @@ def get_teams(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTeamsR
     __ret__ = pulumi.runtime.invoke('buildkite:Team/getTeams:getTeams', __args__, opts=opts, typ=GetTeamsResult).value
 
     return AwaitableGetTeamsResult(
-        id=pulumi.get(__ret__, 'id'),
         teams=pulumi.get(__ret__, 'teams'))
 def get_teams_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamsResult]:
     """
@@ -80,5 +67,4 @@ def get_teams_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOut
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Team/getTeams:getTeams', __args__, opts=opts, typ=GetTeamsResult)
     return __ret__.apply(lambda __response__: GetTeamsResult(
-        id=pulumi.get(__response__, 'id'),
         teams=pulumi.get(__response__, 'teams')))

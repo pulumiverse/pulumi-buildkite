@@ -13,104 +13,234 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['OrganizationArgs', 'Organization']
 
 @pulumi.input_type
 class OrganizationArgs:
     def __init__(__self__, *,
-                 allowed_api_ip_addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enforce2fa: Optional[pulumi.Input[_builtins.bool]] = None):
+                 allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]] = None,
+                 allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]] = None,
+                 enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+                 restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Organization resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_api_ip_addresses: A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]] allowed_api_ip_entries: An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]] allowed_browser_ip_entries: An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
         :param pulumi.Input[_builtins.bool] enforce2fa: Sets whether the organization requires two-factor authentication for all members.
+        :param pulumi.Input[_builtins.bool] restrict_user_api_token_creation: Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        :param pulumi.Input[_builtins.str] revoke_inactive_tokens_after: The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
         """
         if allowed_api_ip_addresses is not None:
             pulumi.set(__self__, "allowed_api_ip_addresses", allowed_api_ip_addresses)
+        if allowed_api_ip_entries is not None:
+            pulumi.set(__self__, "allowed_api_ip_entries", allowed_api_ip_entries)
+        if allowed_browser_ip_entries is not None:
+            pulumi.set(__self__, "allowed_browser_ip_entries", allowed_browser_ip_entries)
         if enforce2fa is not None:
             pulumi.set(__self__, "enforce2fa", enforce2fa)
+        if restrict_user_api_token_creation is not None:
+            pulumi.set(__self__, "restrict_user_api_token_creation", restrict_user_api_token_creation)
+        if revoke_inactive_tokens_after is not None:
+            pulumi.set(__self__, "revoke_inactive_tokens_after", revoke_inactive_tokens_after)
 
     @_builtins.property
     @pulumi.getter(name="allowedApiIpAddresses")
-    def allowed_api_ip_addresses(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def allowed_api_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
         """
         return pulumi.get(self, "allowed_api_ip_addresses")
 
     @allowed_api_ip_addresses.setter
-    def allowed_api_ip_addresses(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def allowed_api_ip_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allowed_api_ip_addresses", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedApiIpEntries")
+    def allowed_api_ip_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]]:
+        """
+        An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        """
+        return pulumi.get(self, "allowed_api_ip_entries")
+
+    @allowed_api_ip_entries.setter
+    def allowed_api_ip_entries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]]):
+        pulumi.set(self, "allowed_api_ip_entries", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedBrowserIpEntries")
+    def allowed_browser_ip_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]]:
+        """
+        An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        """
+        return pulumi.get(self, "allowed_browser_ip_entries")
+
+    @allowed_browser_ip_entries.setter
+    def allowed_browser_ip_entries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]]):
+        pulumi.set(self, "allowed_browser_ip_entries", value)
+
+    @_builtins.property
     @pulumi.getter
-    def enforce2fa(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enforce2fa(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Sets whether the organization requires two-factor authentication for all members.
         """
         return pulumi.get(self, "enforce2fa")
 
     @enforce2fa.setter
-    def enforce2fa(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enforce2fa(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enforce2fa", value)
+
+    @_builtins.property
+    @pulumi.getter(name="restrictUserApiTokenCreation")
+    def restrict_user_api_token_creation(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        """
+        return pulumi.get(self, "restrict_user_api_token_creation")
+
+    @restrict_user_api_token_creation.setter
+    def restrict_user_api_token_creation(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "restrict_user_api_token_creation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="revokeInactiveTokensAfter")
+    def revoke_inactive_tokens_after(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        """
+        return pulumi.get(self, "revoke_inactive_tokens_after")
+
+    @revoke_inactive_tokens_after.setter
+    def revoke_inactive_tokens_after(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "revoke_inactive_tokens_after", value)
 
 
 @pulumi.input_type
 class _OrganizationState:
     def __init__(__self__, *,
-                 allowed_api_ip_addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enforce2fa: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None):
+                 allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]] = None,
+                 allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]] = None,
+                 enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+                 restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Organization resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_api_ip_addresses: A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]] allowed_api_ip_entries: An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]] allowed_browser_ip_entries: An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
         :param pulumi.Input[_builtins.bool] enforce2fa: Sets whether the organization requires two-factor authentication for all members.
+        :param pulumi.Input[_builtins.bool] restrict_user_api_token_creation: Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        :param pulumi.Input[_builtins.str] revoke_inactive_tokens_after: The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
         :param pulumi.Input[_builtins.str] uuid: The UUID of the organization.
         """
         if allowed_api_ip_addresses is not None:
             pulumi.set(__self__, "allowed_api_ip_addresses", allowed_api_ip_addresses)
+        if allowed_api_ip_entries is not None:
+            pulumi.set(__self__, "allowed_api_ip_entries", allowed_api_ip_entries)
+        if allowed_browser_ip_entries is not None:
+            pulumi.set(__self__, "allowed_browser_ip_entries", allowed_browser_ip_entries)
         if enforce2fa is not None:
             pulumi.set(__self__, "enforce2fa", enforce2fa)
+        if restrict_user_api_token_creation is not None:
+            pulumi.set(__self__, "restrict_user_api_token_creation", restrict_user_api_token_creation)
+        if revoke_inactive_tokens_after is not None:
+            pulumi.set(__self__, "revoke_inactive_tokens_after", revoke_inactive_tokens_after)
         if uuid is not None:
             pulumi.set(__self__, "uuid", uuid)
 
     @_builtins.property
     @pulumi.getter(name="allowedApiIpAddresses")
-    def allowed_api_ip_addresses(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def allowed_api_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
         """
         return pulumi.get(self, "allowed_api_ip_addresses")
 
     @allowed_api_ip_addresses.setter
-    def allowed_api_ip_addresses(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def allowed_api_ip_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allowed_api_ip_addresses", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedApiIpEntries")
+    def allowed_api_ip_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]]:
+        """
+        An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        """
+        return pulumi.get(self, "allowed_api_ip_entries")
+
+    @allowed_api_ip_entries.setter
+    def allowed_api_ip_entries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedApiIpEntryArgs']]]]):
+        pulumi.set(self, "allowed_api_ip_entries", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedBrowserIpEntries")
+    def allowed_browser_ip_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]]:
+        """
+        An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        """
+        return pulumi.get(self, "allowed_browser_ip_entries")
+
+    @allowed_browser_ip_entries.setter
+    def allowed_browser_ip_entries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationAllowedBrowserIpEntryArgs']]]]):
+        pulumi.set(self, "allowed_browser_ip_entries", value)
+
+    @_builtins.property
     @pulumi.getter
-    def enforce2fa(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enforce2fa(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Sets whether the organization requires two-factor authentication for all members.
         """
         return pulumi.get(self, "enforce2fa")
 
     @enforce2fa.setter
-    def enforce2fa(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enforce2fa(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enforce2fa", value)
 
     @_builtins.property
+    @pulumi.getter(name="restrictUserApiTokenCreation")
+    def restrict_user_api_token_creation(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        """
+        return pulumi.get(self, "restrict_user_api_token_creation")
+
+    @restrict_user_api_token_creation.setter
+    def restrict_user_api_token_creation(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "restrict_user_api_token_creation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="revokeInactiveTokensAfter")
+    def revoke_inactive_tokens_after(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        """
+        return pulumi.get(self, "revoke_inactive_tokens_after")
+
+    @revoke_inactive_tokens_after.setter
+    def revoke_inactive_tokens_after(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "revoke_inactive_tokens_after", value)
+
+    @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UUID of the organization.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
@@ -120,13 +250,21 @@ class Organization(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_api_ip_addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enforce2fa: Optional[pulumi.Input[_builtins.bool]] = None,
+                 allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]]] = None,
+                 allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]]] = None,
+                 enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+                 restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         This resource allows you to manage the settings for an organization.
 
         The user of your API token must be an organization administrator to manage organization settings.
+        Settings other than `enforce_2fa` are managed through the organization API and browser settings
+        endpoints. The resource reads API settings on every apply, so the token needs the
+        `read_organization_settings` scope whatever the configuration sets, and
+        `write_organization_settings` to change any of those attributes.
 
         ## Example Usage
 
@@ -137,7 +275,9 @@ class Organization(pulumi.CustomResource):
         # allow api access only from 1.1.1.1 and enforce 2fa for all members
         settings = buildkite.organization.Organization("settings",
             allowed_api_ip_addresses=["1.1.1.1/32"],
-            enforce2fa=True)
+            enforce2fa=True,
+            restrict_user_api_token_creation=True,
+            revoke_inactive_tokens_after="DAYS_90")
         ```
 
         ## Import
@@ -153,7 +293,11 @@ class Organization(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_api_ip_addresses: A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]] allowed_api_ip_entries: An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]] allowed_browser_ip_entries: An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
         :param pulumi.Input[_builtins.bool] enforce2fa: Sets whether the organization requires two-factor authentication for all members.
+        :param pulumi.Input[_builtins.bool] restrict_user_api_token_creation: Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        :param pulumi.Input[_builtins.str] revoke_inactive_tokens_after: The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
         """
         ...
     @overload
@@ -165,6 +309,10 @@ class Organization(pulumi.CustomResource):
         This resource allows you to manage the settings for an organization.
 
         The user of your API token must be an organization administrator to manage organization settings.
+        Settings other than `enforce_2fa` are managed through the organization API and browser settings
+        endpoints. The resource reads API settings on every apply, so the token needs the
+        `read_organization_settings` scope whatever the configuration sets, and
+        `write_organization_settings` to change any of those attributes.
 
         ## Example Usage
 
@@ -175,7 +323,9 @@ class Organization(pulumi.CustomResource):
         # allow api access only from 1.1.1.1 and enforce 2fa for all members
         settings = buildkite.organization.Organization("settings",
             allowed_api_ip_addresses=["1.1.1.1/32"],
-            enforce2fa=True)
+            enforce2fa=True,
+            restrict_user_api_token_creation=True,
+            revoke_inactive_tokens_after="DAYS_90")
         ```
 
         ## Import
@@ -203,8 +353,12 @@ class Organization(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_api_ip_addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enforce2fa: Optional[pulumi.Input[_builtins.bool]] = None,
+                 allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]]] = None,
+                 allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]]] = None,
+                 enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+                 restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -215,7 +369,11 @@ class Organization(pulumi.CustomResource):
             __props__ = OrganizationArgs.__new__(OrganizationArgs)
 
             __props__.__dict__["allowed_api_ip_addresses"] = allowed_api_ip_addresses
+            __props__.__dict__["allowed_api_ip_entries"] = allowed_api_ip_entries
+            __props__.__dict__["allowed_browser_ip_entries"] = allowed_browser_ip_entries
             __props__.__dict__["enforce2fa"] = enforce2fa
+            __props__.__dict__["restrict_user_api_token_creation"] = restrict_user_api_token_creation
+            __props__.__dict__["revoke_inactive_tokens_after"] = revoke_inactive_tokens_after
             __props__.__dict__["uuid"] = None
         super(Organization, __self__).__init__(
             'buildkite:Organization/organization:Organization',
@@ -227,9 +385,13 @@ class Organization(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            allowed_api_ip_addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            enforce2fa: Optional[pulumi.Input[_builtins.bool]] = None,
-            uuid: Optional[pulumi.Input[_builtins.str]] = None) -> 'Organization':
+            allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]]] = None,
+            allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]]] = None,
+            enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+            restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+            revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> 'Organization':
         """
         Get an existing Organization resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -238,7 +400,11 @@ class Organization(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_api_ip_addresses: A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]] allowed_api_ip_entries: An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]] allowed_browser_ip_entries: An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
         :param pulumi.Input[_builtins.bool] enforce2fa: Sets whether the organization requires two-factor authentication for all members.
+        :param pulumi.Input[_builtins.bool] restrict_user_api_token_creation: Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        :param pulumi.Input[_builtins.str] revoke_inactive_tokens_after: The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
         :param pulumi.Input[_builtins.str] uuid: The UUID of the organization.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -246,9 +412,33 @@ class Organization(pulumi.CustomResource):
         __props__ = _OrganizationState.__new__(_OrganizationState)
 
         __props__.__dict__["allowed_api_ip_addresses"] = allowed_api_ip_addresses
+        __props__.__dict__["allowed_api_ip_entries"] = allowed_api_ip_entries
+        __props__.__dict__["allowed_browser_ip_entries"] = allowed_browser_ip_entries
         __props__.__dict__["enforce2fa"] = enforce2fa
+        __props__.__dict__["restrict_user_api_token_creation"] = restrict_user_api_token_creation
+        __props__.__dict__["revoke_inactive_tokens_after"] = revoke_inactive_tokens_after
         __props__.__dict__["uuid"] = uuid
         return Organization(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            allowed_api_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_api_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedApiIpEntryArgs', 'OrganizationAllowedApiIpEntryArgsDict', 'outputs.OrganizationAllowedApiIpEntry']]]]] = None,
+            allowed_browser_ip_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OrganizationAllowedBrowserIpEntryArgs', 'OrganizationAllowedBrowserIpEntryArgsDict', 'outputs.OrganizationAllowedBrowserIpEntry']]]]] = None,
+            enforce2fa: pulumi.Input[Optional[_builtins.bool]] = None,
+            restrict_user_api_token_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+            revoke_inactive_tokens_after: pulumi.Input[Optional[_builtins.str]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["allowedApiIpAddresses"] = allowed_api_ip_addresses
+        __props__["allowedApiIpEntries"] = allowed_api_ip_entries
+        __props__["allowedBrowserIpEntries"] = allowed_browser_ip_entries
+        __props__["enforce2fa"] = enforce2fa
+        __props__["restrictUserApiTokenCreation"] = restrict_user_api_token_creation
+        __props__["revokeInactiveTokensAfter"] = revoke_inactive_tokens_after
+        __props__["uuid"] = uuid
+        return pulumi.runtime.exists_resource(None, 'buildkite:Organization/organization:Organization', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="allowedApiIpAddresses")
@@ -259,12 +449,44 @@ class Organization(pulumi.CustomResource):
         return pulumi.get(self, "allowed_api_ip_addresses")
 
     @_builtins.property
+    @pulumi.getter(name="allowedApiIpEntries")
+    def allowed_api_ip_entries(self) -> pulumi.Output[Optional[Sequence['outputs.OrganizationAllowedApiIpEntry']]]:
+        """
+        An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowed_api_ip_addresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowed_api_ip_addresses`; configure this attribute to switch representations.
+        """
+        return pulumi.get(self, "allowed_api_ip_entries")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedBrowserIpEntries")
+    def allowed_browser_ip_entries(self) -> pulumi.Output[Optional[Sequence['outputs.OrganizationAllowedBrowserIpEntry']]]:
+        """
+        An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        """
+        return pulumi.get(self, "allowed_browser_ip_entries")
+
+    @_builtins.property
     @pulumi.getter
     def enforce2fa(self) -> pulumi.Output[_builtins.bool]:
         """
         Sets whether the organization requires two-factor authentication for all members.
         """
         return pulumi.get(self, "enforce2fa")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictUserApiTokenCreation")
+    def restrict_user_api_token_creation(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        """
+        return pulumi.get(self, "restrict_user_api_token_creation")
+
+    @_builtins.property
+    @pulumi.getter(name="revokeInactiveTokensAfter")
+    def revoke_inactive_tokens_after(self) -> pulumi.Output[_builtins.str]:
+        """
+        The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        """
+        return pulumi.get(self, "revoke_inactive_tokens_after")
 
     @_builtins.property
     @pulumi.getter

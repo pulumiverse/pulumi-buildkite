@@ -27,16 +27,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Cluster.Cluster;
- * import com.pulumi.buildkite.Cluster.ClusterArgs;
- * import com.pulumi.buildkite.Cluster.ClusterAgentToken;
- * import com.pulumi.buildkite.Cluster.ClusterAgentTokenArgs;
- * import com.pulumi.buildkite.Pipeline.Pipeline;
- * import com.pulumi.buildkite.Pipeline.PipelineArgs;
- * import com.pulumi.buildkite.Cluster.ClusterQueue;
- * import com.pulumi.buildkite.Cluster.ClusterQueueArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Cluster.Cluster;
+ * import com.pulumiverse.buildkite.Cluster.ClusterArgs;
+ * import com.pulumiverse.buildkite.Cluster.ClusterAgentToken;
+ * import com.pulumiverse.buildkite.Cluster.ClusterAgentTokenArgs;
+ * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+ * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
+ * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+ * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -77,6 +77,12 @@ import javax.annotation.Nullable;
  *         var defaultClusterQueue = new ClusterQueue("defaultClusterQueue", ClusterQueueArgs.builder()
  *             .clusterId(primary.id())
  *             .key("default")
+ *             .build());
+ * 
+ *         var expiringToken = new ClusterAgentToken("expiringToken", ClusterAgentTokenArgs.builder()
+ *             .description("Token that expires")
+ *             .clusterId(primary.id())
+ *             .expiresAt("2030-01-01T00:00:00Z")
  *             .build());
  * 
  *     }
@@ -142,6 +148,20 @@ public class ClusterAgentToken extends com.pulumi.resources.CustomResource {
      */
     public Output<String> description() {
         return this.description;
+    }
+    /**
+     * The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+     * 
+     */
+    @Export(name="expiresAt", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> expiresAt;
+
+    /**
+     * @return The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+     * 
+     */
+    public Output<Optional<String>> expiresAt() {
+        return Codegen.optional(this.expiresAt);
     }
     /**
      * The token value used by an agent to register with the API.

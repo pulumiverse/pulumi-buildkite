@@ -14,7 +14,7 @@ public final class Config {
 
     private static final com.pulumi.Config config = com.pulumi.Config.of("buildkite");
 /**
- * API token with GraphQL access and `writePipelines`, `readPipelines` and `writeSuites` REST API scopes. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
+ * API token with GraphQL access and `writePipelines`, `readPipelines`, `writeSuites`, `readNotificationServices`, `writeNotificationServices`, `readOrganizationSettings`, `writeOrganizationSettings`, `readClusters`, and `writeClusters` REST API scopes. The `buildkite.Organization.Organization` resource and data source both read the organization API settings endpoint, so both need `readOrganizationSettings`; only the resource needs `writeOrganizationSettings`. The `buildkite.Cluster.ClusterAgentImage` resource needs both `readClusters` and `writeClusters`; its data source needs only `readClusters`. Both require permission to manage the cluster. The `buildkite.Organization.WorkloadIdentity` resource needs `readWorkloadIdentities`, `writeWorkloadIdentities`, and `deleteWorkloadIdentities`, and an organization administrator&#39;s token. You can generate a token from [your settings page](https://buildkite.com/user/api-access-tokens/new?description=terraform&amp;scopes[]=write_pipelines&amp;scopes[]=write_suites&amp;scopes[]=read_pipelines&amp;scopes[]=read_notification_services&amp;scopes[]=write_notification_services&amp;scopes[]=read_organization_settings&amp;scopes[]=write_organization_settings&amp;scopes[]=read_clusters&amp;scopes[]=write_clusters&amp;scopes[]=graphql). If not provided, the value is taken from the `BUILDKITE_API_TOKEN` environment variable.
  * 
  */
     public Optional<String> apiToken() {
@@ -35,7 +35,7 @@ public final class Config {
         return Codegen.stringProp("graphqlUrl").config(config).get();
     }
 /**
- * Maximum number of retry attempts for retryable HTTP requests. Defaults to 10.
+ * Maximum number of retry attempts for retryable HTTP requests. Defaults to 10. The waits between attempts count against the applicable `timeouts` value, so raising this alone does not necessarily produce more attempts.
  * 
  */
     public Optional<Integer> maxRetries() {
@@ -55,6 +55,10 @@ public final class Config {
     public Optional<String> restUrl() {
         return Codegen.stringProp("restUrl").config(config).get();
     }
+/**
+ * Time limits for each kind of operation. Each defaults to 3 minutes when unset. A value of `&#34;0s&#34;` or a negative duration is treated as unset, so the default applies.
+ * 
+ */
     public Optional<Timeouts> timeouts() {
         return Codegen.objectProp("timeouts", Timeouts.class).config(config).get();
     }

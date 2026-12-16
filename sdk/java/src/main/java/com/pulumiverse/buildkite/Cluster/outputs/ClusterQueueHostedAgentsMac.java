@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterQueueHostedAgentsMac {
     /**
-     * @return Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+     * @return The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
      * 
      */
     private @Nullable String macosVersion;
@@ -25,7 +25,7 @@ public final class ClusterQueueHostedAgentsMac {
 
     private ClusterQueueHostedAgentsMac() {}
     /**
-     * @return Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+     * @return The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
      * 
      */
     public Optional<String> macosVersion() {

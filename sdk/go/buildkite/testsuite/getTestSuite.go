@@ -34,15 +34,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			team, err := team.GetTeam(ctx, &team.GetTeamArgs{
+//			team2, err := team.GetTeam(ctx, &team.GetTeamArgs{
 //				Slug: pulumi.StringRef("Everyone"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = testsuite.NewTeam(ctx, "everyone", &testsuite.TeamArgs{
-//				TeamId:      pulumi.String(pulumi.String(team.Id)),
-//				SuiteId:     application.Id,
+//				TestSuiteId: pulumi.String(application.Id),
+//				TeamId:      pulumi.String(team2.Id),
 //				AccessLevel: pulumi.String("MANAGE_AND_READ"),
 //			})
 //			if err != nil {
@@ -92,12 +92,8 @@ type LookupTestSuiteResult struct {
 }
 
 func LookupTestSuiteOutput(ctx *pulumi.Context, args LookupTestSuiteOutputArgs, opts ...pulumi.InvokeOption) LookupTestSuiteResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupTestSuiteResultOutput, error) {
-			args := v.(LookupTestSuiteArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("buildkite:TestSuite/getTestSuite:getTestSuite", args, LookupTestSuiteResultOutput{}, options).(LookupTestSuiteResultOutput), nil
-		}).(LookupTestSuiteResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:TestSuite/getTestSuite:getTestSuite", args, LookupTestSuiteResultOutput{}, options).(LookupTestSuiteResultOutput)
 }
 
 // A collection of arguments for invoking getTestSuite.

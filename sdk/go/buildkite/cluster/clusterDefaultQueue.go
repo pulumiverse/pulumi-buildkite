@@ -155,6 +155,12 @@ func (ClusterDefaultQueueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterDefaultQueueState)(nil)).Elem()
 }
 
+// ClusterDefaultQueueExists checks whether an existing ClusterDefaultQueue resource with the given ID exists.
+func ClusterDefaultQueueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterDefaultQueueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/clusterDefaultQueue:ClusterDefaultQueue", id, state, "", opts...)
+}
+
 type clusterDefaultQueueArgs struct {
 	// The GraphQL ID of the cluster to which to add a default queue.
 	ClusterId string `pulumi:"clusterId"`

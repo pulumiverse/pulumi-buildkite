@@ -39,6 +39,11 @@ import * as utilities from "../utilities";
  *     clusterId: primary.id,
  *     key: "default",
  * });
+ * const expiringToken = new buildkite.cluster.ClusterAgentToken("expiring_token", {
+ *     description: "Token that expires",
+ *     clusterId: primary.id,
+ *     expiresAt: "2030-01-01T00:00:00Z",
+ * });
  * ```
  */
 export class ClusterAgentToken extends pulumi.CustomResource {
@@ -53,6 +58,17 @@ export class ClusterAgentToken extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: ClusterAgentTokenState, opts?: pulumi.CustomResourceOptions): ClusterAgentToken {
         return new ClusterAgentToken(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing ClusterAgentToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ClusterAgentTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Cluster/clusterAgentToken:ClusterAgentToken", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -86,6 +102,10 @@ export class ClusterAgentToken extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
+     * The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+     */
+    declare public readonly expiresAt: pulumi.Output<string | undefined>;
+    /**
      * The token value used by an agent to register with the API.
      */
     declare public /*out*/ readonly token: pulumi.Output<string>;
@@ -111,6 +131,7 @@ export class ClusterAgentToken extends pulumi.CustomResource {
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["clusterUuid"] = state?.clusterUuid;
             resourceInputs["description"] = state?.description;
+            resourceInputs["expiresAt"] = state?.expiresAt;
             resourceInputs["token"] = state?.token;
             resourceInputs["uuid"] = state?.uuid;
         } else {
@@ -124,6 +145,7 @@ export class ClusterAgentToken extends pulumi.CustomResource {
             resourceInputs["allowedIpAddresses"] = args?.allowedIpAddresses;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["description"] = args?.description;
+            resourceInputs["expiresAt"] = args?.expiresAt;
             resourceInputs["clusterUuid"] = undefined /*out*/;
             resourceInputs["token"] = undefined /*out*/;
             resourceInputs["uuid"] = undefined /*out*/;
@@ -142,27 +164,31 @@ export interface ClusterAgentTokenState {
     /**
      * A list of CIDR-notation IPv4 addresses from which agents can use this Cluster Agent Token.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
      */
-    allowedIpAddresses?: pulumi.Input<pulumi.Input<string>[]>;
+    allowedIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The GraphQL ID of the Cluster that this Cluster Agent Token belongs to.
      */
-    clusterId?: pulumi.Input<string>;
+    clusterId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the Cluster that this token belongs to.
      */
-    clusterUuid?: pulumi.Input<string>;
+    clusterUuid?: pulumi.Input<string | undefined>;
     /**
      * A description about what this cluster agent token is used for.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * The token value used by an agent to register with the API.
      */
-    token?: pulumi.Input<string>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the token.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -172,7 +198,7 @@ export interface ClusterAgentTokenArgs {
     /**
      * A list of CIDR-notation IPv4 addresses from which agents can use this Cluster Agent Token.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
      */
-    allowedIpAddresses?: pulumi.Input<pulumi.Input<string>[]>;
+    allowedIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The GraphQL ID of the Cluster that this Cluster Agent Token belongs to.
      */
@@ -181,4 +207,8 @@ export interface ClusterAgentTokenArgs {
      * A description about what this cluster agent token is used for.
      */
     description: pulumi.Input<string>;
+    /**
+     * The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+     */
+    expiresAt?: pulumi.Input<string | undefined>;
 }

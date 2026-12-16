@@ -24,12 +24,18 @@ type PipelineProviderSettings struct {
 	BuildDeploymentStatusCreated *bool `pulumi:"buildDeploymentStatusCreated"`
 	// Whether to create builds when an issue comment is created on a pull request.
 	BuildIssueCommentCreated *bool `pulumi:"buildIssueCommentCreated"`
+	// Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+	BuildIssues *bool `pulumi:"buildIssues"`
 	// Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
 	BuildMergeGroupChecksRequested *bool `pulumi:"buildMergeGroupChecksRequested"`
 	// Whether to create builds for pull requests when its base branch changes.
 	BuildPullRequestBaseBranchChanged *bool `pulumi:"buildPullRequestBaseBranchChanged"`
 	// Whether to create a build when a pull request is converted to a draft.
 	BuildPullRequestConvertedToDraft *bool `pulumi:"buildPullRequestConvertedToDraft"`
+	// Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestDequeued *bool `pulumi:"buildPullRequestDequeued"`
+	// Whether to create a build when a pull request is edited (i.e. its title or description).
+	BuildPullRequestEdited *bool `pulumi:"buildPullRequestEdited"`
 	// Whether to create builds for pull requests from third-party forks.
 	BuildPullRequestForks *bool `pulumi:"buildPullRequestForks"`
 	// Whether to create builds for pull requests when labels are added or removed.
@@ -38,12 +44,18 @@ type PipelineProviderSettings struct {
 	BuildPullRequestMergeCommits *bool `pulumi:"buildPullRequestMergeCommits"`
 	// Whether to create a build when a pull request changes to "Ready for review".
 	BuildPullRequestReadyForReview *bool `pulumi:"buildPullRequestReadyForReview"`
+	// Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestReopened *bool `pulumi:"buildPullRequestReopened"`
+	// Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestReviewCommentCreated *bool `pulumi:"buildPullRequestReviewCommentCreated"`
 	// Whether to create a build when a pull request review is dismissed.
 	BuildPullRequestReviewDismissed *bool `pulumi:"buildPullRequestReviewDismissed"`
 	// Whether to create a build when a review is requested on a pull request.
 	BuildPullRequestReviewRequested *bool `pulumi:"buildPullRequestReviewRequested"`
 	// Whether to create a build when a pull request review is submitted.
 	BuildPullRequestReviewSubmitted *bool `pulumi:"buildPullRequestReviewSubmitted"`
+	// Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestStacks *bool `pulumi:"buildPullRequestStacks"`
 	// Whether to create builds for commits that are part of a pull request.
 	BuildPullRequests *bool `pulumi:"buildPullRequests"`
 	// Whether to create a build when a GitHub release is created (including drafts).
@@ -62,14 +74,18 @@ type PipelineProviderSettings struct {
 	FilterCondition *string `pulumi:"filterCondition"`
 	// Whether to filter builds to only run when the condition in `filterCondition` is true.
 	FilterEnabled *bool `pulumi:"filterEnabled"`
+	// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+	GithubWorkflowAccessTokensEnabled *bool `pulumi:"githubWorkflowAccessTokensEnabled"`
 	// Whether to prevent caching pull requests with the source branch matching the default branch.
 	IgnoreDefaultBranchPullRequests *bool `pulumi:"ignoreDefaultBranchPullRequests"`
-	// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+	// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
 	IssueCommentCommandWord *string `pulumi:"issueCommentCommandWord"`
-	// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+	// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
 	IssueCommentMatchMode *string `pulumi:"issueCommentMatchMode"`
 	// Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
 	PrefixPullRequestForkBranchNames *bool `pulumi:"prefixPullRequestForkBranchNames"`
+	// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+	PreventCustomStatusesFromUsingBuildkitePrefix *bool `pulumi:"preventCustomStatusesFromUsingBuildkitePrefix"`
 	// The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
 	PublishBlockedAsPending *bool `pulumi:"publishBlockedAsPending"`
 	// Whether to update the status of commits in Bitbucket, GitHub, or GitLab.
@@ -80,8 +96,14 @@ type PipelineProviderSettings struct {
 	PullRequestBranchFilterConfiguration *string `pulumi:"pullRequestBranchFilterConfiguration"`
 	// Filter pull request builds.
 	PullRequestBranchFilterEnabled *bool `pulumi:"pullRequestBranchFilterEnabled"`
+	// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+	ReviewCommentCommandWord *string `pulumi:"reviewCommentCommandWord"`
+	// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+	ReviewCommentMatchMode *string `pulumi:"reviewCommentMatchMode"`
 	// Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
 	SeparatePullRequestStatuses *bool `pulumi:"separatePullRequestStatuses"`
+	// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+	SkipBuildsForClosedPullRequests *bool `pulumi:"skipBuildsForClosedPullRequests"`
 	// Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
 	SkipBuildsForExistingCommits *bool `pulumi:"skipBuildsForExistingCommits"`
 	// Whether to skip creating a new build for a pull request if an existing build for the commit and branch already exists.
@@ -123,12 +145,18 @@ type PipelineProviderSettingsArgs struct {
 	BuildDeploymentStatusCreated pulumi.BoolPtrInput `pulumi:"buildDeploymentStatusCreated"`
 	// Whether to create builds when an issue comment is created on a pull request.
 	BuildIssueCommentCreated pulumi.BoolPtrInput `pulumi:"buildIssueCommentCreated"`
+	// Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+	BuildIssues pulumi.BoolPtrInput `pulumi:"buildIssues"`
 	// Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
 	BuildMergeGroupChecksRequested pulumi.BoolPtrInput `pulumi:"buildMergeGroupChecksRequested"`
 	// Whether to create builds for pull requests when its base branch changes.
 	BuildPullRequestBaseBranchChanged pulumi.BoolPtrInput `pulumi:"buildPullRequestBaseBranchChanged"`
 	// Whether to create a build when a pull request is converted to a draft.
 	BuildPullRequestConvertedToDraft pulumi.BoolPtrInput `pulumi:"buildPullRequestConvertedToDraft"`
+	// Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestDequeued pulumi.BoolPtrInput `pulumi:"buildPullRequestDequeued"`
+	// Whether to create a build when a pull request is edited (i.e. its title or description).
+	BuildPullRequestEdited pulumi.BoolPtrInput `pulumi:"buildPullRequestEdited"`
 	// Whether to create builds for pull requests from third-party forks.
 	BuildPullRequestForks pulumi.BoolPtrInput `pulumi:"buildPullRequestForks"`
 	// Whether to create builds for pull requests when labels are added or removed.
@@ -137,12 +165,18 @@ type PipelineProviderSettingsArgs struct {
 	BuildPullRequestMergeCommits pulumi.BoolPtrInput `pulumi:"buildPullRequestMergeCommits"`
 	// Whether to create a build when a pull request changes to "Ready for review".
 	BuildPullRequestReadyForReview pulumi.BoolPtrInput `pulumi:"buildPullRequestReadyForReview"`
+	// Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestReopened pulumi.BoolPtrInput `pulumi:"buildPullRequestReopened"`
+	// Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestReviewCommentCreated pulumi.BoolPtrInput `pulumi:"buildPullRequestReviewCommentCreated"`
 	// Whether to create a build when a pull request review is dismissed.
 	BuildPullRequestReviewDismissed pulumi.BoolPtrInput `pulumi:"buildPullRequestReviewDismissed"`
 	// Whether to create a build when a review is requested on a pull request.
 	BuildPullRequestReviewRequested pulumi.BoolPtrInput `pulumi:"buildPullRequestReviewRequested"`
 	// Whether to create a build when a pull request review is submitted.
 	BuildPullRequestReviewSubmitted pulumi.BoolPtrInput `pulumi:"buildPullRequestReviewSubmitted"`
+	// Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+	BuildPullRequestStacks pulumi.BoolPtrInput `pulumi:"buildPullRequestStacks"`
 	// Whether to create builds for commits that are part of a pull request.
 	BuildPullRequests pulumi.BoolPtrInput `pulumi:"buildPullRequests"`
 	// Whether to create a build when a GitHub release is created (including drafts).
@@ -161,14 +195,18 @@ type PipelineProviderSettingsArgs struct {
 	FilterCondition pulumi.StringPtrInput `pulumi:"filterCondition"`
 	// Whether to filter builds to only run when the condition in `filterCondition` is true.
 	FilterEnabled pulumi.BoolPtrInput `pulumi:"filterEnabled"`
+	// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+	GithubWorkflowAccessTokensEnabled pulumi.BoolPtrInput `pulumi:"githubWorkflowAccessTokensEnabled"`
 	// Whether to prevent caching pull requests with the source branch matching the default branch.
 	IgnoreDefaultBranchPullRequests pulumi.BoolPtrInput `pulumi:"ignoreDefaultBranchPullRequests"`
-	// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+	// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
 	IssueCommentCommandWord pulumi.StringPtrInput `pulumi:"issueCommentCommandWord"`
-	// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+	// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
 	IssueCommentMatchMode pulumi.StringPtrInput `pulumi:"issueCommentMatchMode"`
 	// Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
 	PrefixPullRequestForkBranchNames pulumi.BoolPtrInput `pulumi:"prefixPullRequestForkBranchNames"`
+	// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+	PreventCustomStatusesFromUsingBuildkitePrefix pulumi.BoolPtrInput `pulumi:"preventCustomStatusesFromUsingBuildkitePrefix"`
 	// The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
 	PublishBlockedAsPending pulumi.BoolPtrInput `pulumi:"publishBlockedAsPending"`
 	// Whether to update the status of commits in Bitbucket, GitHub, or GitLab.
@@ -179,8 +217,14 @@ type PipelineProviderSettingsArgs struct {
 	PullRequestBranchFilterConfiguration pulumi.StringPtrInput `pulumi:"pullRequestBranchFilterConfiguration"`
 	// Filter pull request builds.
 	PullRequestBranchFilterEnabled pulumi.BoolPtrInput `pulumi:"pullRequestBranchFilterEnabled"`
+	// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+	ReviewCommentCommandWord pulumi.StringPtrInput `pulumi:"reviewCommentCommandWord"`
+	// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+	ReviewCommentMatchMode pulumi.StringPtrInput `pulumi:"reviewCommentMatchMode"`
 	// Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
 	SeparatePullRequestStatuses pulumi.BoolPtrInput `pulumi:"separatePullRequestStatuses"`
+	// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+	SkipBuildsForClosedPullRequests pulumi.BoolPtrInput `pulumi:"skipBuildsForClosedPullRequests"`
 	// Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
 	SkipBuildsForExistingCommits pulumi.BoolPtrInput `pulumi:"skipBuildsForExistingCommits"`
 	// Whether to skip creating a new build for a pull request if an existing build for the commit and branch already exists.
@@ -302,6 +346,11 @@ func (o PipelineProviderSettingsOutput) BuildIssueCommentCreated() pulumi.BoolPt
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildIssueCommentCreated }).(pulumi.BoolPtrOutput)
 }
 
+// Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+func (o PipelineProviderSettingsOutput) BuildIssues() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildIssues }).(pulumi.BoolPtrOutput)
+}
+
 // Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
 func (o PipelineProviderSettingsOutput) BuildMergeGroupChecksRequested() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildMergeGroupChecksRequested }).(pulumi.BoolPtrOutput)
@@ -315,6 +364,16 @@ func (o PipelineProviderSettingsOutput) BuildPullRequestBaseBranchChanged() pulu
 // Whether to create a build when a pull request is converted to a draft.
 func (o PipelineProviderSettingsOutput) BuildPullRequestConvertedToDraft() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestConvertedToDraft }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsOutput) BuildPullRequestDequeued() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestDequeued }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create a build when a pull request is edited (i.e. its title or description).
+func (o PipelineProviderSettingsOutput) BuildPullRequestEdited() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestEdited }).(pulumi.BoolPtrOutput)
 }
 
 // Whether to create builds for pull requests from third-party forks.
@@ -337,6 +396,16 @@ func (o PipelineProviderSettingsOutput) BuildPullRequestReadyForReview() pulumi.
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestReadyForReview }).(pulumi.BoolPtrOutput)
 }
 
+// Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsOutput) BuildPullRequestReopened() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestReopened }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsOutput) BuildPullRequestReviewCommentCreated() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestReviewCommentCreated }).(pulumi.BoolPtrOutput)
+}
+
 // Whether to create a build when a pull request review is dismissed.
 func (o PipelineProviderSettingsOutput) BuildPullRequestReviewDismissed() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestReviewDismissed }).(pulumi.BoolPtrOutput)
@@ -350,6 +419,11 @@ func (o PipelineProviderSettingsOutput) BuildPullRequestReviewRequested() pulumi
 // Whether to create a build when a pull request review is submitted.
 func (o PipelineProviderSettingsOutput) BuildPullRequestReviewSubmitted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestReviewSubmitted }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsOutput) BuildPullRequestStacks() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.BuildPullRequestStacks }).(pulumi.BoolPtrOutput)
 }
 
 // Whether to create builds for commits that are part of a pull request.
@@ -397,17 +471,22 @@ func (o PipelineProviderSettingsOutput) FilterEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.FilterEnabled }).(pulumi.BoolPtrOutput)
 }
 
+// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+func (o PipelineProviderSettingsOutput) GithubWorkflowAccessTokensEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.GithubWorkflowAccessTokensEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // Whether to prevent caching pull requests with the source branch matching the default branch.
 func (o PipelineProviderSettingsOutput) IgnoreDefaultBranchPullRequests() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.IgnoreDefaultBranchPullRequests }).(pulumi.BoolPtrOutput)
 }
 
-// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
 func (o PipelineProviderSettingsOutput) IssueCommentCommandWord() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *string { return v.IssueCommentCommandWord }).(pulumi.StringPtrOutput)
 }
 
-// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
 func (o PipelineProviderSettingsOutput) IssueCommentMatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *string { return v.IssueCommentMatchMode }).(pulumi.StringPtrOutput)
 }
@@ -415,6 +494,11 @@ func (o PipelineProviderSettingsOutput) IssueCommentMatchMode() pulumi.StringPtr
 // Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
 func (o PipelineProviderSettingsOutput) PrefixPullRequestForkBranchNames() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.PrefixPullRequestForkBranchNames }).(pulumi.BoolPtrOutput)
+}
+
+// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+func (o PipelineProviderSettingsOutput) PreventCustomStatusesFromUsingBuildkitePrefix() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.PreventCustomStatusesFromUsingBuildkitePrefix }).(pulumi.BoolPtrOutput)
 }
 
 // The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
@@ -442,9 +526,24 @@ func (o PipelineProviderSettingsOutput) PullRequestBranchFilterEnabled() pulumi.
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.PullRequestBranchFilterEnabled }).(pulumi.BoolPtrOutput)
 }
 
+// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+func (o PipelineProviderSettingsOutput) ReviewCommentCommandWord() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *string { return v.ReviewCommentCommandWord }).(pulumi.StringPtrOutput)
+}
+
+// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+func (o PipelineProviderSettingsOutput) ReviewCommentMatchMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *string { return v.ReviewCommentMatchMode }).(pulumi.StringPtrOutput)
+}
+
 // Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
 func (o PipelineProviderSettingsOutput) SeparatePullRequestStatuses() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.SeparatePullRequestStatuses }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+func (o PipelineProviderSettingsOutput) SkipBuildsForClosedPullRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PipelineProviderSettings) *bool { return v.SkipBuildsForClosedPullRequests }).(pulumi.BoolPtrOutput)
 }
 
 // Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
@@ -557,6 +656,16 @@ func (o PipelineProviderSettingsPtrOutput) BuildIssueCommentCreated() pulumi.Boo
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+func (o PipelineProviderSettingsPtrOutput) BuildIssues() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildIssues
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
 func (o PipelineProviderSettingsPtrOutput) BuildMergeGroupChecksRequested() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
@@ -584,6 +693,26 @@ func (o PipelineProviderSettingsPtrOutput) BuildPullRequestConvertedToDraft() pu
 			return nil
 		}
 		return v.BuildPullRequestConvertedToDraft
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsPtrOutput) BuildPullRequestDequeued() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildPullRequestDequeued
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create a build when a pull request is edited (i.e. its title or description).
+func (o PipelineProviderSettingsPtrOutput) BuildPullRequestEdited() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildPullRequestEdited
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -627,6 +756,26 @@ func (o PipelineProviderSettingsPtrOutput) BuildPullRequestReadyForReview() pulu
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsPtrOutput) BuildPullRequestReopened() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildPullRequestReopened
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsPtrOutput) BuildPullRequestReviewCommentCreated() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildPullRequestReviewCommentCreated
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Whether to create a build when a pull request review is dismissed.
 func (o PipelineProviderSettingsPtrOutput) BuildPullRequestReviewDismissed() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
@@ -654,6 +803,16 @@ func (o PipelineProviderSettingsPtrOutput) BuildPullRequestReviewSubmitted() pul
 			return nil
 		}
 		return v.BuildPullRequestReviewSubmitted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+func (o PipelineProviderSettingsPtrOutput) BuildPullRequestStacks() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BuildPullRequestStacks
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -747,6 +906,16 @@ func (o PipelineProviderSettingsPtrOutput) FilterEnabled() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+func (o PipelineProviderSettingsPtrOutput) GithubWorkflowAccessTokensEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GithubWorkflowAccessTokensEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Whether to prevent caching pull requests with the source branch matching the default branch.
 func (o PipelineProviderSettingsPtrOutput) IgnoreDefaultBranchPullRequests() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
@@ -757,7 +926,7 @@ func (o PipelineProviderSettingsPtrOutput) IgnoreDefaultBranchPullRequests() pul
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
 func (o PipelineProviderSettingsPtrOutput) IssueCommentCommandWord() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *string {
 		if v == nil {
@@ -767,7 +936,7 @@ func (o PipelineProviderSettingsPtrOutput) IssueCommentCommandWord() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
-// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
 func (o PipelineProviderSettingsPtrOutput) IssueCommentMatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *string {
 		if v == nil {
@@ -784,6 +953,16 @@ func (o PipelineProviderSettingsPtrOutput) PrefixPullRequestForkBranchNames() pu
 			return nil
 		}
 		return v.PrefixPullRequestForkBranchNames
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+func (o PipelineProviderSettingsPtrOutput) PreventCustomStatusesFromUsingBuildkitePrefix() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PreventCustomStatusesFromUsingBuildkitePrefix
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -837,6 +1016,26 @@ func (o PipelineProviderSettingsPtrOutput) PullRequestBranchFilterEnabled() pulu
 	}).(pulumi.BoolPtrOutput)
 }
 
+// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+func (o PipelineProviderSettingsPtrOutput) ReviewCommentCommandWord() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReviewCommentCommandWord
+	}).(pulumi.StringPtrOutput)
+}
+
+// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+func (o PipelineProviderSettingsPtrOutput) ReviewCommentMatchMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReviewCommentMatchMode
+	}).(pulumi.StringPtrOutput)
+}
+
 // Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
 func (o PipelineProviderSettingsPtrOutput) SeparatePullRequestStatuses() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
@@ -844,6 +1043,16 @@ func (o PipelineProviderSettingsPtrOutput) SeparatePullRequestStatuses() pulumi.
 			return nil
 		}
 		return v.SeparatePullRequestStatuses
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+func (o PipelineProviderSettingsPtrOutput) SkipBuildsForClosedPullRequests() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *PipelineProviderSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SkipBuildsForClosedPullRequests
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -908,9 +1117,559 @@ func (o PipelineProviderSettingsPtrOutput) UseStepKeyAsCommitStatus() pulumi.Boo
 	}).(pulumi.BoolPtrOutput)
 }
 
+type WebhookTriggerBuild struct {
+	// Branch to build. Must not be empty; omit to use the pipeline default.
+	Branch *string `pulumi:"branch"`
+	// Commit to build, such as HEAD. Must not be empty; omit to use the default.
+	Commit *string `pulumi:"commit"`
+	// Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+	Environment map[string]string `pulumi:"environment"`
+	// Build message.
+	Message *string `pulumi:"message"`
+}
+
+// WebhookTriggerBuildInput is an input type that accepts WebhookTriggerBuildArgs and WebhookTriggerBuildOutput values.
+// You can construct a concrete instance of `WebhookTriggerBuildInput` via:
+//
+//	WebhookTriggerBuildArgs{...}
+type WebhookTriggerBuildInput interface {
+	pulumi.Input
+
+	ToWebhookTriggerBuildOutput() WebhookTriggerBuildOutput
+	ToWebhookTriggerBuildOutputWithContext(context.Context) WebhookTriggerBuildOutput
+}
+
+type WebhookTriggerBuildArgs struct {
+	// Branch to build. Must not be empty; omit to use the pipeline default.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Commit to build, such as HEAD. Must not be empty; omit to use the default.
+	Commit pulumi.StringPtrInput `pulumi:"commit"`
+	// Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+	Environment pulumi.StringMapInput `pulumi:"environment"`
+	// Build message.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+}
+
+func (WebhookTriggerBuildArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookTriggerBuild)(nil)).Elem()
+}
+
+func (i WebhookTriggerBuildArgs) ToWebhookTriggerBuildOutput() WebhookTriggerBuildOutput {
+	return i.ToWebhookTriggerBuildOutputWithContext(context.Background())
+}
+
+func (i WebhookTriggerBuildArgs) ToWebhookTriggerBuildOutputWithContext(ctx context.Context) WebhookTriggerBuildOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerBuildOutput)
+}
+
+func (i WebhookTriggerBuildArgs) ToWebhookTriggerBuildPtrOutput() WebhookTriggerBuildPtrOutput {
+	return i.ToWebhookTriggerBuildPtrOutputWithContext(context.Background())
+}
+
+func (i WebhookTriggerBuildArgs) ToWebhookTriggerBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerBuildPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerBuildOutput).ToWebhookTriggerBuildPtrOutputWithContext(ctx)
+}
+
+// WebhookTriggerBuildPtrInput is an input type that accepts WebhookTriggerBuildArgs, WebhookTriggerBuildPtr and WebhookTriggerBuildPtrOutput values.
+// You can construct a concrete instance of `WebhookTriggerBuildPtrInput` via:
+//
+//	        WebhookTriggerBuildArgs{...}
+//
+//	or:
+//
+//	        nil
+type WebhookTriggerBuildPtrInput interface {
+	pulumi.Input
+
+	ToWebhookTriggerBuildPtrOutput() WebhookTriggerBuildPtrOutput
+	ToWebhookTriggerBuildPtrOutputWithContext(context.Context) WebhookTriggerBuildPtrOutput
+}
+
+type webhookTriggerBuildPtrType WebhookTriggerBuildArgs
+
+func WebhookTriggerBuildPtr(v *WebhookTriggerBuildArgs) WebhookTriggerBuildPtrInput {
+	return (*webhookTriggerBuildPtrType)(v)
+}
+
+func (*webhookTriggerBuildPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WebhookTriggerBuild)(nil)).Elem()
+}
+
+func (i *webhookTriggerBuildPtrType) ToWebhookTriggerBuildPtrOutput() WebhookTriggerBuildPtrOutput {
+	return i.ToWebhookTriggerBuildPtrOutputWithContext(context.Background())
+}
+
+func (i *webhookTriggerBuildPtrType) ToWebhookTriggerBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerBuildPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerBuildPtrOutput)
+}
+
+type WebhookTriggerBuildOutput struct{ *pulumi.OutputState }
+
+func (WebhookTriggerBuildOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookTriggerBuild)(nil)).Elem()
+}
+
+func (o WebhookTriggerBuildOutput) ToWebhookTriggerBuildOutput() WebhookTriggerBuildOutput {
+	return o
+}
+
+func (o WebhookTriggerBuildOutput) ToWebhookTriggerBuildOutputWithContext(ctx context.Context) WebhookTriggerBuildOutput {
+	return o
+}
+
+func (o WebhookTriggerBuildOutput) ToWebhookTriggerBuildPtrOutput() WebhookTriggerBuildPtrOutput {
+	return o.ToWebhookTriggerBuildPtrOutputWithContext(context.Background())
+}
+
+func (o WebhookTriggerBuildOutput) ToWebhookTriggerBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerBuildPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WebhookTriggerBuild) *WebhookTriggerBuild {
+		return &v
+	}).(WebhookTriggerBuildPtrOutput)
+}
+
+// Branch to build. Must not be empty; omit to use the pipeline default.
+func (o WebhookTriggerBuildOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerBuild) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Commit to build, such as HEAD. Must not be empty; omit to use the default.
+func (o WebhookTriggerBuildOutput) Commit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerBuild) *string { return v.Commit }).(pulumi.StringPtrOutput)
+}
+
+// Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+func (o WebhookTriggerBuildOutput) Environment() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WebhookTriggerBuild) map[string]string { return v.Environment }).(pulumi.StringMapOutput)
+}
+
+// Build message.
+func (o WebhookTriggerBuildOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerBuild) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+type WebhookTriggerBuildPtrOutput struct{ *pulumi.OutputState }
+
+func (WebhookTriggerBuildPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WebhookTriggerBuild)(nil)).Elem()
+}
+
+func (o WebhookTriggerBuildPtrOutput) ToWebhookTriggerBuildPtrOutput() WebhookTriggerBuildPtrOutput {
+	return o
+}
+
+func (o WebhookTriggerBuildPtrOutput) ToWebhookTriggerBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerBuildPtrOutput {
+	return o
+}
+
+func (o WebhookTriggerBuildPtrOutput) Elem() WebhookTriggerBuildOutput {
+	return o.ApplyT(func(v *WebhookTriggerBuild) WebhookTriggerBuild {
+		if v != nil {
+			return *v
+		}
+		var ret WebhookTriggerBuild
+		return ret
+	}).(WebhookTriggerBuildOutput)
+}
+
+// Branch to build. Must not be empty; omit to use the pipeline default.
+func (o WebhookTriggerBuildPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Commit to build, such as HEAD. Must not be empty; omit to use the default.
+func (o WebhookTriggerBuildPtrOutput) Commit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Commit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+func (o WebhookTriggerBuildPtrOutput) Environment() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WebhookTriggerBuild) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Environment
+	}).(pulumi.StringMapOutput)
+}
+
+// Build message.
+func (o WebhookTriggerBuildPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+type WebhookTriggerEffectiveBuild struct {
+	// Effective branch.
+	Branch *string `pulumi:"branch"`
+	// Effective commit.
+	Commit *string `pulumi:"commit"`
+	// Effective build message.
+	Message *string `pulumi:"message"`
+}
+
+// WebhookTriggerEffectiveBuildInput is an input type that accepts WebhookTriggerEffectiveBuildArgs and WebhookTriggerEffectiveBuildOutput values.
+// You can construct a concrete instance of `WebhookTriggerEffectiveBuildInput` via:
+//
+//	WebhookTriggerEffectiveBuildArgs{...}
+type WebhookTriggerEffectiveBuildInput interface {
+	pulumi.Input
+
+	ToWebhookTriggerEffectiveBuildOutput() WebhookTriggerEffectiveBuildOutput
+	ToWebhookTriggerEffectiveBuildOutputWithContext(context.Context) WebhookTriggerEffectiveBuildOutput
+}
+
+type WebhookTriggerEffectiveBuildArgs struct {
+	// Effective branch.
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Effective commit.
+	Commit pulumi.StringPtrInput `pulumi:"commit"`
+	// Effective build message.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+}
+
+func (WebhookTriggerEffectiveBuildArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookTriggerEffectiveBuild)(nil)).Elem()
+}
+
+func (i WebhookTriggerEffectiveBuildArgs) ToWebhookTriggerEffectiveBuildOutput() WebhookTriggerEffectiveBuildOutput {
+	return i.ToWebhookTriggerEffectiveBuildOutputWithContext(context.Background())
+}
+
+func (i WebhookTriggerEffectiveBuildArgs) ToWebhookTriggerEffectiveBuildOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerEffectiveBuildOutput)
+}
+
+func (i WebhookTriggerEffectiveBuildArgs) ToWebhookTriggerEffectiveBuildPtrOutput() WebhookTriggerEffectiveBuildPtrOutput {
+	return i.ToWebhookTriggerEffectiveBuildPtrOutputWithContext(context.Background())
+}
+
+func (i WebhookTriggerEffectiveBuildArgs) ToWebhookTriggerEffectiveBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerEffectiveBuildOutput).ToWebhookTriggerEffectiveBuildPtrOutputWithContext(ctx)
+}
+
+// WebhookTriggerEffectiveBuildPtrInput is an input type that accepts WebhookTriggerEffectiveBuildArgs, WebhookTriggerEffectiveBuildPtr and WebhookTriggerEffectiveBuildPtrOutput values.
+// You can construct a concrete instance of `WebhookTriggerEffectiveBuildPtrInput` via:
+//
+//	        WebhookTriggerEffectiveBuildArgs{...}
+//
+//	or:
+//
+//	        nil
+type WebhookTriggerEffectiveBuildPtrInput interface {
+	pulumi.Input
+
+	ToWebhookTriggerEffectiveBuildPtrOutput() WebhookTriggerEffectiveBuildPtrOutput
+	ToWebhookTriggerEffectiveBuildPtrOutputWithContext(context.Context) WebhookTriggerEffectiveBuildPtrOutput
+}
+
+type webhookTriggerEffectiveBuildPtrType WebhookTriggerEffectiveBuildArgs
+
+func WebhookTriggerEffectiveBuildPtr(v *WebhookTriggerEffectiveBuildArgs) WebhookTriggerEffectiveBuildPtrInput {
+	return (*webhookTriggerEffectiveBuildPtrType)(v)
+}
+
+func (*webhookTriggerEffectiveBuildPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WebhookTriggerEffectiveBuild)(nil)).Elem()
+}
+
+func (i *webhookTriggerEffectiveBuildPtrType) ToWebhookTriggerEffectiveBuildPtrOutput() WebhookTriggerEffectiveBuildPtrOutput {
+	return i.ToWebhookTriggerEffectiveBuildPtrOutputWithContext(context.Background())
+}
+
+func (i *webhookTriggerEffectiveBuildPtrType) ToWebhookTriggerEffectiveBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WebhookTriggerEffectiveBuildPtrOutput)
+}
+
+type WebhookTriggerEffectiveBuildOutput struct{ *pulumi.OutputState }
+
+func (WebhookTriggerEffectiveBuildOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WebhookTriggerEffectiveBuild)(nil)).Elem()
+}
+
+func (o WebhookTriggerEffectiveBuildOutput) ToWebhookTriggerEffectiveBuildOutput() WebhookTriggerEffectiveBuildOutput {
+	return o
+}
+
+func (o WebhookTriggerEffectiveBuildOutput) ToWebhookTriggerEffectiveBuildOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildOutput {
+	return o
+}
+
+func (o WebhookTriggerEffectiveBuildOutput) ToWebhookTriggerEffectiveBuildPtrOutput() WebhookTriggerEffectiveBuildPtrOutput {
+	return o.ToWebhookTriggerEffectiveBuildPtrOutputWithContext(context.Background())
+}
+
+func (o WebhookTriggerEffectiveBuildOutput) ToWebhookTriggerEffectiveBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WebhookTriggerEffectiveBuild) *WebhookTriggerEffectiveBuild {
+		return &v
+	}).(WebhookTriggerEffectiveBuildPtrOutput)
+}
+
+// Effective branch.
+func (o WebhookTriggerEffectiveBuildOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerEffectiveBuild) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Effective commit.
+func (o WebhookTriggerEffectiveBuildOutput) Commit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerEffectiveBuild) *string { return v.Commit }).(pulumi.StringPtrOutput)
+}
+
+// Effective build message.
+func (o WebhookTriggerEffectiveBuildOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WebhookTriggerEffectiveBuild) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+type WebhookTriggerEffectiveBuildPtrOutput struct{ *pulumi.OutputState }
+
+func (WebhookTriggerEffectiveBuildPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WebhookTriggerEffectiveBuild)(nil)).Elem()
+}
+
+func (o WebhookTriggerEffectiveBuildPtrOutput) ToWebhookTriggerEffectiveBuildPtrOutput() WebhookTriggerEffectiveBuildPtrOutput {
+	return o
+}
+
+func (o WebhookTriggerEffectiveBuildPtrOutput) ToWebhookTriggerEffectiveBuildPtrOutputWithContext(ctx context.Context) WebhookTriggerEffectiveBuildPtrOutput {
+	return o
+}
+
+func (o WebhookTriggerEffectiveBuildPtrOutput) Elem() WebhookTriggerEffectiveBuildOutput {
+	return o.ApplyT(func(v *WebhookTriggerEffectiveBuild) WebhookTriggerEffectiveBuild {
+		if v != nil {
+			return *v
+		}
+		var ret WebhookTriggerEffectiveBuild
+		return ret
+	}).(WebhookTriggerEffectiveBuildOutput)
+}
+
+// Effective branch.
+func (o WebhookTriggerEffectiveBuildPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerEffectiveBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Effective commit.
+func (o WebhookTriggerEffectiveBuildPtrOutput) Commit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerEffectiveBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Commit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Effective build message.
+func (o WebhookTriggerEffectiveBuildPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WebhookTriggerEffectiveBuild) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetPipelinesPipeline struct {
+	// Whether the pipeline is archived.
+	Archived bool `pulumi:"archived"`
+	// The GraphQL ID of the cluster the pipeline belongs to.
+	ClusterId string `pulumi:"clusterId"`
+	// The default branch of the pipeline.
+	DefaultBranch string `pulumi:"defaultBranch"`
+	// The description of the pipeline.
+	Description string `pulumi:"description"`
+	// The GraphQL ID of the pipeline.
+	Id string `pulumi:"id"`
+	// The name of the pipeline.
+	Name string `pulumi:"name"`
+	// The repository URL of the pipeline.
+	Repository string `pulumi:"repository"`
+	// The slug of the pipeline.
+	Slug string `pulumi:"slug"`
+	// The UUID of the pipeline.
+	Uuid string `pulumi:"uuid"`
+}
+
+// GetPipelinesPipelineInput is an input type that accepts GetPipelinesPipelineArgs and GetPipelinesPipelineOutput values.
+// You can construct a concrete instance of `GetPipelinesPipelineInput` via:
+//
+//	GetPipelinesPipelineArgs{...}
+type GetPipelinesPipelineInput interface {
+	pulumi.Input
+
+	ToGetPipelinesPipelineOutput() GetPipelinesPipelineOutput
+	ToGetPipelinesPipelineOutputWithContext(context.Context) GetPipelinesPipelineOutput
+}
+
+type GetPipelinesPipelineArgs struct {
+	// Whether the pipeline is archived.
+	Archived pulumi.BoolInput `pulumi:"archived"`
+	// The GraphQL ID of the cluster the pipeline belongs to.
+	ClusterId pulumi.StringInput `pulumi:"clusterId"`
+	// The default branch of the pipeline.
+	DefaultBranch pulumi.StringInput `pulumi:"defaultBranch"`
+	// The description of the pipeline.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The GraphQL ID of the pipeline.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The name of the pipeline.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The repository URL of the pipeline.
+	Repository pulumi.StringInput `pulumi:"repository"`
+	// The slug of the pipeline.
+	Slug pulumi.StringInput `pulumi:"slug"`
+	// The UUID of the pipeline.
+	Uuid pulumi.StringInput `pulumi:"uuid"`
+}
+
+func (GetPipelinesPipelineArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPipelinesPipeline)(nil)).Elem()
+}
+
+func (i GetPipelinesPipelineArgs) ToGetPipelinesPipelineOutput() GetPipelinesPipelineOutput {
+	return i.ToGetPipelinesPipelineOutputWithContext(context.Background())
+}
+
+func (i GetPipelinesPipelineArgs) ToGetPipelinesPipelineOutputWithContext(ctx context.Context) GetPipelinesPipelineOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPipelinesPipelineOutput)
+}
+
+// GetPipelinesPipelineArrayInput is an input type that accepts GetPipelinesPipelineArray and GetPipelinesPipelineArrayOutput values.
+// You can construct a concrete instance of `GetPipelinesPipelineArrayInput` via:
+//
+//	GetPipelinesPipelineArray{ GetPipelinesPipelineArgs{...} }
+type GetPipelinesPipelineArrayInput interface {
+	pulumi.Input
+
+	ToGetPipelinesPipelineArrayOutput() GetPipelinesPipelineArrayOutput
+	ToGetPipelinesPipelineArrayOutputWithContext(context.Context) GetPipelinesPipelineArrayOutput
+}
+
+type GetPipelinesPipelineArray []GetPipelinesPipelineInput
+
+func (GetPipelinesPipelineArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPipelinesPipeline)(nil)).Elem()
+}
+
+func (i GetPipelinesPipelineArray) ToGetPipelinesPipelineArrayOutput() GetPipelinesPipelineArrayOutput {
+	return i.ToGetPipelinesPipelineArrayOutputWithContext(context.Background())
+}
+
+func (i GetPipelinesPipelineArray) ToGetPipelinesPipelineArrayOutputWithContext(ctx context.Context) GetPipelinesPipelineArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPipelinesPipelineArrayOutput)
+}
+
+type GetPipelinesPipelineOutput struct{ *pulumi.OutputState }
+
+func (GetPipelinesPipelineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPipelinesPipeline)(nil)).Elem()
+}
+
+func (o GetPipelinesPipelineOutput) ToGetPipelinesPipelineOutput() GetPipelinesPipelineOutput {
+	return o
+}
+
+func (o GetPipelinesPipelineOutput) ToGetPipelinesPipelineOutputWithContext(ctx context.Context) GetPipelinesPipelineOutput {
+	return o
+}
+
+// Whether the pipeline is archived.
+func (o GetPipelinesPipelineOutput) Archived() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) bool { return v.Archived }).(pulumi.BoolOutput)
+}
+
+// The GraphQL ID of the cluster the pipeline belongs to.
+func (o GetPipelinesPipelineOutput) ClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.ClusterId }).(pulumi.StringOutput)
+}
+
+// The default branch of the pipeline.
+func (o GetPipelinesPipelineOutput) DefaultBranch() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.DefaultBranch }).(pulumi.StringOutput)
+}
+
+// The description of the pipeline.
+func (o GetPipelinesPipelineOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The GraphQL ID of the pipeline.
+func (o GetPipelinesPipelineOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The name of the pipeline.
+func (o GetPipelinesPipelineOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The repository URL of the pipeline.
+func (o GetPipelinesPipelineOutput) Repository() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Repository }).(pulumi.StringOutput)
+}
+
+// The slug of the pipeline.
+func (o GetPipelinesPipelineOutput) Slug() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+// The UUID of the pipeline.
+func (o GetPipelinesPipelineOutput) Uuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPipelinesPipeline) string { return v.Uuid }).(pulumi.StringOutput)
+}
+
+type GetPipelinesPipelineArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPipelinesPipelineArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPipelinesPipeline)(nil)).Elem()
+}
+
+func (o GetPipelinesPipelineArrayOutput) ToGetPipelinesPipelineArrayOutput() GetPipelinesPipelineArrayOutput {
+	return o
+}
+
+func (o GetPipelinesPipelineArrayOutput) ToGetPipelinesPipelineArrayOutputWithContext(ctx context.Context) GetPipelinesPipelineArrayOutput {
+	return o
+}
+
+func (o GetPipelinesPipelineArrayOutput) Index(i pulumi.IntInput) GetPipelinesPipelineOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPipelinesPipeline {
+		return vs[0].([]GetPipelinesPipeline)[vs[1].(int)]
+	}).(GetPipelinesPipelineOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PipelineProviderSettingsInput)(nil)).Elem(), PipelineProviderSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PipelineProviderSettingsPtrInput)(nil)).Elem(), PipelineProviderSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookTriggerBuildInput)(nil)).Elem(), WebhookTriggerBuildArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookTriggerBuildPtrInput)(nil)).Elem(), WebhookTriggerBuildArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookTriggerEffectiveBuildInput)(nil)).Elem(), WebhookTriggerEffectiveBuildArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WebhookTriggerEffectiveBuildPtrInput)(nil)).Elem(), WebhookTriggerEffectiveBuildArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelinesPipelineInput)(nil)).Elem(), GetPipelinesPipelineArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelinesPipelineArrayInput)(nil)).Elem(), GetPipelinesPipelineArray{})
 	pulumi.RegisterOutputType(PipelineProviderSettingsOutput{})
 	pulumi.RegisterOutputType(PipelineProviderSettingsPtrOutput{})
+	pulumi.RegisterOutputType(WebhookTriggerBuildOutput{})
+	pulumi.RegisterOutputType(WebhookTriggerBuildPtrOutput{})
+	pulumi.RegisterOutputType(WebhookTriggerEffectiveBuildOutput{})
+	pulumi.RegisterOutputType(WebhookTriggerEffectiveBuildPtrOutput{})
+	pulumi.RegisterOutputType(GetPipelinesPipelineOutput{})
+	pulumi.RegisterOutputType(GetPipelinesPipelineArrayOutput{})
 }

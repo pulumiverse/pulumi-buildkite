@@ -17,14 +17,14 @@ public final class ClusterQueueHostedAgentsMacArgs extends com.pulumi.resources.
     public static final ClusterQueueHostedAgentsMacArgs Empty = new ClusterQueueHostedAgentsMacArgs();
 
     /**
-     * Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+     * The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
      * 
      */
     @Import(name="macosVersion")
     private @Nullable Output<String> macosVersion;
 
     /**
-     * @return Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+     * @return The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
      * 
      */
     public Optional<Output<String>> macosVersion() {
@@ -72,7 +72,7 @@ public final class ClusterQueueHostedAgentsMacArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param macosVersion Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+         * @param macosVersion The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class ClusterQueueHostedAgentsMacArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param macosVersion Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+         * @param macosVersion The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
          * 
          * @return builder
          * 

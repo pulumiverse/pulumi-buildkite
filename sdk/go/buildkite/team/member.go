@@ -39,7 +39,7 @@ import (
 //			}
 //			_, err = team.NewMember(ctx, "a_smith", &team.MemberArgs{
 //				TeamId: everyone.ID(),
-//				UserId: pulumi.String("VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg=="),
+//				UserId: pulumi.String("VXNlci0tLTkyZjlkMmJhLWJkM2QtNDM1Yi05N2NmLWQ3NmMwMDI0NWU3ZQ=="),
 //				Role:   pulumi.String("MEMBER"),
 //			})
 //			if err != nil {
@@ -77,6 +77,12 @@ import (
 //
 // ```sh
 // $ pulumi import buildkite:Team/member:Member a_smith VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg==
+// ```
+//
+// or using the team slug and the member's email (emails can change; the GraphQL ID is the stable identifier)
+//
+// ```sh
+// $ pulumi import buildkite:Team/member:Member a_smith everyone/a.smith@example.com
 // ```
 type Member struct {
 	pulumi.CustomResourceState
@@ -153,6 +159,12 @@ type MemberState struct {
 
 func (MemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*memberState)(nil)).Elem()
+}
+
+// MemberExists checks whether an existing Member resource with the given ID exists.
+func MemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Team/member:Member", id, state, "", opts...)
 }
 
 type memberArgs struct {

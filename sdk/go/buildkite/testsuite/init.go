@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Team{}
 	case "buildkite:TestSuite/testSuite:TestSuite":
 		r = &TestSuite{}
+	case "buildkite:TestSuite/workflow:Workflow":
+		r = &Workflow{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"buildkite",
 		"TestSuite/testSuite",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"TestSuite/workflow",
 		&module{version},
 	)
 }

@@ -63,7 +63,13 @@ import (
 // }
 //
 // ```sh
-// $ pulumi import buildkite:Team/team:Team everyone UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+// $ pulumi import buildkite:Team/team:Team everyone VGVhbS0tLTdmOTdlZDZhLTQ4MjQtNDM2Yi04NWE0LTNlZDQ0YWRjY2IxMg==
+// ```
+//
+// or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+//
+// ```sh
+// $ pulumi import buildkite:Team/team:Team everyone everyone
 // ```
 type Team struct {
 	pulumi.CustomResourceState
@@ -188,6 +194,12 @@ type TeamState struct {
 
 func (TeamState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamState)(nil)).Elem()
+}
+
+// TeamExists checks whether an existing Team resource with the given ID exists.
+func TeamExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Team/team:Team", id, state, "", opts...)
 }
 
 type teamArgs struct {

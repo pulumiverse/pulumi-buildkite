@@ -25,16 +25,12 @@ func GetTeams(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetTeamsResult
 
 // A collection of values returned by getTeams.
 type GetTeamsResult struct {
-	// The provider-assigned unique ID for this managed resource.
-	Id    string         `pulumi:"id"`
 	Teams []GetTeamsTeam `pulumi:"teams"`
 }
 
 func GetTeamsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetTeamsResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetTeamsResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("buildkite:Team/getTeams:getTeams", nil, GetTeamsResultOutput{}, options).(GetTeamsResultOutput), nil
-	}).(GetTeamsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Team/getTeams:getTeams", nil, GetTeamsResultOutput{}, options).(GetTeamsResultOutput)
 }
 
 // A collection of values returned by getTeams.
@@ -50,11 +46,6 @@ func (o GetTeamsResultOutput) ToGetTeamsResultOutput() GetTeamsResultOutput {
 
 func (o GetTeamsResultOutput) ToGetTeamsResultOutputWithContext(ctx context.Context) GetTeamsResultOutput {
 	return o
-}
-
-// The provider-assigned unique ID for this managed resource.
-func (o GetTeamsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetTeamsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 func (o GetTeamsResultOutput) Teams() GetTeamsTeamArrayOutput {

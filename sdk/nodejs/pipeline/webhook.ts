@@ -64,6 +64,17 @@ export class Webhook extends pulumi.CustomResource {
         return new Webhook(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Webhook resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: WebhookState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Pipeline/webhook:Webhook", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:Pipeline/webhook:Webhook';
 
@@ -131,15 +142,15 @@ export interface WebhookState {
     /**
      * The GraphQL ID of the pipeline.
      */
-    pipelineId?: pulumi.Input<string>;
+    pipelineId?: pulumi.Input<string | undefined>;
     /**
      * The repository URL the webhook is configured for. The webhook will be replaced when this value changes.
      */
-    repository?: pulumi.Input<string>;
+    repository?: pulumi.Input<string | undefined>;
     /**
      * The Buildkite webhook URL that receives events from the repository.
      */
-    webhookUrl?: pulumi.Input<string>;
+    webhookUrl?: pulumi.Input<string | undefined>;
 }
 
 /**

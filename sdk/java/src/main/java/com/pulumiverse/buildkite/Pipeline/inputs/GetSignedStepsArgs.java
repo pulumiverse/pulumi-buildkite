@@ -17,22 +17,42 @@ public final class GetSignedStepsArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetSignedStepsArgs Empty = new GetSignedStepsArgs();
 
     /**
-     * The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\&#34;`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
+     * The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+     * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+     * matters if you export this key&#39;s public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      * 
      */
+    @Import(name="awsKmsKey")
+    private @Nullable Output<String> awsKmsKey;
+
+    /**
+     * @return The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+     * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+     * matters if you export this key&#39;s public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
+     * 
+     */
+    public Optional<Output<String>> awsKmsKey() {
+        return Optional.ofNullable(this.awsKmsKey);
+    }
+
+    @Import(name="gcpKmsKey")
+    private @Nullable Output<String> gcpKmsKey;
+
+    public Optional<Output<String>> gcpKmsKey() {
+        return Optional.ofNullable(this.gcpKmsKey);
+    }
+
     @Import(name="jwks")
     private @Nullable Output<String> jwks;
 
-    /**
-     * @return The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\&#34;`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
-     * 
-     */
     public Optional<Output<String>> jwks() {
         return Optional.ofNullable(this.jwks);
     }
@@ -84,6 +104,8 @@ public final class GetSignedStepsArgs extends com.pulumi.resources.InvokeArgs {
     private GetSignedStepsArgs() {}
 
     private GetSignedStepsArgs(GetSignedStepsArgs $) {
+        this.awsKmsKey = $.awsKmsKey;
+        this.gcpKmsKey = $.gcpKmsKey;
         this.jwks = $.jwks;
         this.jwksFile = $.jwksFile;
         this.jwksKeyId = $.jwksKeyId;
@@ -110,28 +132,52 @@ public final class GetSignedStepsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param jwks The JSON Web Key Set (JWKS) to use for signing.
-         * All double-quotes in the JSON object must be escaped `\&#34;`.
-         * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-         * be used.
+         * @param awsKmsKey The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+         * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+         * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+         * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+         * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+         * matters if you export this key&#39;s public half into a JWKS for
+         * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
          * 
          * @return builder
          * 
          */
+        public Builder awsKmsKey(@Nullable Output<String> awsKmsKey) {
+            $.awsKmsKey = awsKmsKey;
+            return this;
+        }
+
+        /**
+         * @param awsKmsKey The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+         * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+         * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+         * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+         * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+         * matters if you export this key&#39;s public half into a JWKS for
+         * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder awsKmsKey(String awsKmsKey) {
+            return awsKmsKey(Output.of(awsKmsKey));
+        }
+
+        public Builder gcpKmsKey(@Nullable Output<String> gcpKmsKey) {
+            $.gcpKmsKey = gcpKmsKey;
+            return this;
+        }
+
+        public Builder gcpKmsKey(String gcpKmsKey) {
+            return gcpKmsKey(Output.of(gcpKmsKey));
+        }
+
         public Builder jwks(@Nullable Output<String> jwks) {
             $.jwks = jwks;
             return this;
         }
 
-        /**
-         * @param jwks The JSON Web Key Set (JWKS) to use for signing.
-         * All double-quotes in the JSON object must be escaped `\&#34;`.
-         * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-         * be used.
-         * 
-         * @return builder
-         * 
-         */
         public Builder jwks(String jwks) {
             return jwks(Output.of(jwks));
         }

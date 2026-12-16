@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumiverse.buildkite.TestSuite.TestSuiteArgs;
 import com.pulumiverse.buildkite.TestSuite.inputs.TestSuiteState;
 import com.pulumiverse.buildkite.Utilities;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -27,10 +28,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.TestSuite.TestSuite;
- * import com.pulumi.buildkite.TestSuite.TestSuiteArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.TestSuite.TestSuite;
+ * import com.pulumiverse.buildkite.TestSuite.TestSuiteArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -48,6 +49,26 @@ import javax.annotation.Nullable;
  *             .defaultBranch("main")
  *             .emoji(":buildkite:")
  *             .teamOwnerId("VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi")
+ *             .build());
+ * 
+ *         // enable test state management and allow muting tests for quarantine
+ *         // requires a plan that includes test state management; automatic change-state
+ *         // workflow actions additionally require Enterprise
+ *         var withStateManagement = new TestSuite("withStateManagement", TestSuiteArgs.builder()
+ *             .name("with state management")
+ *             .defaultBranch("main")
+ *             .teamOwnerId("VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi")
+ *             .testStateManagement(true)
+ *             .allowedTestStates("muted")
+ *             .build());
+ * 
+ *         // create a test suite without the default flaky-detection workflow or flaky label
+ *         // this option only takes effect when creating the suite
+ *         var withoutFlakyDetection = new TestSuite("withoutFlakyDetection", TestSuiteArgs.builder()
+ *             .name("without flaky detection")
+ *             .defaultBranch("main")
+ *             .teamOwnerId("VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi")
+ *             .flakyDetection(false)
  *             .build());
  * 
  *         // create a test suite with an OIDC policy allowing a pipeline to upload
@@ -98,6 +119,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="buildkite:TestSuite/testSuite:TestSuite")
 public class TestSuite extends com.pulumi.resources.CustomResource {
+    /**
+     * Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     * 
+     */
+    @Export(name="allowedTestStates", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> allowedTestStates;
+
+    /**
+     * @return Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     * 
+     */
+    public Output<List<String>> allowedTestStates() {
+        return this.allowedTestStates;
+    }
     /**
      * The API token to use to send test run data to the API.
      * 
@@ -169,6 +204,20 @@ public class TestSuite extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.emoji);
     }
     /**
+     * Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     * 
+     */
+    @Export(name="flakyDetection", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> flakyDetection;
+
+    /**
+     * @return Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     * 
+     */
+    public Output<Boolean> flakyDetection() {
+        return this.flakyDetection;
+    }
+    /**
      * The name to give the test suite.
      * 
      */
@@ -223,6 +272,20 @@ public class TestSuite extends com.pulumi.resources.CustomResource {
      */
     public Output<String> teamOwnerId() {
         return this.teamOwnerId;
+    }
+    /**
+     * Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     * 
+     */
+    @Export(name="testStateManagement", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> testStateManagement;
+
+    /**
+     * @return Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     * 
+     */
+    public Output<Boolean> testStateManagement() {
+        return this.testStateManagement;
     }
     /**
      * The UUID of the test suite.

@@ -23,14 +23,26 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "buildkite:Organization/banner:Banner":
 		r = &Banner{}
+	case "buildkite:Organization/deployable:Deployable":
+		r = &Deployable{}
+	case "buildkite:Organization/membership:Membership":
+		r = &Membership{}
+	case "buildkite:Organization/notificationService:NotificationService":
+		r = &NotificationService{}
 	case "buildkite:Organization/organization:Organization":
 		r = &Organization{}
+	case "buildkite:Organization/pipelineSettings:PipelineSettings":
+		r = &PipelineSettings{}
 	case "buildkite:Organization/portal:Portal":
 		r = &Portal{}
 	case "buildkite:Organization/registry:Registry":
 		r = &Registry{}
+	case "buildkite:Organization/releaseResource:ReleaseResource":
+		r = &ReleaseResource{}
 	case "buildkite:Organization/rule:Rule":
 		r = &Rule{}
+	case "buildkite:Organization/workloadIdentity:WorkloadIdentity":
+		r = &WorkloadIdentity{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -51,7 +63,27 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"buildkite",
+		"Organization/deployable",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Organization/membership",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Organization/notificationService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
 		"Organization/organization",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Organization/pipelineSettings",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -66,7 +98,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"buildkite",
+		"Organization/releaseResource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
 		"Organization/rule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"buildkite",
+		"Organization/workloadIdentity",
 		&module{version},
 	)
 }

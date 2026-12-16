@@ -39,19 +39,11 @@ namespace Pulumiverse.Buildkite.Cluster
     public sealed class GetClustersResult
     {
         public readonly ImmutableArray<Outputs.GetClustersClusterResult> Clusters;
-        /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
 
         [OutputConstructor]
-        private GetClustersResult(
-            ImmutableArray<Outputs.GetClustersClusterResult> clusters,
-
-            string id)
+        private GetClustersResult(ImmutableArray<Outputs.GetClustersClusterResult> clusters)
         {
             Clusters = clusters;
-            Id = id;
         }
     }
 }

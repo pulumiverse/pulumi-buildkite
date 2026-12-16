@@ -56,6 +56,16 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// create a self-hosted queue whose jobs check out GitHub repositories with a
+//			// short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+//			_, err = cluster.NewClusterQueue(ctx, "github_app_token", &cluster.ClusterQueueArgs{
+//				ClusterId:         primary.ID(),
+//				Key:               pulumi.String("github-app-token"),
+//				UseGithubAppToken: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			// create a hosted agent queue with macos agents
 //			_, err = cluster.NewClusterQueue(ctx, "hosted_agents_macos", &cluster.ClusterQueueArgs{
 //				ClusterId:      primary.ID(),
@@ -113,6 +123,12 @@ import (
 // ```sh
 // $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
 // ```
+//
+// or using the cluster UUID and the queue key
+//
+// ```sh
+// $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
+// ```
 type ClusterQueue struct {
 	pulumi.CustomResourceState
 
@@ -130,6 +146,8 @@ type ClusterQueue struct {
 	Key pulumi.StringOutput `pulumi:"key"`
 	// Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 	RetryAgentAffinity pulumi.StringOutput `pulumi:"retryAgentAffinity"`
+	// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+	UseGithubAppToken pulumi.BoolOutput `pulumi:"useGithubAppToken"`
 	// The UUID of the cluster queue.
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
 }
@@ -184,6 +202,8 @@ type clusterQueueState struct {
 	Key *string `pulumi:"key"`
 	// Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 	RetryAgentAffinity *string `pulumi:"retryAgentAffinity"`
+	// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+	UseGithubAppToken *bool `pulumi:"useGithubAppToken"`
 	// The UUID of the cluster queue.
 	Uuid *string `pulumi:"uuid"`
 }
@@ -203,12 +223,20 @@ type ClusterQueueState struct {
 	Key pulumi.StringPtrInput
 	// Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 	RetryAgentAffinity pulumi.StringPtrInput
+	// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+	UseGithubAppToken pulumi.BoolPtrInput
 	// The UUID of the cluster queue.
 	Uuid pulumi.StringPtrInput
 }
 
 func (ClusterQueueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterQueueState)(nil)).Elem()
+}
+
+// ClusterQueueExists checks whether an existing ClusterQueue resource with the given ID exists.
+func ClusterQueueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterQueueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/clusterQueue:ClusterQueue", id, state, "", opts...)
 }
 
 type clusterQueueArgs struct {
@@ -224,6 +252,8 @@ type clusterQueueArgs struct {
 	Key string `pulumi:"key"`
 	// Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 	RetryAgentAffinity *string `pulumi:"retryAgentAffinity"`
+	// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+	UseGithubAppToken *bool `pulumi:"useGithubAppToken"`
 }
 
 // The set of arguments for constructing a ClusterQueue resource.
@@ -240,6 +270,8 @@ type ClusterQueueArgs struct {
 	Key pulumi.StringInput
 	// Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 	RetryAgentAffinity pulumi.StringPtrInput
+	// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+	UseGithubAppToken pulumi.BoolPtrInput
 }
 
 func (ClusterQueueArgs) ElementType() reflect.Type {
@@ -362,6 +394,11 @@ func (o ClusterQueueOutput) Key() pulumi.StringOutput {
 // Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
 func (o ClusterQueueOutput) RetryAgentAffinity() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterQueue) pulumi.StringOutput { return v.RetryAgentAffinity }).(pulumi.StringOutput)
+}
+
+// Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+func (o ClusterQueueOutput) UseGithubAppToken() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ClusterQueue) pulumi.BoolOutput { return v.UseGithubAppToken }).(pulumi.BoolOutput)
 }
 
 // The UUID of the cluster queue.

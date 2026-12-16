@@ -106,6 +106,12 @@ func (AgentTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*agentTokenState)(nil)).Elem()
 }
 
+// AgentTokenExists checks whether an existing AgentToken resource with the given ID exists.
+func AgentTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AgentTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Agent/agentToken:AgentToken", id, state, "", opts...)
+}
+
 type agentTokenArgs struct {
 	// The description of the agent token. Used to help identify its use.
 	Description *string `pulumi:"description"`

@@ -146,6 +146,10 @@ namespace Pulumiverse.Buildkite.Cluster
     public sealed class GetClusterResult
     {
         /// <summary>
+        /// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+        /// </summary>
+        public readonly string AgentTracingServiceUuid;
+        /// <summary>
         /// The color of the cluster.
         /// </summary>
         public readonly string Color;
@@ -176,6 +180,8 @@ namespace Pulumiverse.Buildkite.Cluster
 
         [OutputConstructor]
         private GetClusterResult(
+            string agentTracingServiceUuid,
+
             string color,
 
             string description,
@@ -190,6 +196,7 @@ namespace Pulumiverse.Buildkite.Cluster
 
             string uuid)
         {
+            AgentTracingServiceUuid = agentTracingServiceUuid;
             Color = color;
             Description = description;
             Emoji = emoji;

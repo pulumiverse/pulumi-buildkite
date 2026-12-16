@@ -16,6 +16,9 @@ from .. import _utilities
 
 __all__ = [
     'PipelineProviderSettings',
+    'WebhookTriggerBuild',
+    'WebhookTriggerEffectiveBuild',
+    'GetPipelinesPipelineResult',
 ]
 
 @pulumi.output_type
@@ -33,12 +36,18 @@ class PipelineProviderSettings(dict):
             suggest = "build_deployment_status_created"
         elif key == "buildIssueCommentCreated":
             suggest = "build_issue_comment_created"
+        elif key == "buildIssues":
+            suggest = "build_issues"
         elif key == "buildMergeGroupChecksRequested":
             suggest = "build_merge_group_checks_requested"
         elif key == "buildPullRequestBaseBranchChanged":
             suggest = "build_pull_request_base_branch_changed"
         elif key == "buildPullRequestConvertedToDraft":
             suggest = "build_pull_request_converted_to_draft"
+        elif key == "buildPullRequestDequeued":
+            suggest = "build_pull_request_dequeued"
+        elif key == "buildPullRequestEdited":
+            suggest = "build_pull_request_edited"
         elif key == "buildPullRequestForks":
             suggest = "build_pull_request_forks"
         elif key == "buildPullRequestLabelsChanged":
@@ -47,12 +56,18 @@ class PipelineProviderSettings(dict):
             suggest = "build_pull_request_merge_commits"
         elif key == "buildPullRequestReadyForReview":
             suggest = "build_pull_request_ready_for_review"
+        elif key == "buildPullRequestReopened":
+            suggest = "build_pull_request_reopened"
+        elif key == "buildPullRequestReviewCommentCreated":
+            suggest = "build_pull_request_review_comment_created"
         elif key == "buildPullRequestReviewDismissed":
             suggest = "build_pull_request_review_dismissed"
         elif key == "buildPullRequestReviewRequested":
             suggest = "build_pull_request_review_requested"
         elif key == "buildPullRequestReviewSubmitted":
             suggest = "build_pull_request_review_submitted"
+        elif key == "buildPullRequestStacks":
+            suggest = "build_pull_request_stacks"
         elif key == "buildPullRequests":
             suggest = "build_pull_requests"
         elif key == "buildReleaseCreated":
@@ -71,6 +86,8 @@ class PipelineProviderSettings(dict):
             suggest = "filter_condition"
         elif key == "filterEnabled":
             suggest = "filter_enabled"
+        elif key == "githubWorkflowAccessTokensEnabled":
+            suggest = "github_workflow_access_tokens_enabled"
         elif key == "ignoreDefaultBranchPullRequests":
             suggest = "ignore_default_branch_pull_requests"
         elif key == "issueCommentCommandWord":
@@ -79,6 +96,8 @@ class PipelineProviderSettings(dict):
             suggest = "issue_comment_match_mode"
         elif key == "prefixPullRequestForkBranchNames":
             suggest = "prefix_pull_request_fork_branch_names"
+        elif key == "preventCustomStatusesFromUsingBuildkitePrefix":
+            suggest = "prevent_custom_statuses_from_using_buildkite_prefix"
         elif key == "publishBlockedAsPending":
             suggest = "publish_blocked_as_pending"
         elif key == "publishCommitStatus":
@@ -89,8 +108,14 @@ class PipelineProviderSettings(dict):
             suggest = "pull_request_branch_filter_configuration"
         elif key == "pullRequestBranchFilterEnabled":
             suggest = "pull_request_branch_filter_enabled"
+        elif key == "reviewCommentCommandWord":
+            suggest = "review_comment_command_word"
+        elif key == "reviewCommentMatchMode":
+            suggest = "review_comment_match_mode"
         elif key == "separatePullRequestStatuses":
             suggest = "separate_pull_request_statuses"
+        elif key == "skipBuildsForClosedPullRequests":
+            suggest = "skip_builds_for_closed_pull_requests"
         elif key == "skipBuildsForExistingCommits":
             suggest = "skip_builds_for_existing_commits"
         elif key == "skipPullRequestBuildsForExistingCommits":
@@ -119,16 +144,22 @@ class PipelineProviderSettings(dict):
                  build_create_event: Optional[_builtins.bool] = None,
                  build_deployment_status_created: Optional[_builtins.bool] = None,
                  build_issue_comment_created: Optional[_builtins.bool] = None,
+                 build_issues: Optional[_builtins.bool] = None,
                  build_merge_group_checks_requested: Optional[_builtins.bool] = None,
                  build_pull_request_base_branch_changed: Optional[_builtins.bool] = None,
                  build_pull_request_converted_to_draft: Optional[_builtins.bool] = None,
+                 build_pull_request_dequeued: Optional[_builtins.bool] = None,
+                 build_pull_request_edited: Optional[_builtins.bool] = None,
                  build_pull_request_forks: Optional[_builtins.bool] = None,
                  build_pull_request_labels_changed: Optional[_builtins.bool] = None,
                  build_pull_request_merge_commits: Optional[_builtins.bool] = None,
                  build_pull_request_ready_for_review: Optional[_builtins.bool] = None,
+                 build_pull_request_reopened: Optional[_builtins.bool] = None,
+                 build_pull_request_review_comment_created: Optional[_builtins.bool] = None,
                  build_pull_request_review_dismissed: Optional[_builtins.bool] = None,
                  build_pull_request_review_requested: Optional[_builtins.bool] = None,
                  build_pull_request_review_submitted: Optional[_builtins.bool] = None,
+                 build_pull_request_stacks: Optional[_builtins.bool] = None,
                  build_pull_requests: Optional[_builtins.bool] = None,
                  build_release_created: Optional[_builtins.bool] = None,
                  build_release_published: Optional[_builtins.bool] = None,
@@ -138,16 +169,21 @@ class PipelineProviderSettings(dict):
                  cancel_when_merge_group_destroyed: Optional[_builtins.bool] = None,
                  filter_condition: Optional[_builtins.str] = None,
                  filter_enabled: Optional[_builtins.bool] = None,
+                 github_workflow_access_tokens_enabled: Optional[_builtins.bool] = None,
                  ignore_default_branch_pull_requests: Optional[_builtins.bool] = None,
                  issue_comment_command_word: Optional[_builtins.str] = None,
                  issue_comment_match_mode: Optional[_builtins.str] = None,
                  prefix_pull_request_fork_branch_names: Optional[_builtins.bool] = None,
+                 prevent_custom_statuses_from_using_buildkite_prefix: Optional[_builtins.bool] = None,
                  publish_blocked_as_pending: Optional[_builtins.bool] = None,
                  publish_commit_status: Optional[_builtins.bool] = None,
                  publish_commit_status_per_step: Optional[_builtins.bool] = None,
                  pull_request_branch_filter_configuration: Optional[_builtins.str] = None,
                  pull_request_branch_filter_enabled: Optional[_builtins.bool] = None,
+                 review_comment_command_word: Optional[_builtins.str] = None,
+                 review_comment_match_mode: Optional[_builtins.str] = None,
                  separate_pull_request_statuses: Optional[_builtins.bool] = None,
+                 skip_builds_for_closed_pull_requests: Optional[_builtins.bool] = None,
                  skip_builds_for_existing_commits: Optional[_builtins.bool] = None,
                  skip_pull_request_builds_for_existing_commits: Optional[_builtins.bool] = None,
                  trigger_mode: Optional[_builtins.str] = None,
@@ -159,16 +195,22 @@ class PipelineProviderSettings(dict):
         :param _builtins.bool build_create_event: Whether to create a build when a branch or tag is created on GitHub.
         :param _builtins.bool build_deployment_status_created: Whether to create a build when a GitHub deployment status is created.
         :param _builtins.bool build_issue_comment_created: Whether to create builds when an issue comment is created on a pull request.
+        :param _builtins.bool build_issues: Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
         :param _builtins.bool build_merge_group_checks_requested: Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
         :param _builtins.bool build_pull_request_base_branch_changed: Whether to create builds for pull requests when its base branch changes.
         :param _builtins.bool build_pull_request_converted_to_draft: Whether to create a build when a pull request is converted to a draft.
+        :param _builtins.bool build_pull_request_dequeued: Whether to create builds when a pull request is removed from a merge queue. Requires `build_pull_requests` to be enabled.
+        :param _builtins.bool build_pull_request_edited: Whether to create a build when a pull request is edited (i.e. its title or description).
         :param _builtins.bool build_pull_request_forks: Whether to create builds for pull requests from third-party forks.
         :param _builtins.bool build_pull_request_labels_changed: Whether to create builds for pull requests when labels are added or removed.
         :param _builtins.bool build_pull_request_merge_commits: Whether to build the test merge commit (the merged result of a pull request with its base branch).
         :param _builtins.bool build_pull_request_ready_for_review: Whether to create a build when a pull request changes to "Ready for review".
+        :param _builtins.bool build_pull_request_reopened: Whether to create builds when a pull request is reopened. Requires `build_pull_requests` to be enabled.
+        :param _builtins.bool build_pull_request_review_comment_created: Whether to create builds when an inline review comment is created on a pull request. Requires `build_pull_requests` to be enabled.
         :param _builtins.bool build_pull_request_review_dismissed: Whether to create a build when a pull request review is dismissed.
         :param _builtins.bool build_pull_request_review_requested: Whether to create a build when a review is requested on a pull request.
         :param _builtins.bool build_pull_request_review_submitted: Whether to create a build when a pull request review is submitted.
+        :param _builtins.bool build_pull_request_stacks: Whether to create a build when a pull request is added to a stack. Requires `build_pull_requests` to be enabled.
         :param _builtins.bool build_pull_requests: Whether to create builds for commits that are part of a pull request.
         :param _builtins.bool build_release_created: Whether to create a build when a GitHub release is created (including drafts).
         :param _builtins.bool build_release_published: Whether to create a build when a GitHub release is published.
@@ -178,16 +220,21 @@ class PipelineProviderSettings(dict):
         :param _builtins.bool cancel_when_merge_group_destroyed: Whether to cancel any running builds belonging to a removed merge group.
         :param _builtins.str filter_condition: The condition to evaluate when deciding if a build should run. This is only valid when `trigger_mode` is `code`. More details available in [the documentation](https://buildkite.com/docs/pipelines/conditionals).
         :param _builtins.bool filter_enabled: Whether to filter builds to only run when the condition in `filter_condition` is true.
+        :param _builtins.bool github_workflow_access_tokens_enabled: Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
         :param _builtins.bool ignore_default_branch_pull_requests: Whether to prevent caching pull requests with the source branch matching the default branch.
-        :param _builtins.str issue_comment_command_word: The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
-        :param _builtins.str issue_comment_match_mode: The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+        :param _builtins.str issue_comment_command_word: The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issue_comment_match_mode`. Defaults to "/bk".
+        :param _builtins.str issue_comment_match_mode: How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
         :param _builtins.bool prefix_pull_request_fork_branch_names: Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
+        :param _builtins.bool prevent_custom_statuses_from_using_buildkite_prefix: Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
         :param _builtins.bool publish_blocked_as_pending: The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
         :param _builtins.bool publish_commit_status: Whether to update the status of commits in Bitbucket, GitHub, or GitLab.
         :param _builtins.bool publish_commit_status_per_step: Whether to create a separate status for each job in a build, allowing you to see the status of each job directly in Bitbucket or GitHub.
         :param _builtins.str pull_request_branch_filter_configuration: Filter pull requests builds by the branch filter.
         :param _builtins.bool pull_request_branch_filter_enabled: Filter pull request builds.
+        :param _builtins.str review_comment_command_word: The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `review_comment_match_mode`. Defaults to "/bk".
+        :param _builtins.str review_comment_match_mode: How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
         :param _builtins.bool separate_pull_request_statuses: Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
+        :param _builtins.bool skip_builds_for_closed_pull_requests: Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
         :param _builtins.bool skip_builds_for_existing_commits: Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
         :param _builtins.bool skip_pull_request_builds_for_existing_commits: Whether to skip creating a new build for a pull request if an existing build for the commit and branch already exists.
         :param _builtins.str trigger_mode: What type of event to trigger builds on. Must be one of:
@@ -196,8 +243,8 @@ class PipelineProviderSettings(dict):
                	- `fork` will create builds when the GitHub repository is forked.
                	- `none` will not create any builds based on GitHub activity.
                
-               	> `trigger_mode` is only valid if the pipeline uses a GitHub repository.
-               	> If not set, the default value is `code` and other provider settings defaults are applied.
+                   > `trigger_mode` is only valid if the pipeline uses a GitHub repository.
+                   > If not set, the default value is `code` and other provider settings defaults are applied.
         :param _builtins.bool use_merge_group_base_commit_for_git_diff_base: When enabled, agents performing a git diff to determine steps to upload based on [`if_changed`](https://buildkite.com/docs/pipelines/configure/step-types/command-step#agent-applied-attributes)comparisons will use the base commit that points to the previous merge group rather than the base branch
         :param _builtins.bool use_step_key_as_commit_status: Whether to use step keys as commit status names for per-step commit statuses. Requires `publish_commit_status` and `publish_commit_status_per_step` to also be enabled. Defaults to false.
         """
@@ -211,12 +258,18 @@ class PipelineProviderSettings(dict):
             pulumi.set(__self__, "build_deployment_status_created", build_deployment_status_created)
         if build_issue_comment_created is not None:
             pulumi.set(__self__, "build_issue_comment_created", build_issue_comment_created)
+        if build_issues is not None:
+            pulumi.set(__self__, "build_issues", build_issues)
         if build_merge_group_checks_requested is not None:
             pulumi.set(__self__, "build_merge_group_checks_requested", build_merge_group_checks_requested)
         if build_pull_request_base_branch_changed is not None:
             pulumi.set(__self__, "build_pull_request_base_branch_changed", build_pull_request_base_branch_changed)
         if build_pull_request_converted_to_draft is not None:
             pulumi.set(__self__, "build_pull_request_converted_to_draft", build_pull_request_converted_to_draft)
+        if build_pull_request_dequeued is not None:
+            pulumi.set(__self__, "build_pull_request_dequeued", build_pull_request_dequeued)
+        if build_pull_request_edited is not None:
+            pulumi.set(__self__, "build_pull_request_edited", build_pull_request_edited)
         if build_pull_request_forks is not None:
             pulumi.set(__self__, "build_pull_request_forks", build_pull_request_forks)
         if build_pull_request_labels_changed is not None:
@@ -225,12 +278,18 @@ class PipelineProviderSettings(dict):
             pulumi.set(__self__, "build_pull_request_merge_commits", build_pull_request_merge_commits)
         if build_pull_request_ready_for_review is not None:
             pulumi.set(__self__, "build_pull_request_ready_for_review", build_pull_request_ready_for_review)
+        if build_pull_request_reopened is not None:
+            pulumi.set(__self__, "build_pull_request_reopened", build_pull_request_reopened)
+        if build_pull_request_review_comment_created is not None:
+            pulumi.set(__self__, "build_pull_request_review_comment_created", build_pull_request_review_comment_created)
         if build_pull_request_review_dismissed is not None:
             pulumi.set(__self__, "build_pull_request_review_dismissed", build_pull_request_review_dismissed)
         if build_pull_request_review_requested is not None:
             pulumi.set(__self__, "build_pull_request_review_requested", build_pull_request_review_requested)
         if build_pull_request_review_submitted is not None:
             pulumi.set(__self__, "build_pull_request_review_submitted", build_pull_request_review_submitted)
+        if build_pull_request_stacks is not None:
+            pulumi.set(__self__, "build_pull_request_stacks", build_pull_request_stacks)
         if build_pull_requests is not None:
             pulumi.set(__self__, "build_pull_requests", build_pull_requests)
         if build_release_created is not None:
@@ -249,6 +308,8 @@ class PipelineProviderSettings(dict):
             pulumi.set(__self__, "filter_condition", filter_condition)
         if filter_enabled is not None:
             pulumi.set(__self__, "filter_enabled", filter_enabled)
+        if github_workflow_access_tokens_enabled is not None:
+            pulumi.set(__self__, "github_workflow_access_tokens_enabled", github_workflow_access_tokens_enabled)
         if ignore_default_branch_pull_requests is not None:
             pulumi.set(__self__, "ignore_default_branch_pull_requests", ignore_default_branch_pull_requests)
         if issue_comment_command_word is not None:
@@ -257,6 +318,8 @@ class PipelineProviderSettings(dict):
             pulumi.set(__self__, "issue_comment_match_mode", issue_comment_match_mode)
         if prefix_pull_request_fork_branch_names is not None:
             pulumi.set(__self__, "prefix_pull_request_fork_branch_names", prefix_pull_request_fork_branch_names)
+        if prevent_custom_statuses_from_using_buildkite_prefix is not None:
+            pulumi.set(__self__, "prevent_custom_statuses_from_using_buildkite_prefix", prevent_custom_statuses_from_using_buildkite_prefix)
         if publish_blocked_as_pending is not None:
             pulumi.set(__self__, "publish_blocked_as_pending", publish_blocked_as_pending)
         if publish_commit_status is not None:
@@ -267,8 +330,14 @@ class PipelineProviderSettings(dict):
             pulumi.set(__self__, "pull_request_branch_filter_configuration", pull_request_branch_filter_configuration)
         if pull_request_branch_filter_enabled is not None:
             pulumi.set(__self__, "pull_request_branch_filter_enabled", pull_request_branch_filter_enabled)
+        if review_comment_command_word is not None:
+            pulumi.set(__self__, "review_comment_command_word", review_comment_command_word)
+        if review_comment_match_mode is not None:
+            pulumi.set(__self__, "review_comment_match_mode", review_comment_match_mode)
         if separate_pull_request_statuses is not None:
             pulumi.set(__self__, "separate_pull_request_statuses", separate_pull_request_statuses)
+        if skip_builds_for_closed_pull_requests is not None:
+            pulumi.set(__self__, "skip_builds_for_closed_pull_requests", skip_builds_for_closed_pull_requests)
         if skip_builds_for_existing_commits is not None:
             pulumi.set(__self__, "skip_builds_for_existing_commits", skip_builds_for_existing_commits)
         if skip_pull_request_builds_for_existing_commits is not None:
@@ -321,6 +390,14 @@ class PipelineProviderSettings(dict):
         return pulumi.get(self, "build_issue_comment_created")
 
     @_builtins.property
+    @pulumi.getter(name="buildIssues")
+    def build_issues(self) -> Optional[_builtins.bool]:
+        """
+        Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+        """
+        return pulumi.get(self, "build_issues")
+
+    @_builtins.property
     @pulumi.getter(name="buildMergeGroupChecksRequested")
     def build_merge_group_checks_requested(self) -> Optional[_builtins.bool]:
         """
@@ -343,6 +420,22 @@ class PipelineProviderSettings(dict):
         Whether to create a build when a pull request is converted to a draft.
         """
         return pulumi.get(self, "build_pull_request_converted_to_draft")
+
+    @_builtins.property
+    @pulumi.getter(name="buildPullRequestDequeued")
+    def build_pull_request_dequeued(self) -> Optional[_builtins.bool]:
+        """
+        Whether to create builds when a pull request is removed from a merge queue. Requires `build_pull_requests` to be enabled.
+        """
+        return pulumi.get(self, "build_pull_request_dequeued")
+
+    @_builtins.property
+    @pulumi.getter(name="buildPullRequestEdited")
+    def build_pull_request_edited(self) -> Optional[_builtins.bool]:
+        """
+        Whether to create a build when a pull request is edited (i.e. its title or description).
+        """
+        return pulumi.get(self, "build_pull_request_edited")
 
     @_builtins.property
     @pulumi.getter(name="buildPullRequestForks")
@@ -377,6 +470,22 @@ class PipelineProviderSettings(dict):
         return pulumi.get(self, "build_pull_request_ready_for_review")
 
     @_builtins.property
+    @pulumi.getter(name="buildPullRequestReopened")
+    def build_pull_request_reopened(self) -> Optional[_builtins.bool]:
+        """
+        Whether to create builds when a pull request is reopened. Requires `build_pull_requests` to be enabled.
+        """
+        return pulumi.get(self, "build_pull_request_reopened")
+
+    @_builtins.property
+    @pulumi.getter(name="buildPullRequestReviewCommentCreated")
+    def build_pull_request_review_comment_created(self) -> Optional[_builtins.bool]:
+        """
+        Whether to create builds when an inline review comment is created on a pull request. Requires `build_pull_requests` to be enabled.
+        """
+        return pulumi.get(self, "build_pull_request_review_comment_created")
+
+    @_builtins.property
     @pulumi.getter(name="buildPullRequestReviewDismissed")
     def build_pull_request_review_dismissed(self) -> Optional[_builtins.bool]:
         """
@@ -399,6 +508,14 @@ class PipelineProviderSettings(dict):
         Whether to create a build when a pull request review is submitted.
         """
         return pulumi.get(self, "build_pull_request_review_submitted")
+
+    @_builtins.property
+    @pulumi.getter(name="buildPullRequestStacks")
+    def build_pull_request_stacks(self) -> Optional[_builtins.bool]:
+        """
+        Whether to create a build when a pull request is added to a stack. Requires `build_pull_requests` to be enabled.
+        """
+        return pulumi.get(self, "build_pull_request_stacks")
 
     @_builtins.property
     @pulumi.getter(name="buildPullRequests")
@@ -473,6 +590,14 @@ class PipelineProviderSettings(dict):
         return pulumi.get(self, "filter_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="githubWorkflowAccessTokensEnabled")
+    def github_workflow_access_tokens_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+        """
+        return pulumi.get(self, "github_workflow_access_tokens_enabled")
+
+    @_builtins.property
     @pulumi.getter(name="ignoreDefaultBranchPullRequests")
     def ignore_default_branch_pull_requests(self) -> Optional[_builtins.bool]:
         """
@@ -484,7 +609,7 @@ class PipelineProviderSettings(dict):
     @pulumi.getter(name="issueCommentCommandWord")
     def issue_comment_command_word(self) -> Optional[_builtins.str]:
         """
-        The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+        The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issue_comment_match_mode`. Defaults to "/bk".
         """
         return pulumi.get(self, "issue_comment_command_word")
 
@@ -492,7 +617,7 @@ class PipelineProviderSettings(dict):
     @pulumi.getter(name="issueCommentMatchMode")
     def issue_comment_match_mode(self) -> Optional[_builtins.str]:
         """
-        The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+        How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
         """
         return pulumi.get(self, "issue_comment_match_mode")
 
@@ -503,6 +628,14 @@ class PipelineProviderSettings(dict):
         Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
         """
         return pulumi.get(self, "prefix_pull_request_fork_branch_names")
+
+    @_builtins.property
+    @pulumi.getter(name="preventCustomStatusesFromUsingBuildkitePrefix")
+    def prevent_custom_statuses_from_using_buildkite_prefix(self) -> Optional[_builtins.bool]:
+        """
+        Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+        """
+        return pulumi.get(self, "prevent_custom_statuses_from_using_buildkite_prefix")
 
     @_builtins.property
     @pulumi.getter(name="publishBlockedAsPending")
@@ -545,12 +678,36 @@ class PipelineProviderSettings(dict):
         return pulumi.get(self, "pull_request_branch_filter_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="reviewCommentCommandWord")
+    def review_comment_command_word(self) -> Optional[_builtins.str]:
+        """
+        The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `review_comment_match_mode`. Defaults to "/bk".
+        """
+        return pulumi.get(self, "review_comment_command_word")
+
+    @_builtins.property
+    @pulumi.getter(name="reviewCommentMatchMode")
+    def review_comment_match_mode(self) -> Optional[_builtins.str]:
+        """
+        How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+        """
+        return pulumi.get(self, "review_comment_match_mode")
+
+    @_builtins.property
     @pulumi.getter(name="separatePullRequestStatuses")
     def separate_pull_request_statuses(self) -> Optional[_builtins.bool]:
         """
         Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
         """
         return pulumi.get(self, "separate_pull_request_statuses")
+
+    @_builtins.property
+    @pulumi.getter(name="skipBuildsForClosedPullRequests")
+    def skip_builds_for_closed_pull_requests(self) -> Optional[_builtins.bool]:
+        """
+        Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+        """
+        return pulumi.get(self, "skip_builds_for_closed_pull_requests")
 
     @_builtins.property
     @pulumi.getter(name="skipBuildsForExistingCommits")
@@ -578,8 +735,8 @@ class PipelineProviderSettings(dict):
         	- `fork` will create builds when the GitHub repository is forked.
         	- `none` will not create any builds based on GitHub activity.
 
-        	> `trigger_mode` is only valid if the pipeline uses a GitHub repository.
-        	> If not set, the default value is `code` and other provider settings defaults are applied.
+            > `trigger_mode` is only valid if the pipeline uses a GitHub repository.
+            > If not set, the default value is `code` and other provider settings defaults are applied.
         """
         return pulumi.get(self, "trigger_mode")
 
@@ -598,5 +755,209 @@ class PipelineProviderSettings(dict):
         Whether to use step keys as commit status names for per-step commit statuses. Requires `publish_commit_status` and `publish_commit_status_per_step` to also be enabled. Defaults to false.
         """
         return pulumi.get(self, "use_step_key_as_commit_status")
+
+
+@pulumi.output_type
+class WebhookTriggerBuild(dict):
+    def __init__(__self__, *,
+                 branch: Optional[_builtins.str] = None,
+                 commit: Optional[_builtins.str] = None,
+                 environment: Optional[Mapping[str, _builtins.str]] = None,
+                 message: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str branch: Branch to build. Must not be empty; omit to use the pipeline default.
+        :param _builtins.str commit: Commit to build, such as HEAD. Must not be empty; omit to use the default.
+        :param Mapping[str, _builtins.str] environment: Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+        :param _builtins.str message: Build message.
+        """
+        if branch is not None:
+            pulumi.set(__self__, "branch", branch)
+        if commit is not None:
+            pulumi.set(__self__, "commit", commit)
+        if environment is not None:
+            pulumi.set(__self__, "environment", environment)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def branch(self) -> Optional[_builtins.str]:
+        """
+        Branch to build. Must not be empty; omit to use the pipeline default.
+        """
+        return pulumi.get(self, "branch")
+
+    @_builtins.property
+    @pulumi.getter
+    def commit(self) -> Optional[_builtins.str]:
+        """
+        Commit to build, such as HEAD. Must not be empty; omit to use the default.
+        """
+        return pulumi.get(self, "commit")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+        """
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Build message.
+        """
+        return pulumi.get(self, "message")
+
+
+@pulumi.output_type
+class WebhookTriggerEffectiveBuild(dict):
+    def __init__(__self__, *,
+                 branch: Optional[_builtins.str] = None,
+                 commit: Optional[_builtins.str] = None,
+                 message: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str branch: Effective branch.
+        :param _builtins.str commit: Effective commit.
+        :param _builtins.str message: Effective build message.
+        """
+        if branch is not None:
+            pulumi.set(__self__, "branch", branch)
+        if commit is not None:
+            pulumi.set(__self__, "commit", commit)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+
+    @_builtins.property
+    @pulumi.getter
+    def branch(self) -> Optional[_builtins.str]:
+        """
+        Effective branch.
+        """
+        return pulumi.get(self, "branch")
+
+    @_builtins.property
+    @pulumi.getter
+    def commit(self) -> Optional[_builtins.str]:
+        """
+        Effective commit.
+        """
+        return pulumi.get(self, "commit")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
+        """
+        Effective build message.
+        """
+        return pulumi.get(self, "message")
+
+
+@pulumi.output_type
+class GetPipelinesPipelineResult(dict):
+    def __init__(__self__, *,
+                 archived: _builtins.bool,
+                 cluster_id: _builtins.str,
+                 default_branch: _builtins.str,
+                 description: _builtins.str,
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 repository: _builtins.str,
+                 slug: _builtins.str,
+                 uuid: _builtins.str):
+        """
+        :param _builtins.bool archived: Whether the pipeline is archived.
+        :param _builtins.str cluster_id: The GraphQL ID of the cluster the pipeline belongs to.
+        :param _builtins.str default_branch: The default branch of the pipeline.
+        :param _builtins.str description: The description of the pipeline.
+        :param _builtins.str id: The GraphQL ID of the pipeline.
+        :param _builtins.str name: The name of the pipeline.
+        :param _builtins.str repository: The repository URL of the pipeline.
+        :param _builtins.str slug: The slug of the pipeline.
+        :param _builtins.str uuid: The UUID of the pipeline.
+        """
+        pulumi.set(__self__, "archived", archived)
+        pulumi.set(__self__, "cluster_id", cluster_id)
+        pulumi.set(__self__, "default_branch", default_branch)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "repository", repository)
+        pulumi.set(__self__, "slug", slug)
+        pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter
+    def archived(self) -> _builtins.bool:
+        """
+        Whether the pipeline is archived.
+        """
+        return pulumi.get(self, "archived")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> _builtins.str:
+        """
+        The GraphQL ID of the cluster the pipeline belongs to.
+        """
+        return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultBranch")
+    def default_branch(self) -> _builtins.str:
+        """
+        The default branch of the pipeline.
+        """
+        return pulumi.get(self, "default_branch")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The description of the pipeline.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The GraphQL ID of the pipeline.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the pipeline.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def repository(self) -> _builtins.str:
+        """
+        The repository URL of the pipeline.
+        """
+        return pulumi.get(self, "repository")
+
+    @_builtins.property
+    @pulumi.getter
+    def slug(self) -> _builtins.str:
+        """
+        The slug of the pipeline.
+        """
+        return pulumi.get(self, "slug")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        The UUID of the pipeline.
+        """
+        return pulumi.get(self, "uuid")
 
 

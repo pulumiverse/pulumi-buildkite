@@ -35,6 +35,10 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// </summary>
         public readonly bool? BuildIssueCommentCreated;
         /// <summary>
+        /// Whether authenticated GitHub `Issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+        /// </summary>
+        public readonly bool? BuildIssues;
+        /// <summary>
         /// Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
         /// </summary>
         public readonly bool? BuildMergeGroupChecksRequested;
@@ -46,6 +50,14 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// Whether to create a build when a pull request is converted to a draft.
         /// </summary>
         public readonly bool? BuildPullRequestConvertedToDraft;
+        /// <summary>
+        /// Whether to create builds when a pull request is removed from a merge queue. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        public readonly bool? BuildPullRequestDequeued;
+        /// <summary>
+        /// Whether to create a build when a pull request is edited (i.e. its title or description).
+        /// </summary>
+        public readonly bool? BuildPullRequestEdited;
         /// <summary>
         /// Whether to create builds for pull requests from third-party forks.
         /// </summary>
@@ -63,6 +75,14 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// </summary>
         public readonly bool? BuildPullRequestReadyForReview;
         /// <summary>
+        /// Whether to create builds when a pull request is reopened. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        public readonly bool? BuildPullRequestReopened;
+        /// <summary>
+        /// Whether to create builds when an inline review comment is created on a pull request. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        public readonly bool? BuildPullRequestReviewCommentCreated;
+        /// <summary>
         /// Whether to create a build when a pull request review is dismissed.
         /// </summary>
         public readonly bool? BuildPullRequestReviewDismissed;
@@ -74,6 +94,10 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// Whether to create a build when a pull request review is submitted.
         /// </summary>
         public readonly bool? BuildPullRequestReviewSubmitted;
+        /// <summary>
+        /// Whether to create a build when a pull request is added to a stack. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        public readonly bool? BuildPullRequestStacks;
         /// <summary>
         /// Whether to create builds for commits that are part of a pull request.
         /// </summary>
@@ -111,21 +135,29 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// </summary>
         public readonly bool? FilterEnabled;
         /// <summary>
+        /// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+        /// </summary>
+        public readonly bool? GithubWorkflowAccessTokensEnabled;
+        /// <summary>
         /// Whether to prevent caching pull requests with the source branch matching the default branch.
         /// </summary>
         public readonly bool? IgnoreDefaultBranchPullRequests;
         /// <summary>
-        /// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+        /// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `IssueCommentMatchMode`. Defaults to "/bk".
         /// </summary>
         public readonly string? IssueCommentCommandWord;
         /// <summary>
-        /// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+        /// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
         /// </summary>
         public readonly string? IssueCommentMatchMode;
         /// <summary>
         /// Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
         /// </summary>
         public readonly bool? PrefixPullRequestForkBranchNames;
+        /// <summary>
+        /// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+        /// </summary>
+        public readonly bool? PreventCustomStatusesFromUsingBuildkitePrefix;
         /// <summary>
         /// The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
         /// </summary>
@@ -147,9 +179,21 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// </summary>
         public readonly bool? PullRequestBranchFilterEnabled;
         /// <summary>
+        /// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `ReviewCommentMatchMode`. Defaults to "/bk".
+        /// </summary>
+        public readonly string? ReviewCommentCommandWord;
+        /// <summary>
+        /// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+        /// </summary>
+        public readonly string? ReviewCommentMatchMode;
+        /// <summary>
         /// Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
         /// </summary>
         public readonly bool? SeparatePullRequestStatuses;
+        /// <summary>
+        /// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+        /// </summary>
+        public readonly bool? SkipBuildsForClosedPullRequests;
         /// <summary>
         /// Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
         /// </summary>
@@ -165,8 +209,8 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
         /// 	- `Fork` will create builds when the GitHub repository is forked.
         /// 	- `None` will not create any builds based on GitHub activity.
         /// 
-        /// 	&gt; `TriggerMode` is only valid if the pipeline uses a GitHub repository.
-        /// 	&gt; If not set, the default value is `Code` and other provider settings defaults are applied.
+        ///     &gt; `TriggerMode` is only valid if the pipeline uses a GitHub repository.
+        ///     &gt; If not set, the default value is `Code` and other provider settings defaults are applied.
         /// </summary>
         public readonly string? TriggerMode;
         /// <summary>
@@ -190,11 +234,17 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
 
             bool? buildIssueCommentCreated,
 
+            bool? buildIssues,
+
             bool? buildMergeGroupChecksRequested,
 
             bool? buildPullRequestBaseBranchChanged,
 
             bool? buildPullRequestConvertedToDraft,
+
+            bool? buildPullRequestDequeued,
+
+            bool? buildPullRequestEdited,
 
             bool? buildPullRequestForks,
 
@@ -204,11 +254,17 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
 
             bool? buildPullRequestReadyForReview,
 
+            bool? buildPullRequestReopened,
+
+            bool? buildPullRequestReviewCommentCreated,
+
             bool? buildPullRequestReviewDismissed,
 
             bool? buildPullRequestReviewRequested,
 
             bool? buildPullRequestReviewSubmitted,
+
+            bool? buildPullRequestStacks,
 
             bool? buildPullRequests,
 
@@ -228,6 +284,8 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
 
             bool? filterEnabled,
 
+            bool? githubWorkflowAccessTokensEnabled,
+
             bool? ignoreDefaultBranchPullRequests,
 
             string? issueCommentCommandWord,
@@ -235,6 +293,8 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
             string? issueCommentMatchMode,
 
             bool? prefixPullRequestForkBranchNames,
+
+            bool? preventCustomStatusesFromUsingBuildkitePrefix,
 
             bool? publishBlockedAsPending,
 
@@ -246,7 +306,13 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
 
             bool? pullRequestBranchFilterEnabled,
 
+            string? reviewCommentCommandWord,
+
+            string? reviewCommentMatchMode,
+
             bool? separatePullRequestStatuses,
+
+            bool? skipBuildsForClosedPullRequests,
 
             bool? skipBuildsForExistingCommits,
 
@@ -263,16 +329,22 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
             BuildCreateEvent = buildCreateEvent;
             BuildDeploymentStatusCreated = buildDeploymentStatusCreated;
             BuildIssueCommentCreated = buildIssueCommentCreated;
+            BuildIssues = buildIssues;
             BuildMergeGroupChecksRequested = buildMergeGroupChecksRequested;
             BuildPullRequestBaseBranchChanged = buildPullRequestBaseBranchChanged;
             BuildPullRequestConvertedToDraft = buildPullRequestConvertedToDraft;
+            BuildPullRequestDequeued = buildPullRequestDequeued;
+            BuildPullRequestEdited = buildPullRequestEdited;
             BuildPullRequestForks = buildPullRequestForks;
             BuildPullRequestLabelsChanged = buildPullRequestLabelsChanged;
             BuildPullRequestMergeCommits = buildPullRequestMergeCommits;
             BuildPullRequestReadyForReview = buildPullRequestReadyForReview;
+            BuildPullRequestReopened = buildPullRequestReopened;
+            BuildPullRequestReviewCommentCreated = buildPullRequestReviewCommentCreated;
             BuildPullRequestReviewDismissed = buildPullRequestReviewDismissed;
             BuildPullRequestReviewRequested = buildPullRequestReviewRequested;
             BuildPullRequestReviewSubmitted = buildPullRequestReviewSubmitted;
+            BuildPullRequestStacks = buildPullRequestStacks;
             BuildPullRequests = buildPullRequests;
             BuildReleaseCreated = buildReleaseCreated;
             BuildReleasePublished = buildReleasePublished;
@@ -282,16 +354,21 @@ namespace Pulumiverse.Buildkite.Pipeline.Outputs
             CancelWhenMergeGroupDestroyed = cancelWhenMergeGroupDestroyed;
             FilterCondition = filterCondition;
             FilterEnabled = filterEnabled;
+            GithubWorkflowAccessTokensEnabled = githubWorkflowAccessTokensEnabled;
             IgnoreDefaultBranchPullRequests = ignoreDefaultBranchPullRequests;
             IssueCommentCommandWord = issueCommentCommandWord;
             IssueCommentMatchMode = issueCommentMatchMode;
             PrefixPullRequestForkBranchNames = prefixPullRequestForkBranchNames;
+            PreventCustomStatusesFromUsingBuildkitePrefix = preventCustomStatusesFromUsingBuildkitePrefix;
             PublishBlockedAsPending = publishBlockedAsPending;
             PublishCommitStatus = publishCommitStatus;
             PublishCommitStatusPerStep = publishCommitStatusPerStep;
             PullRequestBranchFilterConfiguration = pullRequestBranchFilterConfiguration;
             PullRequestBranchFilterEnabled = pullRequestBranchFilterEnabled;
+            ReviewCommentCommandWord = reviewCommentCommandWord;
+            ReviewCommentMatchMode = reviewCommentMatchMode;
             SeparatePullRequestStatuses = separatePullRequestStatuses;
+            SkipBuildsForClosedPullRequests = skipBuildsForClosedPullRequests;
             SkipBuildsForExistingCommits = skipBuildsForExistingCommits;
             SkipPullRequestBuildsForExistingCommits = skipPullRequestBuildsForExistingCommits;
             TriggerMode = triggerMode;

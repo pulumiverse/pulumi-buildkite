@@ -26,15 +26,11 @@ func GetClusters(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetClusters
 // A collection of values returned by getClusters.
 type GetClustersResult struct {
 	Clusters []GetClustersCluster `pulumi:"clusters"`
-	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
 }
 
 func GetClustersOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetClustersResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetClustersResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("buildkite:Cluster/getClusters:getClusters", nil, GetClustersResultOutput{}, options).(GetClustersResultOutput), nil
-	}).(GetClustersResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Cluster/getClusters:getClusters", nil, GetClustersResultOutput{}, options).(GetClustersResultOutput)
 }
 
 // A collection of values returned by getClusters.
@@ -54,11 +50,6 @@ func (o GetClustersResultOutput) ToGetClustersResultOutputWithContext(ctx contex
 
 func (o GetClustersResultOutput) Clusters() GetClustersClusterArrayOutput {
 	return o.ApplyT(func(v GetClustersResult) []GetClustersCluster { return v.Clusters }).(GetClustersClusterArrayOutput)
-}
-
-// The provider-assigned unique ID for this managed resource.
-func (o GetClustersResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClustersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 func init() {

@@ -72,6 +72,14 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			_, err = cluster.NewClusterAgentToken(ctx, "expiring_token", &cluster.ClusterAgentTokenArgs{
+//				Description: pulumi.String("Token that expires"),
+//				ClusterId:   primary.ID(),
+//				ExpiresAt:   pulumi.String("2030-01-01T00:00:00Z"),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -88,6 +96,8 @@ type ClusterAgentToken struct {
 	ClusterUuid pulumi.StringOutput `pulumi:"clusterUuid"`
 	// A description about what this cluster agent token is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
+	// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+	ExpiresAt pulumi.StringPtrOutput `pulumi:"expiresAt"`
 	// The token value used by an agent to register with the API.
 	Token pulumi.StringOutput `pulumi:"token"`
 	// The UUID of the token.
@@ -142,6 +152,8 @@ type clusterAgentTokenState struct {
 	ClusterUuid *string `pulumi:"clusterUuid"`
 	// A description about what this cluster agent token is used for.
 	Description *string `pulumi:"description"`
+	// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+	ExpiresAt *string `pulumi:"expiresAt"`
 	// The token value used by an agent to register with the API.
 	Token *string `pulumi:"token"`
 	// The UUID of the token.
@@ -157,6 +169,8 @@ type ClusterAgentTokenState struct {
 	ClusterUuid pulumi.StringPtrInput
 	// A description about what this cluster agent token is used for.
 	Description pulumi.StringPtrInput
+	// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+	ExpiresAt pulumi.StringPtrInput
 	// The token value used by an agent to register with the API.
 	Token pulumi.StringPtrInput
 	// The UUID of the token.
@@ -167,6 +181,12 @@ func (ClusterAgentTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterAgentTokenState)(nil)).Elem()
 }
 
+// ClusterAgentTokenExists checks whether an existing ClusterAgentToken resource with the given ID exists.
+func ClusterAgentTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterAgentTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/clusterAgentToken:ClusterAgentToken", id, state, "", opts...)
+}
+
 type clusterAgentTokenArgs struct {
 	// A list of CIDR-notation IPv4 addresses from which agents can use this Cluster Agent Token.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedIpAddresses []string `pulumi:"allowedIpAddresses"`
@@ -174,6 +194,8 @@ type clusterAgentTokenArgs struct {
 	ClusterId string `pulumi:"clusterId"`
 	// A description about what this cluster agent token is used for.
 	Description string `pulumi:"description"`
+	// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+	ExpiresAt *string `pulumi:"expiresAt"`
 }
 
 // The set of arguments for constructing a ClusterAgentToken resource.
@@ -184,6 +206,8 @@ type ClusterAgentTokenArgs struct {
 	ClusterId pulumi.StringInput
 	// A description about what this cluster agent token is used for.
 	Description pulumi.StringInput
+	// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+	ExpiresAt pulumi.StringPtrInput
 }
 
 func (ClusterAgentTokenArgs) ElementType() reflect.Type {
@@ -291,6 +315,11 @@ func (o ClusterAgentTokenOutput) ClusterUuid() pulumi.StringOutput {
 // A description about what this cluster agent token is used for.
 func (o ClusterAgentTokenOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClusterAgentToken) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
+}
+
+// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+func (o ClusterAgentTokenOutput) ExpiresAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterAgentToken) pulumi.StringPtrOutput { return v.ExpiresAt }).(pulumi.StringPtrOutput)
 }
 
 // The token value used by an agent to register with the API.

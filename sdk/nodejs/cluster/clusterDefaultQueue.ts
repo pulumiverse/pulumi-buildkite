@@ -68,6 +68,17 @@ export class ClusterDefaultQueue extends pulumi.CustomResource {
         return new ClusterDefaultQueue(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ClusterDefaultQueue resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ClusterDefaultQueueState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Cluster/clusterDefaultQueue:ClusterDefaultQueue", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:Cluster/clusterDefaultQueue:ClusterDefaultQueue';
 
@@ -141,19 +152,19 @@ export interface ClusterDefaultQueueState {
     /**
      * The GraphQL ID of the cluster to which to add a default queue.
      */
-    clusterId?: pulumi.Input<string>;
+    clusterId?: pulumi.Input<string | undefined>;
     /**
      * The Key for the cluster queue; its unique identifier
      */
-    key?: pulumi.Input<string>;
+    key?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the cluster queue to set as default on the cluster.
      */
-    queueId?: pulumi.Input<string>;
+    queueId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the cluster.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**

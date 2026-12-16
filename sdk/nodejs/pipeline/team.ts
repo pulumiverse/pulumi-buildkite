@@ -50,7 +50,13 @@ import * as utilities from "../utilities";
  * }
  *
  * ```sh
- * $ pulumi import buildkite:Pipeline/team:Team guests VGVhbS0tLWU1YjQyMDQyLTUzN2QtNDZjNi04MjY0LTliZjFkMzkyYjZkNQ==
+ * $ pulumi import buildkite:Pipeline/team:Team guests VGVhbVBpcGVsaW5lLS0tMmQ5ZmRjYjctMjJjYS00ZDU3LTkwMWMtYmI3NzY1MmM5ZTk2
+ * ```
+ *
+ * or using the pipeline slug and the team slug (slugs can change; the GraphQL ID is the stable identifier)
+ *
+ * ```sh
+ * $ pulumi import buildkite:Pipeline/team:Team guests my-pipeline/guests
  * ```
  */
 export class Team extends pulumi.CustomResource {
@@ -65,6 +71,17 @@ export class Team extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: TeamState, opts?: pulumi.CustomResourceOptions): Team {
         return new Team(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Team resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Pipeline/team:Team", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -143,19 +160,19 @@ export interface TeamState {
     /**
      * The access level for the team. Either `READ_ONLY`, `BUILD_AND_READ` or `MANAGE_BUILD_AND_READ`.
      */
-    accessLevel?: pulumi.Input<string>;
+    accessLevel?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the pipeline.
      */
-    pipelineId?: pulumi.Input<string>;
+    pipelineId?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the team.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the pipeline-team relationship.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**

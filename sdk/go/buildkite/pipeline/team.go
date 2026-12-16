@@ -29,14 +29,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			pipeline, err := pipeline.NewPipeline(ctx, "pipeline", &pipeline.PipelineArgs{
+//			pipeline2, err := pipeline.NewPipeline(ctx, "pipeline", &pipeline.PipelineArgs{
 //				Name:       pulumi.String("my pipeline"),
 //				Repository: pulumi.String("https://github.com/..."),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			team, err := team.NewTeam(ctx, "team", &team.TeamArgs{
+//			team2, err := team.NewTeam(ctx, "team", &team.TeamArgs{
 //				Name:              pulumi.String("Everyone"),
 //				Privacy:           pulumi.String("VISIBLE"),
 //				DefaultTeam:       pulumi.Bool(false),
@@ -47,8 +47,8 @@ import (
 //			}
 //			// allow everyone in the "Everyone" team read-only access to pipeline
 //			_, err = pipeline.NewTeam(ctx, "pipeline_team", &pipeline.TeamArgs{
-//				PipelineId:  pipeline.ID(),
-//				TeamId:      team.ID(),
+//				PipelineId:  pipeline2.ID(),
+//				TeamId:      team2.ID(),
 //				AccessLevel: pulumi.String("READ_ONLY"),
 //			})
 //			if err != nil {
@@ -79,7 +79,13 @@ import (
 // }
 //
 // ```sh
-// $ pulumi import buildkite:Pipeline/team:Team guests VGVhbS0tLWU1YjQyMDQyLTUzN2QtNDZjNi04MjY0LTliZjFkMzkyYjZkNQ==
+// $ pulumi import buildkite:Pipeline/team:Team guests VGVhbVBpcGVsaW5lLS0tMmQ5ZmRjYjctMjJjYS00ZDU3LTkwMWMtYmI3NzY1MmM5ZTk2
+// ```
+//
+// or using the pipeline slug and the team slug (slugs can change; the GraphQL ID is the stable identifier)
+//
+// ```sh
+// $ pulumi import buildkite:Pipeline/team:Team guests my-pipeline/guests
 // ```
 type Team struct {
 	pulumi.CustomResourceState
@@ -156,6 +162,12 @@ type TeamState struct {
 
 func (TeamState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamState)(nil)).Elem()
+}
+
+// TeamExists checks whether an existing Team resource with the given ID exists.
+func TeamExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Pipeline/team:Team", id, state, "", opts...)
 }
 
 type teamArgs struct {

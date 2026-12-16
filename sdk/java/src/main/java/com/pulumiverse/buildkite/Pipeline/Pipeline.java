@@ -25,6 +25,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **Note:** When creating a new pipeline, the Buildkite API requires at least one team to be associated with it. You must use the &#39;default_team_id&#39; attribute to specify this initial team. The &#39;buildkite_pipeline_team&#39; resource can then be used to manage team access for existing pipelines.
  * 
+ * &gt; **Note:** After importing a pipeline, &#39;color&#39; and &#39;emoji&#39; values left out of the configuration are cleared on the next apply.
+ * 
  * ## Import
  * 
  * Using `pulumi import`, import resources using the `id`. For example:
@@ -33,6 +35,12 @@ import javax.annotation.Nullable;
  * 
  * ```sh
  * $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+ * ```
+ * 
+ * or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline my-pipeline
  * ```
  * 
  */
@@ -249,6 +257,20 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.emoji);
     }
     /**
+     * Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+     * 
+     */
+    @Export(name="githubWebhooksEnabled", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> githubWebhooksEnabled;
+
+    /**
+     * @return Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+     * 
+     */
+    public Output<Optional<Boolean>> githubWebhooksEnabled() {
+        return Codegen.optional(this.githubWebhooksEnabled);
+    }
+    /**
      * Set pipeline wide maximum timeout for command steps.
      * 
      */
@@ -347,14 +369,14 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return this.skipIntermediateBuildsBranchFilter;
     }
     /**
-     * A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+     * A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
      * 
      */
     @Export(name="slug", refs={String.class}, tree="[0]")
     private Output<String> slug;
 
     /**
-     * @return A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+     * @return A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
      * 
      */
     public Output<String> slug() {

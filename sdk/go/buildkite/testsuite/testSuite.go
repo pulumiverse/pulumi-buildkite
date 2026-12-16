@@ -38,6 +38,32 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// enable test state management and allow muting tests for quarantine
+//			// requires a plan that includes test state management; automatic change-state
+//			// workflow actions additionally require Enterprise
+//			_, err = testsuite.NewTestSuite(ctx, "with_state_management", &testsuite.TestSuiteArgs{
+//				Name:                pulumi.String("with state management"),
+//				DefaultBranch:       pulumi.String("main"),
+//				TeamOwnerId:         pulumi.String("VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi"),
+//				TestStateManagement: pulumi.Bool(true),
+//				AllowedTestStates: pulumi.StringArray{
+//					pulumi.String("muted"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create a test suite without the default flaky-detection workflow or flaky label
+//			// this option only takes effect when creating the suite
+//			_, err = testsuite.NewTestSuite(ctx, "without_flaky_detection", &testsuite.TestSuiteArgs{
+//				Name:           pulumi.String("without flaky detection"),
+//				DefaultBranch:  pulumi.String("main"),
+//				TeamOwnerId:    pulumi.String("VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi"),
+//				FlakyDetection: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			// create a test suite with an OIDC policy allowing a pipeline to upload
 //			// test results without a suite API token
 //			_, err = testsuite.NewTestSuite(ctx, "with_oidc_policy", &testsuite.TestSuiteArgs{
@@ -89,6 +115,8 @@ import (
 type TestSuite struct {
 	pulumi.CustomResourceState
 
+	// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+	AllowedTestStates pulumi.StringArrayOutput `pulumi:"allowedTestStates"`
 	// The API token to use to send test run data to the API.
 	ApiToken pulumi.StringOutput `pulumi:"apiToken"`
 	// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -99,6 +127,8 @@ type TestSuite struct {
 	DefaultBranch pulumi.StringOutput `pulumi:"defaultBranch"`
 	// The emoji associated with this test suite, eg :buildkite:
 	Emoji pulumi.StringPtrOutput `pulumi:"emoji"`
+	// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+	FlakyDetection pulumi.BoolOutput `pulumi:"flakyDetection"`
 	// The name to give the test suite.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
@@ -107,6 +137,8 @@ type TestSuite struct {
 	Slug pulumi.StringOutput `pulumi:"slug"`
 	// The GraphQL ID of the team to mark as the owner/admin of the test suite.
 	TeamOwnerId pulumi.StringOutput `pulumi:"teamOwnerId"`
+	// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+	TestStateManagement pulumi.BoolOutput `pulumi:"testStateManagement"`
 	// The UUID of the test suite.
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
 }
@@ -151,6 +183,8 @@ func GetTestSuite(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TestSuite resources.
 type testSuiteState struct {
+	// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+	AllowedTestStates []string `pulumi:"allowedTestStates"`
 	// The API token to use to send test run data to the API.
 	ApiToken *string `pulumi:"apiToken"`
 	// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -161,6 +195,8 @@ type testSuiteState struct {
 	DefaultBranch *string `pulumi:"defaultBranch"`
 	// The emoji associated with this test suite, eg :buildkite:
 	Emoji *string `pulumi:"emoji"`
+	// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+	FlakyDetection *bool `pulumi:"flakyDetection"`
 	// The name to give the test suite.
 	Name *string `pulumi:"name"`
 	// The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
@@ -169,11 +205,15 @@ type testSuiteState struct {
 	Slug *string `pulumi:"slug"`
 	// The GraphQL ID of the team to mark as the owner/admin of the test suite.
 	TeamOwnerId *string `pulumi:"teamOwnerId"`
+	// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+	TestStateManagement *bool `pulumi:"testStateManagement"`
 	// The UUID of the test suite.
 	Uuid *string `pulumi:"uuid"`
 }
 
 type TestSuiteState struct {
+	// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+	AllowedTestStates pulumi.StringArrayInput
 	// The API token to use to send test run data to the API.
 	ApiToken pulumi.StringPtrInput
 	// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -184,6 +224,8 @@ type TestSuiteState struct {
 	DefaultBranch pulumi.StringPtrInput
 	// The emoji associated with this test suite, eg :buildkite:
 	Emoji pulumi.StringPtrInput
+	// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+	FlakyDetection pulumi.BoolPtrInput
 	// The name to give the test suite.
 	Name pulumi.StringPtrInput
 	// The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
@@ -192,6 +234,8 @@ type TestSuiteState struct {
 	Slug pulumi.StringPtrInput
 	// The GraphQL ID of the team to mark as the owner/admin of the test suite.
 	TeamOwnerId pulumi.StringPtrInput
+	// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+	TestStateManagement pulumi.BoolPtrInput
 	// The UUID of the test suite.
 	Uuid pulumi.StringPtrInput
 }
@@ -200,7 +244,15 @@ func (TestSuiteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*testSuiteState)(nil)).Elem()
 }
 
+// TestSuiteExists checks whether an existing TestSuite resource with the given ID exists.
+func TestSuiteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TestSuiteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:TestSuite/testSuite:TestSuite", id, state, "", opts...)
+}
+
 type testSuiteArgs struct {
+	// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+	AllowedTestStates []string `pulumi:"allowedTestStates"`
 	// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
 	ApplicationName *string `pulumi:"applicationName"`
 	// The hex color code for the test suite navatar, eg #BADA55. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -209,16 +261,22 @@ type testSuiteArgs struct {
 	DefaultBranch string `pulumi:"defaultBranch"`
 	// The emoji associated with this test suite, eg :buildkite:
 	Emoji *string `pulumi:"emoji"`
+	// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+	FlakyDetection *bool `pulumi:"flakyDetection"`
 	// The name to give the test suite.
 	Name *string `pulumi:"name"`
 	// The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
 	OidcPolicy *string `pulumi:"oidcPolicy"`
 	// The GraphQL ID of the team to mark as the owner/admin of the test suite.
 	TeamOwnerId string `pulumi:"teamOwnerId"`
+	// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+	TestStateManagement *bool `pulumi:"testStateManagement"`
 }
 
 // The set of arguments for constructing a TestSuite resource.
 type TestSuiteArgs struct {
+	// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+	AllowedTestStates pulumi.StringArrayInput
 	// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
 	ApplicationName pulumi.StringPtrInput
 	// The hex color code for the test suite navatar, eg #BADA55. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
@@ -227,12 +285,16 @@ type TestSuiteArgs struct {
 	DefaultBranch pulumi.StringInput
 	// The emoji associated with this test suite, eg :buildkite:
 	Emoji pulumi.StringPtrInput
+	// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+	FlakyDetection pulumi.BoolPtrInput
 	// The name to give the test suite.
 	Name pulumi.StringPtrInput
 	// The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
 	OidcPolicy pulumi.StringPtrInput
 	// The GraphQL ID of the team to mark as the owner/admin of the test suite.
 	TeamOwnerId pulumi.StringInput
+	// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+	TestStateManagement pulumi.BoolPtrInput
 }
 
 func (TestSuiteArgs) ElementType() reflect.Type {
@@ -322,6 +384,11 @@ func (o TestSuiteOutput) ToTestSuiteOutputWithContext(ctx context.Context) TestS
 	return o
 }
 
+// Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+func (o TestSuiteOutput) AllowedTestStates() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TestSuite) pulumi.StringArrayOutput { return v.AllowedTestStates }).(pulumi.StringArrayOutput)
+}
+
 // The API token to use to send test run data to the API.
 func (o TestSuiteOutput) ApiToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *TestSuite) pulumi.StringOutput { return v.ApiToken }).(pulumi.StringOutput)
@@ -347,6 +414,11 @@ func (o TestSuiteOutput) Emoji() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TestSuite) pulumi.StringPtrOutput { return v.Emoji }).(pulumi.StringPtrOutput)
 }
 
+// Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+func (o TestSuiteOutput) FlakyDetection() pulumi.BoolOutput {
+	return o.ApplyT(func(v *TestSuite) pulumi.BoolOutput { return v.FlakyDetection }).(pulumi.BoolOutput)
+}
+
 // The name to give the test suite.
 func (o TestSuiteOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *TestSuite) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -365,6 +437,11 @@ func (o TestSuiteOutput) Slug() pulumi.StringOutput {
 // The GraphQL ID of the team to mark as the owner/admin of the test suite.
 func (o TestSuiteOutput) TeamOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TestSuite) pulumi.StringOutput { return v.TeamOwnerId }).(pulumi.StringOutput)
+}
+
+// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+func (o TestSuiteOutput) TestStateManagement() pulumi.BoolOutput {
+	return o.ApplyT(func(v *TestSuite) pulumi.BoolOutput { return v.TestStateManagement }).(pulumi.BoolOutput)
 }
 
 // The UUID of the test suite.

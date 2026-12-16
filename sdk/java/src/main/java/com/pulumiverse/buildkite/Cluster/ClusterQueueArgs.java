@@ -108,6 +108,21 @@ public final class ClusterQueueArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.retryAgentAffinity);
     }
 
+    /**
+     * Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+     * 
+     */
+    @Import(name="useGithubAppToken")
+    private @Nullable Output<Boolean> useGithubAppToken;
+
+    /**
+     * @return Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+     * 
+     */
+    public Optional<Output<Boolean>> useGithubAppToken() {
+        return Optional.ofNullable(this.useGithubAppToken);
+    }
+
     private ClusterQueueArgs() {}
 
     private ClusterQueueArgs(ClusterQueueArgs $) {
@@ -117,6 +132,7 @@ public final class ClusterQueueArgs extends com.pulumi.resources.ResourceArgs {
         this.hostedAgents = $.hostedAgents;
         this.key = $.key;
         this.retryAgentAffinity = $.retryAgentAffinity;
+        this.useGithubAppToken = $.useGithubAppToken;
     }
 
     public static Builder builder() {
@@ -261,6 +277,27 @@ public final class ClusterQueueArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder retryAgentAffinity(String retryAgentAffinity) {
             return retryAgentAffinity(Output.of(retryAgentAffinity));
+        }
+
+        /**
+         * @param useGithubAppToken Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useGithubAppToken(@Nullable Output<Boolean> useGithubAppToken) {
+            $.useGithubAppToken = useGithubAppToken;
+            return this;
+        }
+
+        /**
+         * @param useGithubAppToken Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useGithubAppToken(Boolean useGithubAppToken) {
+            return useGithubAppToken(Output.of(useGithubAppToken));
         }
 
         public ClusterQueueArgs build() {

@@ -29,10 +29,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Organization.Registry;
- * import com.pulumi.buildkite.Organization.RegistryArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Organization.Registry;
+ * import com.pulumiverse.buildkite.Organization.RegistryArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -51,8 +51,8 @@ import javax.annotation.Nullable;
  *             .emoji(":ruby:")
  *             .color("#ff0000")
  *             .teamIds(            
- *                 frontendTeam.uuid(),
- *                 backendTeam.uuid())
+ *                 frontendTeam.get("uuid"),
+ *                 backendTeam.get("uuid"))
  *             .oidcPolicy("""
  * - iss: https://agent.buildkite.com
  *   scopes:
@@ -66,6 +66,21 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
+ * ## Import
+ * 
+ * Using `pulumi import`, import resources using the `id`. For example:
+ * import a registry resource using the registry slug
+ * 
+ * you can find the slug from the Buildkite web UI in the registry&#39;s URL:
+ * https://buildkite.com/organizations/{org}/packages/registries/{slug}
+ * 
+ * or by listing all registries via the REST API:
+ * GET https://api.buildkite.com/v2/packages/organizations/{org}/registries
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Organization/registry:Registry example example
+ * ```
  * 
  */
 @ResourceType(type="buildkite:Organization/registry:Registry")

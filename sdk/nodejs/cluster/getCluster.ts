@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
  * // Find the "default" cluster
- * const _default = buildkite.Cluster.getCluster({
+ * const _default = buildkite.cluster.getCluster({
  *     name: "default",
  * });
  * // Assign a pipeline to that cluster
@@ -48,6 +48,10 @@ export interface GetClusterArgs {
  * A collection of values returned by getCluster.
  */
 export interface GetClusterResult {
+    /**
+     * The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+     */
+    readonly agentTracingServiceUuid: string;
     /**
      * The color of the cluster.
      */
@@ -87,7 +91,7 @@ export interface GetClusterResult {
  * import * as buildkite from "@pulumiverse/buildkite";
  *
  * // Find the "default" cluster
- * const _default = buildkite.Cluster.getCluster({
+ * const _default = buildkite.cluster.getCluster({
  *     name: "default",
  * });
  * // Assign a pipeline to that cluster

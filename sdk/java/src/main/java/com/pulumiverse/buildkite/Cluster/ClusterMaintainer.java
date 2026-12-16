@@ -28,10 +28,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Cluster.ClusterMaintainer;
- * import com.pulumi.buildkite.Cluster.ClusterMaintainerArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Cluster.ClusterMaintainer;
+ * import com.pulumiverse.buildkite.Cluster.ClusterMaintainerArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -45,13 +45,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Add a user as a cluster maintainer
  *         var userMaintainer = new ClusterMaintainer("userMaintainer", ClusterMaintainerArgs.builder()
- *             .clusterUuid(primary.uuid())
+ *             .clusterUuid(primary.get("uuid"))
  *             .userUuid("01234567-89ab-cdef-0123-456789abcdef")
  *             .build());
  * 
  *         // Add a team as a cluster maintainer
  *         var teamMaintainer = new ClusterMaintainer("teamMaintainer", ClusterMaintainerArgs.builder()
- *             .clusterUuid(primary.uuid())
+ *             .clusterUuid(primary.get("uuid"))
  *             .teamUuid("01234567-89ab-cdef-0123-456789abcdef")
  *             .build());
  * 

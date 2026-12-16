@@ -39,7 +39,7 @@ import (
 //			_, err = pipeline.NewPipeline(ctx, "terraform-provider-buildkite", &pipeline.PipelineArgs{
 //				Name:       pulumi.String("terraform-provider-buildkite"),
 //				Repository: pulumi.String("git@github.com:buildkite/terraform-provider-buildkite.git"),
-//				ClusterId:  pulumi.String(pulumi.String(_default.Id)),
+//				ClusterId:  pulumi.String(_default.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -67,6 +67,8 @@ type LookupClusterArgs struct {
 
 // A collection of values returned by getCluster.
 type LookupClusterResult struct {
+	// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+	AgentTracingServiceUuid string `pulumi:"agentTracingServiceUuid"`
 	// The color of the cluster.
 	Color string `pulumi:"color"`
 	// The description of the cluster.
@@ -84,12 +86,8 @@ type LookupClusterResult struct {
 }
 
 func LookupClusterOutput(ctx *pulumi.Context, args LookupClusterOutputArgs, opts ...pulumi.InvokeOption) LookupClusterResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupClusterResultOutput, error) {
-			args := v.(LookupClusterArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("buildkite:Cluster/getCluster:getCluster", args, LookupClusterResultOutput{}, options).(LookupClusterResultOutput), nil
-		}).(LookupClusterResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Cluster/getCluster:getCluster", args, LookupClusterResultOutput{}, options).(LookupClusterResultOutput)
 }
 
 // A collection of arguments for invoking getCluster.
@@ -115,6 +113,11 @@ func (o LookupClusterResultOutput) ToLookupClusterResultOutput() LookupClusterRe
 
 func (o LookupClusterResultOutput) ToLookupClusterResultOutputWithContext(ctx context.Context) LookupClusterResultOutput {
 	return o
+}
+
+// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+func (o LookupClusterResultOutput) AgentTracingServiceUuid() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.AgentTracingServiceUuid }).(pulumi.StringOutput)
 }
 
 // The color of the cluster.

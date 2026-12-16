@@ -13,17 +13,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSignedStepsResult {
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+     * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+     * matters if you export this key&#39;s public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      * 
      */
-    private String id;
-    /**
-     * @return The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\&#34;`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
-     * 
-     */
+    private @Nullable String awsKmsKey;
+    private @Nullable String gcpKmsKey;
     private @Nullable String jwks;
     private @Nullable String jwksFile;
     private @Nullable String jwksKeyId;
@@ -41,19 +41,21 @@ public final class GetSignedStepsResult {
 
     private GetSignedStepsResult() {}
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK&#39;s default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step&#39;s JWS `kid` is set to the key&#39;s resolved ARN;
+     * this has no effect on verification by `buildkite-agent`&#39;s own KMS verifier, but
+     * matters if you export this key&#39;s public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      * 
      */
-    public String id() {
-        return this.id;
+    public Optional<String> awsKmsKey() {
+        return Optional.ofNullable(this.awsKmsKey);
     }
-    /**
-     * @return The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\&#34;`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
-     * 
-     */
+    public Optional<String> gcpKmsKey() {
+        return Optional.ofNullable(this.gcpKmsKey);
+    }
     public Optional<String> jwks() {
         return Optional.ofNullable(this.jwks);
     }
@@ -90,7 +92,8 @@ public final class GetSignedStepsResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String id;
+        private @Nullable String awsKmsKey;
+        private @Nullable String gcpKmsKey;
         private @Nullable String jwks;
         private @Nullable String jwksFile;
         private @Nullable String jwksKeyId;
@@ -100,7 +103,8 @@ public final class GetSignedStepsResult {
         public Builder() {}
         public Builder(GetSignedStepsResult defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.id = defaults.id;
+    	      this.awsKmsKey = defaults.awsKmsKey;
+    	      this.gcpKmsKey = defaults.gcpKmsKey;
     	      this.jwks = defaults.jwks;
     	      this.jwksFile = defaults.jwksFile;
     	      this.jwksKeyId = defaults.jwksKeyId;
@@ -110,11 +114,15 @@ public final class GetSignedStepsResult {
         }
 
         @CustomType.Setter
-        public Builder id(String id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetSignedStepsResult", "id");
-            }
-            this.id = id;
+        public Builder awsKmsKey(@Nullable String awsKmsKey) {
+
+            this.awsKmsKey = awsKmsKey;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder gcpKmsKey(@Nullable String gcpKmsKey) {
+
+            this.gcpKmsKey = gcpKmsKey;
             return this;
         }
         @CustomType.Setter
@@ -161,7 +169,8 @@ public final class GetSignedStepsResult {
         }
         public GetSignedStepsResult build() {
             final var _resultValue = new GetSignedStepsResult();
-            _resultValue.id = id;
+            _resultValue.awsKmsKey = awsKmsKey;
+            _resultValue.gcpKmsKey = gcpKmsKey;
             _resultValue.jwks = jwks;
             _resultValue.jwksFile = jwksFile;
             _resultValue.jwksKeyId = jwksKeyId;

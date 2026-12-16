@@ -11,6 +11,8 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.resources.InvokeArgs;
 import com.pulumiverse.buildkite.Organization.inputs.GetMemberArgs;
 import com.pulumiverse.buildkite.Organization.inputs.GetMemberPlainArgs;
+import com.pulumiverse.buildkite.Organization.inputs.GetMembersArgs;
+import com.pulumiverse.buildkite.Organization.inputs.GetMembersPlainArgs;
 import com.pulumiverse.buildkite.Organization.inputs.GetPortalArgs;
 import com.pulumiverse.buildkite.Organization.inputs.GetPortalPlainArgs;
 import com.pulumiverse.buildkite.Organization.inputs.GetRegistryArgs;
@@ -43,12 +45,12 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetMemberArgs;
-     * import com.pulumi.buildkite.Team.Team;
-     * import com.pulumi.buildkite.Team.TeamArgs;
-     * import com.pulumi.buildkite.Team.Member;
-     * import com.pulumi.buildkite.Team.MemberArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Team.Team;
+     * import com.pulumiverse.buildkite.Team.TeamArgs;
+     * import com.pulumiverse.buildkite.Team.Member;
+     * import com.pulumiverse.buildkite.Team.MemberArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -101,12 +103,12 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetMemberArgs;
-     * import com.pulumi.buildkite.Team.Team;
-     * import com.pulumi.buildkite.Team.TeamArgs;
-     * import com.pulumi.buildkite.Team.Member;
-     * import com.pulumi.buildkite.Team.MemberArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Team.Team;
+     * import com.pulumiverse.buildkite.Team.TeamArgs;
+     * import com.pulumiverse.buildkite.Team.Member;
+     * import com.pulumiverse.buildkite.Team.MemberArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -159,12 +161,12 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetMemberArgs;
-     * import com.pulumi.buildkite.Team.Team;
-     * import com.pulumi.buildkite.Team.TeamArgs;
-     * import com.pulumi.buildkite.Team.Member;
-     * import com.pulumi.buildkite.Team.MemberArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Team.Team;
+     * import com.pulumiverse.buildkite.Team.TeamArgs;
+     * import com.pulumiverse.buildkite.Team.Member;
+     * import com.pulumiverse.buildkite.Team.MemberArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -217,12 +219,12 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetMemberArgs;
-     * import com.pulumi.buildkite.Team.Team;
-     * import com.pulumi.buildkite.Team.TeamArgs;
-     * import com.pulumi.buildkite.Team.Member;
-     * import com.pulumi.buildkite.Team.MemberArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Team.Team;
+     * import com.pulumiverse.buildkite.Team.TeamArgs;
+     * import com.pulumiverse.buildkite.Team.Member;
+     * import com.pulumiverse.buildkite.Team.MemberArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -275,12 +277,12 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetMemberArgs;
-     * import com.pulumi.buildkite.Team.Team;
-     * import com.pulumi.buildkite.Team.TeamArgs;
-     * import com.pulumi.buildkite.Team.Member;
-     * import com.pulumi.buildkite.Team.MemberArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Team.Team;
+     * import com.pulumiverse.buildkite.Team.TeamArgs;
+     * import com.pulumiverse.buildkite.Team.Member;
+     * import com.pulumiverse.buildkite.Team.MemberArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -332,8 +334,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -345,7 +348,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -354,7 +364,7 @@ public final class OrganizationFunctions {
      * 
      */
     public static Output<GetMembersResult> getMembers() {
-        return getMembers(InvokeArgs.Empty, InvokeOptions.Empty);
+        return getMembers(GetMembersArgs.Empty, InvokeOptions.Empty);
     }
     /**
      * Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
@@ -370,8 +380,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -383,7 +394,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -392,7 +410,7 @@ public final class OrganizationFunctions {
      * 
      */
     public static CompletableFuture<GetMembersResult> getMembersPlain() {
-        return getMembersPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+        return getMembersPlain(GetMembersPlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
      * Use this data source to retrieve a members of an organization. You can find out more about organization members in the Buildkite
@@ -408,8 +426,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -421,7 +440,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -429,7 +455,7 @@ public final class OrganizationFunctions {
      * </pre>
      * 
      */
-    public static Output<GetMembersResult> getMembers(InvokeArgs args) {
+    public static Output<GetMembersResult> getMembers(GetMembersArgs args) {
         return getMembers(args, InvokeOptions.Empty);
     }
     /**
@@ -446,8 +472,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -459,7 +486,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -467,7 +501,7 @@ public final class OrganizationFunctions {
      * </pre>
      * 
      */
-    public static CompletableFuture<GetMembersResult> getMembersPlain(InvokeArgs args) {
+    public static CompletableFuture<GetMembersResult> getMembersPlain(GetMembersPlainArgs args) {
         return getMembersPlain(args, InvokeOptions.Empty);
     }
     /**
@@ -484,8 +518,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -497,7 +532,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -505,7 +547,7 @@ public final class OrganizationFunctions {
      * </pre>
      * 
      */
-    public static Output<GetMembersResult> getMembers(InvokeArgs args, InvokeOptions options) {
+    public static Output<GetMembersResult> getMembers(GetMembersArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("buildkite:Organization/getMembers:getMembers", TypeShape.of(GetMembersResult.class), args, Utilities.withVersion(options));
     }
     /**
@@ -522,8 +564,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -535,7 +578,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -543,7 +593,7 @@ public final class OrganizationFunctions {
      * </pre>
      * 
      */
-    public static Output<GetMembersResult> getMembers(InvokeArgs args, InvokeOutputOptions options) {
+    public static Output<GetMembersResult> getMembers(GetMembersArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("buildkite:Organization/getMembers:getMembers", TypeShape.of(GetMembersResult.class), args, Utilities.withVersion(options));
     }
     /**
@@ -560,8 +610,9 @@ public final class OrganizationFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
-     * import java.util.List;
+     * import com.pulumi.buildkite.Organization.inputs.GetMembersArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -573,7 +624,14 @@ public final class OrganizationFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var members = OrganizationFunctions.getMembers(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     *         final var members = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .build());
+     * 
+     *         // only the administrators that are in a given team
+     *         final var platformAdmins = OrganizationFunctions.getMembers(GetMembersArgs.builder()
+     *             .team("platform")
+     *             .role("ADMIN")
+     *             .build());
      * 
      *     }
      * }
@@ -581,7 +639,7 @@ public final class OrganizationFunctions {
      * </pre>
      * 
      */
-    public static CompletableFuture<GetMembersResult> getMembersPlain(InvokeArgs args, InvokeOptions options) {
+    public static CompletableFuture<GetMembersResult> getMembersPlain(GetMembersPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("buildkite:Organization/getMembers:getMembers", TypeShape.of(GetMembersResult.class), args, Utilities.withVersion(options));
     }
     /**
@@ -647,8 +705,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetPortalArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -687,8 +745,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetPortalArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -727,8 +785,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetPortalArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -767,8 +825,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetPortalArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -807,8 +865,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetPortalArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -964,8 +1022,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -979,12 +1037,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1014,8 +1072,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1029,12 +1087,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1064,8 +1122,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1079,12 +1137,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1114,8 +1172,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1129,12 +1187,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1164,8 +1222,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1179,12 +1237,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1214,8 +1272,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1229,12 +1287,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
@@ -1264,8 +1322,8 @@ public final class OrganizationFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Organization.OrganizationFunctions;
      * import com.pulumi.buildkite.Organization.inputs.GetRuleArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -1279,12 +1337,12 @@ public final class OrganizationFunctions {
      *     public static void stack(Context ctx) {
      *         // Read an organization rule by its id
      *         final var dataArtifactsReadDevTest = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .id(artifactsReadDevTest.id())
+     *             .id(artifactsReadDevTest.get("id"))
      *             .build());
      * 
      *         // Read an organization rule by its uuid
      *         final var dataArtifactsReadTestDev = OrganizationFunctions.getRule(GetRuleArgs.builder()
-     *             .uuid(artifactsReadTestDev.uuid())
+     *             .uuid(artifactsReadTestDev.get("uuid"))
      *             .build());
      * 
      *     }
