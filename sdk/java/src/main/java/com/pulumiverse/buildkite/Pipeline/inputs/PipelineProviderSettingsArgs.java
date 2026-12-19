@@ -92,6 +92,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+     * 
+     */
+    @Import(name="buildIssues")
+    private @Nullable Output<Boolean> buildIssues;
+
+    /**
+     * @return Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> buildIssues() {
+        return Optional.ofNullable(this.buildIssues);
+    }
+
+    /**
      * Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
      * 
      */
@@ -134,6 +149,36 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
      */
     public Optional<Output<Boolean>> buildPullRequestConvertedToDraft() {
         return Optional.ofNullable(this.buildPullRequestConvertedToDraft);
+    }
+
+    /**
+     * Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    @Import(name="buildPullRequestDequeued")
+    private @Nullable Output<Boolean> buildPullRequestDequeued;
+
+    /**
+     * @return Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> buildPullRequestDequeued() {
+        return Optional.ofNullable(this.buildPullRequestDequeued);
+    }
+
+    /**
+     * Whether to create a build when a pull request is edited (i.e. its title or description).
+     * 
+     */
+    @Import(name="buildPullRequestEdited")
+    private @Nullable Output<Boolean> buildPullRequestEdited;
+
+    /**
+     * @return Whether to create a build when a pull request is edited (i.e. its title or description).
+     * 
+     */
+    public Optional<Output<Boolean>> buildPullRequestEdited() {
+        return Optional.ofNullable(this.buildPullRequestEdited);
     }
 
     /**
@@ -197,6 +242,36 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    @Import(name="buildPullRequestReopened")
+    private @Nullable Output<Boolean> buildPullRequestReopened;
+
+    /**
+     * @return Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> buildPullRequestReopened() {
+        return Optional.ofNullable(this.buildPullRequestReopened);
+    }
+
+    /**
+     * Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    @Import(name="buildPullRequestReviewCommentCreated")
+    private @Nullable Output<Boolean> buildPullRequestReviewCommentCreated;
+
+    /**
+     * @return Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> buildPullRequestReviewCommentCreated() {
+        return Optional.ofNullable(this.buildPullRequestReviewCommentCreated);
+    }
+
+    /**
      * Whether to create a build when a pull request review is dismissed.
      * 
      */
@@ -239,6 +314,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
      */
     public Optional<Output<Boolean>> buildPullRequestReviewSubmitted() {
         return Optional.ofNullable(this.buildPullRequestReviewSubmitted);
+    }
+
+    /**
+     * Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    @Import(name="buildPullRequestStacks")
+    private @Nullable Output<Boolean> buildPullRequestStacks;
+
+    /**
+     * @return Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> buildPullRequestStacks() {
+        return Optional.ofNullable(this.buildPullRequestStacks);
     }
 
     /**
@@ -377,6 +467,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+     * 
+     */
+    @Import(name="githubWorkflowAccessTokensEnabled")
+    private @Nullable Output<Boolean> githubWorkflowAccessTokensEnabled;
+
+    /**
+     * @return Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> githubWorkflowAccessTokensEnabled() {
+        return Optional.ofNullable(this.githubWorkflowAccessTokensEnabled);
+    }
+
+    /**
      * Whether to prevent caching pull requests with the source branch matching the default branch.
      * 
      */
@@ -392,14 +497,14 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+     * The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
      * 
      */
     @Import(name="issueCommentCommandWord")
     private @Nullable Output<String> issueCommentCommandWord;
 
     /**
-     * @return The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+     * @return The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
      * 
      */
     public Optional<Output<String>> issueCommentCommandWord() {
@@ -407,14 +512,14 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+     * How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
      * 
      */
     @Import(name="issueCommentMatchMode")
     private @Nullable Output<String> issueCommentMatchMode;
 
     /**
-     * @return The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+     * @return How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
      * 
      */
     public Optional<Output<String>> issueCommentMatchMode() {
@@ -434,6 +539,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
      */
     public Optional<Output<Boolean>> prefixPullRequestForkBranchNames() {
         return Optional.ofNullable(this.prefixPullRequestForkBranchNames);
+    }
+
+    /**
+     * Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+     * 
+     */
+    @Import(name="preventCustomStatusesFromUsingBuildkitePrefix")
+    private @Nullable Output<Boolean> preventCustomStatusesFromUsingBuildkitePrefix;
+
+    /**
+     * @return Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+     * 
+     */
+    public Optional<Output<Boolean>> preventCustomStatusesFromUsingBuildkitePrefix() {
+        return Optional.ofNullable(this.preventCustomStatusesFromUsingBuildkitePrefix);
     }
 
     /**
@@ -512,6 +632,36 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+     * 
+     */
+    @Import(name="reviewCommentCommandWord")
+    private @Nullable Output<String> reviewCommentCommandWord;
+
+    /**
+     * @return The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+     * 
+     */
+    public Optional<Output<String>> reviewCommentCommandWord() {
+        return Optional.ofNullable(this.reviewCommentCommandWord);
+    }
+
+    /**
+     * How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+     * 
+     */
+    @Import(name="reviewCommentMatchMode")
+    private @Nullable Output<String> reviewCommentMatchMode;
+
+    /**
+     * @return How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+     * 
+     */
+    public Optional<Output<String>> reviewCommentMatchMode() {
+        return Optional.ofNullable(this.reviewCommentMatchMode);
+    }
+
+    /**
      * Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
      * 
      */
@@ -524,6 +674,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
      */
     public Optional<Output<Boolean>> separatePullRequestStatuses() {
         return Optional.ofNullable(this.separatePullRequestStatuses);
+    }
+
+    /**
+     * Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+     * 
+     */
+    @Import(name="skipBuildsForClosedPullRequests")
+    private @Nullable Output<Boolean> skipBuildsForClosedPullRequests;
+
+    /**
+     * @return Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+     * 
+     */
+    public Optional<Output<Boolean>> skipBuildsForClosedPullRequests() {
+        return Optional.ofNullable(this.skipBuildsForClosedPullRequests);
     }
 
     /**
@@ -623,16 +788,22 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         this.buildCreateEvent = $.buildCreateEvent;
         this.buildDeploymentStatusCreated = $.buildDeploymentStatusCreated;
         this.buildIssueCommentCreated = $.buildIssueCommentCreated;
+        this.buildIssues = $.buildIssues;
         this.buildMergeGroupChecksRequested = $.buildMergeGroupChecksRequested;
         this.buildPullRequestBaseBranchChanged = $.buildPullRequestBaseBranchChanged;
         this.buildPullRequestConvertedToDraft = $.buildPullRequestConvertedToDraft;
+        this.buildPullRequestDequeued = $.buildPullRequestDequeued;
+        this.buildPullRequestEdited = $.buildPullRequestEdited;
         this.buildPullRequestForks = $.buildPullRequestForks;
         this.buildPullRequestLabelsChanged = $.buildPullRequestLabelsChanged;
         this.buildPullRequestMergeCommits = $.buildPullRequestMergeCommits;
         this.buildPullRequestReadyForReview = $.buildPullRequestReadyForReview;
+        this.buildPullRequestReopened = $.buildPullRequestReopened;
+        this.buildPullRequestReviewCommentCreated = $.buildPullRequestReviewCommentCreated;
         this.buildPullRequestReviewDismissed = $.buildPullRequestReviewDismissed;
         this.buildPullRequestReviewRequested = $.buildPullRequestReviewRequested;
         this.buildPullRequestReviewSubmitted = $.buildPullRequestReviewSubmitted;
+        this.buildPullRequestStacks = $.buildPullRequestStacks;
         this.buildPullRequests = $.buildPullRequests;
         this.buildReleaseCreated = $.buildReleaseCreated;
         this.buildReleasePublished = $.buildReleasePublished;
@@ -642,16 +813,21 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         this.cancelWhenMergeGroupDestroyed = $.cancelWhenMergeGroupDestroyed;
         this.filterCondition = $.filterCondition;
         this.filterEnabled = $.filterEnabled;
+        this.githubWorkflowAccessTokensEnabled = $.githubWorkflowAccessTokensEnabled;
         this.ignoreDefaultBranchPullRequests = $.ignoreDefaultBranchPullRequests;
         this.issueCommentCommandWord = $.issueCommentCommandWord;
         this.issueCommentMatchMode = $.issueCommentMatchMode;
         this.prefixPullRequestForkBranchNames = $.prefixPullRequestForkBranchNames;
+        this.preventCustomStatusesFromUsingBuildkitePrefix = $.preventCustomStatusesFromUsingBuildkitePrefix;
         this.publishBlockedAsPending = $.publishBlockedAsPending;
         this.publishCommitStatus = $.publishCommitStatus;
         this.publishCommitStatusPerStep = $.publishCommitStatusPerStep;
         this.pullRequestBranchFilterConfiguration = $.pullRequestBranchFilterConfiguration;
         this.pullRequestBranchFilterEnabled = $.pullRequestBranchFilterEnabled;
+        this.reviewCommentCommandWord = $.reviewCommentCommandWord;
+        this.reviewCommentMatchMode = $.reviewCommentMatchMode;
         this.separatePullRequestStatuses = $.separatePullRequestStatuses;
+        this.skipBuildsForClosedPullRequests = $.skipBuildsForClosedPullRequests;
         this.skipBuildsForExistingCommits = $.skipBuildsForExistingCommits;
         this.skipPullRequestBuildsForExistingCommits = $.skipPullRequestBuildsForExistingCommits;
         this.triggerMode = $.triggerMode;
@@ -783,6 +959,27 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
+         * @param buildIssues Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildIssues(@Nullable Output<Boolean> buildIssues) {
+            $.buildIssues = buildIssues;
+            return this;
+        }
+
+        /**
+         * @param buildIssues Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildIssues(Boolean buildIssues) {
+            return buildIssues(Output.of(buildIssues));
+        }
+
+        /**
          * @param buildMergeGroupChecksRequested Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
          * 
          * @return builder
@@ -843,6 +1040,48 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
          */
         public Builder buildPullRequestConvertedToDraft(Boolean buildPullRequestConvertedToDraft) {
             return buildPullRequestConvertedToDraft(Output.of(buildPullRequestConvertedToDraft));
+        }
+
+        /**
+         * @param buildPullRequestDequeued Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestDequeued(@Nullable Output<Boolean> buildPullRequestDequeued) {
+            $.buildPullRequestDequeued = buildPullRequestDequeued;
+            return this;
+        }
+
+        /**
+         * @param buildPullRequestDequeued Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestDequeued(Boolean buildPullRequestDequeued) {
+            return buildPullRequestDequeued(Output.of(buildPullRequestDequeued));
+        }
+
+        /**
+         * @param buildPullRequestEdited Whether to create a build when a pull request is edited (i.e. its title or description).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestEdited(@Nullable Output<Boolean> buildPullRequestEdited) {
+            $.buildPullRequestEdited = buildPullRequestEdited;
+            return this;
+        }
+
+        /**
+         * @param buildPullRequestEdited Whether to create a build when a pull request is edited (i.e. its title or description).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestEdited(Boolean buildPullRequestEdited) {
+            return buildPullRequestEdited(Output.of(buildPullRequestEdited));
         }
 
         /**
@@ -930,6 +1169,48 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
+         * @param buildPullRequestReopened Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestReopened(@Nullable Output<Boolean> buildPullRequestReopened) {
+            $.buildPullRequestReopened = buildPullRequestReopened;
+            return this;
+        }
+
+        /**
+         * @param buildPullRequestReopened Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestReopened(Boolean buildPullRequestReopened) {
+            return buildPullRequestReopened(Output.of(buildPullRequestReopened));
+        }
+
+        /**
+         * @param buildPullRequestReviewCommentCreated Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestReviewCommentCreated(@Nullable Output<Boolean> buildPullRequestReviewCommentCreated) {
+            $.buildPullRequestReviewCommentCreated = buildPullRequestReviewCommentCreated;
+            return this;
+        }
+
+        /**
+         * @param buildPullRequestReviewCommentCreated Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestReviewCommentCreated(Boolean buildPullRequestReviewCommentCreated) {
+            return buildPullRequestReviewCommentCreated(Output.of(buildPullRequestReviewCommentCreated));
+        }
+
+        /**
          * @param buildPullRequestReviewDismissed Whether to create a build when a pull request review is dismissed.
          * 
          * @return builder
@@ -990,6 +1271,27 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
          */
         public Builder buildPullRequestReviewSubmitted(Boolean buildPullRequestReviewSubmitted) {
             return buildPullRequestReviewSubmitted(Output.of(buildPullRequestReviewSubmitted));
+        }
+
+        /**
+         * @param buildPullRequestStacks Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestStacks(@Nullable Output<Boolean> buildPullRequestStacks) {
+            $.buildPullRequestStacks = buildPullRequestStacks;
+            return this;
+        }
+
+        /**
+         * @param buildPullRequestStacks Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder buildPullRequestStacks(Boolean buildPullRequestStacks) {
+            return buildPullRequestStacks(Output.of(buildPullRequestStacks));
         }
 
         /**
@@ -1182,6 +1484,27 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
+         * @param githubWorkflowAccessTokensEnabled Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder githubWorkflowAccessTokensEnabled(@Nullable Output<Boolean> githubWorkflowAccessTokensEnabled) {
+            $.githubWorkflowAccessTokensEnabled = githubWorkflowAccessTokensEnabled;
+            return this;
+        }
+
+        /**
+         * @param githubWorkflowAccessTokensEnabled Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder githubWorkflowAccessTokensEnabled(Boolean githubWorkflowAccessTokensEnabled) {
+            return githubWorkflowAccessTokensEnabled(Output.of(githubWorkflowAccessTokensEnabled));
+        }
+
+        /**
          * @param ignoreDefaultBranchPullRequests Whether to prevent caching pull requests with the source branch matching the default branch.
          * 
          * @return builder
@@ -1203,7 +1526,7 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param issueCommentCommandWord The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+         * @param issueCommentCommandWord The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
          * 
          * @return builder
          * 
@@ -1214,7 +1537,7 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param issueCommentCommandWord The command word used to trigger builds from issue comments (e.g. &#34;/bk&#34;). Only comments starting with or containing this word will trigger builds. Defaults to &#34;/bk&#34;.
+         * @param issueCommentCommandWord The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `issueCommentMatchMode`. Defaults to &#34;/bk&#34;.
          * 
          * @return builder
          * 
@@ -1224,7 +1547,7 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param issueCommentMatchMode The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+         * @param issueCommentMatchMode How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
          * 
          * @return builder
          * 
@@ -1235,7 +1558,7 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param issueCommentMatchMode The match mode for the issue comment command word. Valid values are &#34;exact&#34; and &#34;contains&#34;. Defaults to &#34;exact&#34;.
+         * @param issueCommentMatchMode How the issue comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
          * 
          * @return builder
          * 
@@ -1263,6 +1586,27 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
          */
         public Builder prefixPullRequestForkBranchNames(Boolean prefixPullRequestForkBranchNames) {
             return prefixPullRequestForkBranchNames(Output.of(prefixPullRequestForkBranchNames));
+        }
+
+        /**
+         * @param preventCustomStatusesFromUsingBuildkitePrefix Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder preventCustomStatusesFromUsingBuildkitePrefix(@Nullable Output<Boolean> preventCustomStatusesFromUsingBuildkitePrefix) {
+            $.preventCustomStatusesFromUsingBuildkitePrefix = preventCustomStatusesFromUsingBuildkitePrefix;
+            return this;
+        }
+
+        /**
+         * @param preventCustomStatusesFromUsingBuildkitePrefix Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder preventCustomStatusesFromUsingBuildkitePrefix(Boolean preventCustomStatusesFromUsingBuildkitePrefix) {
+            return preventCustomStatusesFromUsingBuildkitePrefix(Output.of(preventCustomStatusesFromUsingBuildkitePrefix));
         }
 
         /**
@@ -1371,6 +1715,48 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
         }
 
         /**
+         * @param reviewCommentCommandWord The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reviewCommentCommandWord(@Nullable Output<String> reviewCommentCommandWord) {
+            $.reviewCommentCommandWord = reviewCommentCommandWord;
+            return this;
+        }
+
+        /**
+         * @param reviewCommentCommandWord The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, &#34;/bk&#34;. Multi-word commands such as &#34;/bk review&#34; are not supported. Matching follows `reviewCommentMatchMode`. Defaults to &#34;/bk&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reviewCommentCommandWord(String reviewCommentCommandWord) {
+            return reviewCommentCommandWord(Output.of(reviewCommentCommandWord));
+        }
+
+        /**
+         * @param reviewCommentMatchMode How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reviewCommentMatchMode(@Nullable Output<String> reviewCommentMatchMode) {
+            $.reviewCommentMatchMode = reviewCommentMatchMode;
+            return this;
+        }
+
+        /**
+         * @param reviewCommentMatchMode How the review comment command word is matched against the comment body. &#34;exact&#34; requires the entire whitespace-trimmed comment to equal the command word; &#34;contains&#34; matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to &#34;exact&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reviewCommentMatchMode(String reviewCommentMatchMode) {
+            return reviewCommentMatchMode(Output.of(reviewCommentMatchMode));
+        }
+
+        /**
          * @param separatePullRequestStatuses Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
          * 
          * @return builder
@@ -1389,6 +1775,27 @@ public final class PipelineProviderSettingsArgs extends com.pulumi.resources.Res
          */
         public Builder separatePullRequestStatuses(Boolean separatePullRequestStatuses) {
             return separatePullRequestStatuses(Output.of(separatePullRequestStatuses));
+        }
+
+        /**
+         * @param skipBuildsForClosedPullRequests Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipBuildsForClosedPullRequests(@Nullable Output<Boolean> skipBuildsForClosedPullRequests) {
+            $.skipBuildsForClosedPullRequests = skipBuildsForClosedPullRequests;
+            return this;
+        }
+
+        /**
+         * @param skipBuildsForClosedPullRequests Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipBuildsForClosedPullRequests(Boolean skipBuildsForClosedPullRequests) {
+            return skipBuildsForClosedPullRequests(Output.of(skipBuildsForClosedPullRequests));
         }
 
         /**

@@ -26,10 +26,13 @@ class GetSignedStepsResult:
     """
     A collection of values returned by getSignedSteps.
     """
-    def __init__(__self__, id=None, jwks=None, jwks_file=None, jwks_key_id=None, repository=None, steps=None, unsigned_steps=None):
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
+    def __init__(__self__, aws_kms_key=None, gcp_kms_key=None, jwks=None, jwks_file=None, jwks_key_id=None, repository=None, steps=None, unsigned_steps=None):
+        if aws_kms_key and not isinstance(aws_kms_key, str):
+            raise TypeError("Expected argument 'aws_kms_key' to be a str")
+        pulumi.set(__self__, "aws_kms_key", aws_kms_key)
+        if gcp_kms_key and not isinstance(gcp_kms_key, str):
+            raise TypeError("Expected argument 'gcp_kms_key' to be a str")
+        pulumi.set(__self__, "gcp_kms_key", gcp_kms_key)
         if jwks and not isinstance(jwks, str):
             raise TypeError("Expected argument 'jwks' to be a str")
         pulumi.set(__self__, "jwks", jwks)
@@ -50,22 +53,27 @@ class GetSignedStepsResult:
         pulumi.set(__self__, "unsigned_steps", unsigned_steps)
 
     @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
+    @pulumi.getter(name="awsKmsKey")
+    def aws_kms_key(self) -> Optional[_builtins.str]:
         """
-        The provider-assigned unique ID for this managed resource.
+        The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+        have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+        SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+        permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+        this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+        matters if you export this key's public half into a JWKS for
+        verification elsewhere, since JWKS-based verifiers match keys by `kid`.
         """
-        return pulumi.get(self, "id")
+        return pulumi.get(self, "aws_kms_key")
+
+    @_builtins.property
+    @pulumi.getter(name="gcpKmsKey")
+    def gcp_kms_key(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "gcp_kms_key")
 
     @_builtins.property
     @pulumi.getter
     def jwks(self) -> Optional[_builtins.str]:
-        """
-        The JSON Web Key Set (JWKS) to use for signing.
-        All double-quotes in the JSON object must be escaped `\\"`.
-        If `jwks_key_id` is not specified, and the set contains exactly one key, that key will
-        be used.
-        """
         return pulumi.get(self, "jwks")
 
     @_builtins.property
@@ -106,7 +114,8 @@ class AwaitableGetSignedStepsResult(GetSignedStepsResult):
         if False:
             yield self
         return GetSignedStepsResult(
-            id=self.id,
+            aws_kms_key=self.aws_kms_key,
+            gcp_kms_key=self.gcp_kms_key,
             jwks=self.jwks,
             jwks_file=self.jwks_file,
             jwks_key_id=self.jwks_key_id,
@@ -115,35 +124,50 @@ class AwaitableGetSignedStepsResult(GetSignedStepsResult):
             unsigned_steps=self.unsigned_steps)
 
 
-def get_signed_steps(jwks: Optional[_builtins.str] = None,
+def get_signed_steps(aws_kms_key: Optional[_builtins.str] = None,
+                     gcp_kms_key: Optional[_builtins.str] = None,
+                     jwks: Optional[_builtins.str] = None,
                      jwks_file: Optional[_builtins.str] = None,
                      jwks_key_id: Optional[_builtins.str] = None,
                      repository: Optional[_builtins.str] = None,
                      unsigned_steps: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSignedStepsResult:
     """
-    Use this data source to sign pipeline steps with a JWKS key. You will need to have
-    the corresponding verification key present on the agents that run this the steps in
-    this pipeline. You can then use these steps in a `Pipeline.Pipeline` resource.
+    Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+    key. Configure exactly one of `jwks`, `jwks_file`, `aws_kms_key`, or `gcp_kms_key`. Configure the agents that run these
+    steps to use the corresponding verification key. You can then use the signed steps
+    in a `Pipeline.Pipeline` resource.
 
     See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
     about the JWKS format.
 
-    See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+    See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
     for more info about signed pipelines.
 
-    Note that the PS512 and ES512 signature algorithms are nondeterministic and
-    will result in the signature changing on each run. Use EdDSA to avoid drift.
+    Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+    weakened the 256-bit elliptic curve it uses.
+
+    Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+    signature changes on each run. A pipeline that uses these steps shows a diff
+    on each plan.
+
+    ML-DSA keys aren't supported for signing yet. The Buildkite agent doesn't sign
+    with them either.
 
 
-    :param _builtins.str jwks: The JSON Web Key Set (JWKS) to use for signing.
-           All double-quotes in the JSON object must be escaped `\\"`.
-           If `jwks_key_id` is not specified, and the set contains exactly one key, that key will
-           be used.
+    :param _builtins.str aws_kms_key: The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+           have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+           SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+           permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+           this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+           matters if you export this key's public half into a JWKS for
+           verification elsewhere, since JWKS-based verifiers match keys by `kid`.
     :param _builtins.str repository: The repository that will be checked out in a build of the pipeline.
     :param _builtins.str unsigned_steps: The steps to sign in YAML format.
     """
     __args__ = dict()
+    __args__['awsKmsKey'] = aws_kms_key
+    __args__['gcpKmsKey'] = gcp_kms_key
     __args__['jwks'] = jwks
     __args__['jwksFile'] = jwks_file
     __args__['jwksKeyId'] = jwks_key_id
@@ -153,42 +177,58 @@ def get_signed_steps(jwks: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('buildkite:Pipeline/getSignedSteps:getSignedSteps', __args__, opts=opts, typ=GetSignedStepsResult).value
 
     return AwaitableGetSignedStepsResult(
-        id=pulumi.get(__ret__, 'id'),
+        aws_kms_key=pulumi.get(__ret__, 'aws_kms_key'),
+        gcp_kms_key=pulumi.get(__ret__, 'gcp_kms_key'),
         jwks=pulumi.get(__ret__, 'jwks'),
         jwks_file=pulumi.get(__ret__, 'jwks_file'),
         jwks_key_id=pulumi.get(__ret__, 'jwks_key_id'),
         repository=pulumi.get(__ret__, 'repository'),
         steps=pulumi.get(__ret__, 'steps'),
         unsigned_steps=pulumi.get(__ret__, 'unsigned_steps'))
-def get_signed_steps_output(jwks: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                            jwks_file: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                            jwks_key_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                            repository: Optional[pulumi.Input[_builtins.str]] = None,
-                            unsigned_steps: Optional[pulumi.Input[_builtins.str]] = None,
+def get_signed_steps_output(aws_kms_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            gcp_kms_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            jwks: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            jwks_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            jwks_key_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            repository: pulumi.Input[Optional[_builtins.str]] = None,
+                            unsigned_steps: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSignedStepsResult]:
     """
-    Use this data source to sign pipeline steps with a JWKS key. You will need to have
-    the corresponding verification key present on the agents that run this the steps in
-    this pipeline. You can then use these steps in a `Pipeline.Pipeline` resource.
+    Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+    key. Configure exactly one of `jwks`, `jwks_file`, `aws_kms_key`, or `gcp_kms_key`. Configure the agents that run these
+    steps to use the corresponding verification key. You can then use the signed steps
+    in a `Pipeline.Pipeline` resource.
 
     See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
     about the JWKS format.
 
-    See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+    See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
     for more info about signed pipelines.
 
-    Note that the PS512 and ES512 signature algorithms are nondeterministic and
-    will result in the signature changing on each run. Use EdDSA to avoid drift.
+    Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+    weakened the 256-bit elliptic curve it uses.
+
+    Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+    signature changes on each run. A pipeline that uses these steps shows a diff
+    on each plan.
+
+    ML-DSA keys aren't supported for signing yet. The Buildkite agent doesn't sign
+    with them either.
 
 
-    :param _builtins.str jwks: The JSON Web Key Set (JWKS) to use for signing.
-           All double-quotes in the JSON object must be escaped `\\"`.
-           If `jwks_key_id` is not specified, and the set contains exactly one key, that key will
-           be used.
+    :param _builtins.str aws_kms_key: The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+           have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+           SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+           permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+           this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+           matters if you export this key's public half into a JWKS for
+           verification elsewhere, since JWKS-based verifiers match keys by `kid`.
     :param _builtins.str repository: The repository that will be checked out in a build of the pipeline.
     :param _builtins.str unsigned_steps: The steps to sign in YAML format.
     """
     __args__ = dict()
+    __args__['awsKmsKey'] = aws_kms_key
+    __args__['gcpKmsKey'] = gcp_kms_key
     __args__['jwks'] = jwks
     __args__['jwksFile'] = jwks_file
     __args__['jwksKeyId'] = jwks_key_id
@@ -197,7 +237,8 @@ def get_signed_steps_output(jwks: Optional[pulumi.Input[Optional[_builtins.str]]
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Pipeline/getSignedSteps:getSignedSteps', __args__, opts=opts, typ=GetSignedStepsResult)
     return __ret__.apply(lambda __response__: GetSignedStepsResult(
-        id=pulumi.get(__response__, 'id'),
+        aws_kms_key=pulumi.get(__response__, 'aws_kms_key'),
+        gcp_kms_key=pulumi.get(__response__, 'gcp_kms_key'),
         jwks=pulumi.get(__response__, 'jwks'),
         jwks_file=pulumi.get(__response__, 'jwks_file'),
         jwks_key_id=pulumi.get(__response__, 'jwks_key_id'),

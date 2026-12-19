@@ -5,22 +5,32 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to sign pipeline steps with a JWKS key. You will need to have
- * the corresponding verification key present on the agents that run this the steps in
- * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+ * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+ * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+ * steps to use the corresponding verification key. You can then use the signed steps
+ * in a `buildkite.Pipeline.Pipeline` resource.
  *
  * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
  * about the JWKS format.
  *
- * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+ * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
  * for more info about signed pipelines.
  *
- * Note that the PS512 and ES512 signature algorithms are nondeterministic and
- * will result in the signature changing on each run. Use EdDSA to avoid drift.
+ * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+ * weakened the 256-bit elliptic curve it uses.
+ *
+ * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+ * signature changes on each run. A pipeline that uses these steps shows a diff
+ * on each plan.
+ *
+ * ML-DSA keys aren't supported for signing yet. The Buildkite agent doesn't sign
+ * with them either.
  */
 export function getSignedSteps(args: GetSignedStepsArgs, opts?: pulumi.InvokeOptions): Promise<GetSignedStepsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("buildkite:Pipeline/getSignedSteps:getSignedSteps", {
+        "awsKmsKey": args.awsKmsKey,
+        "gcpKmsKey": args.gcpKmsKey,
         "jwks": args.jwks,
         "jwksFile": args.jwksFile,
         "jwksKeyId": args.jwksKeyId,
@@ -34,11 +44,16 @@ export function getSignedSteps(args: GetSignedStepsArgs, opts?: pulumi.InvokeOpt
  */
 export interface GetSignedStepsArgs {
     /**
-     * The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\"`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
+     * The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+     * this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+     * matters if you export this key's public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      */
+    awsKmsKey?: string;
+    gcpKmsKey?: string;
     jwks?: string;
     jwksFile?: string;
     jwksKeyId?: string;
@@ -57,15 +72,16 @@ export interface GetSignedStepsArgs {
  */
 export interface GetSignedStepsResult {
     /**
-     * The provider-assigned unique ID for this managed resource.
+     * The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+     * this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+     * matters if you export this key's public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      */
-    readonly id: string;
-    /**
-     * The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\"`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
-     */
+    readonly awsKmsKey?: string;
+    readonly gcpKmsKey?: string;
     readonly jwks?: string;
     readonly jwksFile?: string;
     readonly jwksKeyId?: string;
@@ -80,22 +96,32 @@ export interface GetSignedStepsResult {
     readonly unsignedSteps: string;
 }
 /**
- * Use this data source to sign pipeline steps with a JWKS key. You will need to have
- * the corresponding verification key present on the agents that run this the steps in
- * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+ * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+ * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+ * steps to use the corresponding verification key. You can then use the signed steps
+ * in a `buildkite.Pipeline.Pipeline` resource.
  *
  * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
  * about the JWKS format.
  *
- * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+ * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
  * for more info about signed pipelines.
  *
- * Note that the PS512 and ES512 signature algorithms are nondeterministic and
- * will result in the signature changing on each run. Use EdDSA to avoid drift.
+ * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+ * weakened the 256-bit elliptic curve it uses.
+ *
+ * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+ * signature changes on each run. A pipeline that uses these steps shows a diff
+ * on each plan.
+ *
+ * ML-DSA keys aren't supported for signing yet. The Buildkite agent doesn't sign
+ * with them either.
  */
 export function getSignedStepsOutput(args: GetSignedStepsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSignedStepsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("buildkite:Pipeline/getSignedSteps:getSignedSteps", {
+        "awsKmsKey": args.awsKmsKey,
+        "gcpKmsKey": args.gcpKmsKey,
         "jwks": args.jwks,
         "jwksFile": args.jwksFile,
         "jwksKeyId": args.jwksKeyId,
@@ -109,14 +135,19 @@ export function getSignedStepsOutput(args: GetSignedStepsOutputArgs, opts?: pulu
  */
 export interface GetSignedStepsOutputArgs {
     /**
-     * The JSON Web Key Set (JWKS) to use for signing.
-     * All double-quotes in the JSON object must be escaped `\"`.
-     * If `jwksKeyId` is not specified, and the set contains exactly one key, that key will
-     * be used.
+     * The ID, ARN, or alias of an AWS KMS key to use for signing. The key must
+     * have a key spec of `ECC_NIST_P256` and a usage type of `SIGN_VERIFY`. Terraform uses the AWS
+     * SDK's default credentials and region, and needs the `kms:GetPublicKey` and `kms:Sign`
+     * permissions. The signed step's JWS `kid` is set to the key's resolved ARN;
+     * this has no effect on verification by `buildkite-agent`'s own KMS verifier, but
+     * matters if you export this key's public half into a JWKS for
+     * verification elsewhere, since JWKS-based verifiers match keys by `kid`.
      */
-    jwks?: pulumi.Input<string>;
-    jwksFile?: pulumi.Input<string>;
-    jwksKeyId?: pulumi.Input<string>;
+    awsKmsKey?: pulumi.Input<string | undefined>;
+    gcpKmsKey?: pulumi.Input<string | undefined>;
+    jwks?: pulumi.Input<string | undefined>;
+    jwksFile?: pulumi.Input<string | undefined>;
+    jwksKeyId?: pulumi.Input<string | undefined>;
     /**
      * The repository that will be checked out in a build of the pipeline.
      */

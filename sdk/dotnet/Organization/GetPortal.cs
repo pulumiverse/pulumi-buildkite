@@ -135,10 +135,6 @@ namespace Pulumiverse.Buildkite.Organization
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
-        /// <summary>
         /// The name of the portal.
         /// </summary>
         public readonly string Name;
@@ -169,8 +165,6 @@ namespace Pulumiverse.Buildkite.Organization
 
             string description,
 
-            string id,
-
             string name,
 
             string query,
@@ -185,7 +179,6 @@ namespace Pulumiverse.Buildkite.Organization
             CreatedAt = createdAt;
             CreatedBy = createdBy;
             Description = description;
-            Id = id;
             Name = name;
             Query = query;
             Slug = slug;

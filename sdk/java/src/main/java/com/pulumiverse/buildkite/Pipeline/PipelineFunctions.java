@@ -10,11 +10,14 @@ import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetPipelineArgs;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetPipelinePlainArgs;
+import com.pulumiverse.buildkite.Pipeline.inputs.GetPipelinesArgs;
+import com.pulumiverse.buildkite.Pipeline.inputs.GetPipelinesPlainArgs;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetSignedStepsArgs;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetSignedStepsPlainArgs;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetTemplateArgs;
 import com.pulumiverse.buildkite.Pipeline.inputs.GetTemplatePlainArgs;
 import com.pulumiverse.buildkite.Pipeline.outputs.GetPipelineResult;
+import com.pulumiverse.buildkite.Pipeline.outputs.GetPipelinesResult;
 import com.pulumiverse.buildkite.Pipeline.outputs.GetSignedStepsResult;
 import com.pulumiverse.buildkite.Pipeline.outputs.GetTemplateResult;
 import com.pulumiverse.buildkite.Utilities;
@@ -37,8 +40,8 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetPipelineArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -79,8 +82,8 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetPipelineArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -121,8 +124,8 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetPipelineArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -163,8 +166,8 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetPipelineArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -205,8 +208,8 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetPipelineArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -232,90 +235,452 @@ public final class PipelineFunctions {
         return Deployment.getInstance().invokeAsync("buildkite:Pipeline/getPipeline:getPipeline", TypeShape.of(GetPipelineResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Use this data source to sign pipeline steps with a JWKS key. You will need to have
-     * the corresponding verification key present on the agents that run this the steps in
-     * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPipelinesResult> getPipelines() {
+        return getPipelines(GetPipelinesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPipelinesResult> getPipelinesPlain() {
+        return getPipelinesPlain(GetPipelinesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPipelinesResult> getPipelines(GetPipelinesArgs args) {
+        return getPipelines(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPipelinesResult> getPipelinesPlain(GetPipelinesPlainArgs args) {
+        return getPipelinesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPipelinesResult> getPipelines(GetPipelinesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Pipeline/getPipelines:getPipelines", TypeShape.of(GetPipelinesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPipelinesResult> getPipelines(GetPipelinesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("buildkite:Pipeline/getPipelines:getPipelines", TypeShape.of(GetPipelinesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to retrieve the pipelines of an organization, optionally filtered. You can find out more
+     * about pipelines in the Buildkite [documentation](https://buildkite.com/docs/pipelines).
+     * 
+     * The pipelines are read with one paginated GraphQL query (500 per page), so use the filters on large organizations.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
+     * import com.pulumi.buildkite.Pipeline.inputs.GetPipelinesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // all unarchived pipelines in a cluster whose name matches "deploy"
+     *         final var deploys = PipelineFunctions.getPipelines(GetPipelinesArgs.builder()
+     *             .clusterId(primary.get("id"))
+     *             .archived(false)
+     *             .search("deploy")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPipelinesResult> getPipelinesPlain(GetPipelinesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("buildkite:Pipeline/getPipelines:getPipelines", TypeShape.of(GetPipelinesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+     * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+     * steps to use the corresponding verification key. You can then use the signed steps
+     * in a `buildkite.Pipeline.Pipeline` resource.
      * 
      * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
      * about the JWKS format.
      * 
-     * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+     * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
      * for more info about signed pipelines.
      * 
-     * Note that the PS512 and ES512 signature algorithms are nondeterministic and
-     * will result in the signature changing on each run. Use EdDSA to avoid drift.
+     * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+     * weakened the 256-bit elliptic curve it uses.
+     * 
+     * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+     * signature changes on each run. A pipeline that uses these steps shows a diff
+     * on each plan.
+     * 
+     * ML-DSA keys aren&#39;t supported for signing yet. The Buildkite agent doesn&#39;t sign
+     * with them either.
      * 
      */
     public static Output<GetSignedStepsResult> getSignedSteps(GetSignedStepsArgs args) {
         return getSignedSteps(args, InvokeOptions.Empty);
     }
     /**
-     * Use this data source to sign pipeline steps with a JWKS key. You will need to have
-     * the corresponding verification key present on the agents that run this the steps in
-     * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+     * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+     * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+     * steps to use the corresponding verification key. You can then use the signed steps
+     * in a `buildkite.Pipeline.Pipeline` resource.
      * 
      * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
      * about the JWKS format.
      * 
-     * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+     * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
      * for more info about signed pipelines.
      * 
-     * Note that the PS512 and ES512 signature algorithms are nondeterministic and
-     * will result in the signature changing on each run. Use EdDSA to avoid drift.
+     * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+     * weakened the 256-bit elliptic curve it uses.
+     * 
+     * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+     * signature changes on each run. A pipeline that uses these steps shows a diff
+     * on each plan.
+     * 
+     * ML-DSA keys aren&#39;t supported for signing yet. The Buildkite agent doesn&#39;t sign
+     * with them either.
      * 
      */
     public static CompletableFuture<GetSignedStepsResult> getSignedStepsPlain(GetSignedStepsPlainArgs args) {
         return getSignedStepsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Use this data source to sign pipeline steps with a JWKS key. You will need to have
-     * the corresponding verification key present on the agents that run this the steps in
-     * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+     * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+     * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+     * steps to use the corresponding verification key. You can then use the signed steps
+     * in a `buildkite.Pipeline.Pipeline` resource.
      * 
      * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
      * about the JWKS format.
      * 
-     * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+     * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
      * for more info about signed pipelines.
      * 
-     * Note that the PS512 and ES512 signature algorithms are nondeterministic and
-     * will result in the signature changing on each run. Use EdDSA to avoid drift.
+     * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+     * weakened the 256-bit elliptic curve it uses.
+     * 
+     * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+     * signature changes on each run. A pipeline that uses these steps shows a diff
+     * on each plan.
+     * 
+     * ML-DSA keys aren&#39;t supported for signing yet. The Buildkite agent doesn&#39;t sign
+     * with them either.
      * 
      */
     public static Output<GetSignedStepsResult> getSignedSteps(GetSignedStepsArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("buildkite:Pipeline/getSignedSteps:getSignedSteps", TypeShape.of(GetSignedStepsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Use this data source to sign pipeline steps with a JWKS key. You will need to have
-     * the corresponding verification key present on the agents that run this the steps in
-     * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+     * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+     * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+     * steps to use the corresponding verification key. You can then use the signed steps
+     * in a `buildkite.Pipeline.Pipeline` resource.
      * 
      * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
      * about the JWKS format.
      * 
-     * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+     * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
      * for more info about signed pipelines.
      * 
-     * Note that the PS512 and ES512 signature algorithms are nondeterministic and
-     * will result in the signature changing on each run. Use EdDSA to avoid drift.
+     * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+     * weakened the 256-bit elliptic curve it uses.
+     * 
+     * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+     * signature changes on each run. A pipeline that uses these steps shows a diff
+     * on each plan.
+     * 
+     * ML-DSA keys aren&#39;t supported for signing yet. The Buildkite agent doesn&#39;t sign
+     * with them either.
      * 
      */
     public static Output<GetSignedStepsResult> getSignedSteps(GetSignedStepsArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("buildkite:Pipeline/getSignedSteps:getSignedSteps", TypeShape.of(GetSignedStepsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Use this data source to sign pipeline steps with a JWKS key. You will need to have
-     * the corresponding verification key present on the agents that run this the steps in
-     * this pipeline. You can then use these steps in a `buildkite.Pipeline.Pipeline` resource.
+     * Use this data source to sign pipeline steps with a JWKS, AWS KMS, or Google Cloud KMS
+     * key. Configure exactly one of `jwks`, `jwksFile`, `awsKmsKey`, or `gcpKmsKey`. Configure the agents that run these
+     * steps to use the corresponding verification key. You can then use the signed steps
+     * in a `buildkite.Pipeline.Pipeline` resource.
      * 
      * See [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517) for more information
      * about the JWKS format.
      * 
-     * See the Buildkite [documentation](https://buildkite.com/docs/agent/v3/signed_pipelines)
+     * See the Buildkite [documentation](https://buildkite.com/docs/agent/self-hosted/security/signed-pipelines)
      * for more info about signed pipelines.
      * 
-     * Note that the PS512 and ES512 signature algorithms are nondeterministic and
-     * will result in the signature changing on each run. Use EdDSA to avoid drift.
+     * Use ES512 for new keys. Avoid EdDSA. Recent advances in cryptanalysis may have
+     * weakened the 256-bit elliptic curve it uses.
+     * 
+     * Note that the ES512 and PS512 signature algorithms are nondeterministic. The
+     * signature changes on each run. A pipeline that uses these steps shows a diff
+     * on each plan.
+     * 
+     * ML-DSA keys aren&#39;t supported for signing yet. The Buildkite agent doesn&#39;t sign
+     * with them either.
      * 
      */
     public static CompletableFuture<GetSignedStepsResult> getSignedStepsPlain(GetSignedStepsPlainArgs args, InvokeOptions options) {
@@ -337,10 +702,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -355,7 +720,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -399,10 +764,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -417,7 +782,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -461,10 +826,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -479,7 +844,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -523,10 +888,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -541,7 +906,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -585,10 +950,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -603,7 +968,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -647,10 +1012,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -665,7 +1030,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
@@ -709,10 +1074,10 @@ public final class PipelineFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Pipeline.PipelineFunctions;
      * import com.pulumi.buildkite.Pipeline.inputs.GetTemplateArgs;
-     * import com.pulumi.buildkite.Pipeline.Pipeline;
-     * import com.pulumi.buildkite.Pipeline.PipelineArgs;
-     * import java.util.List;
+     * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+     * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -727,7 +1092,7 @@ public final class PipelineFunctions {
      *         final var repository = "git}{@literal @}{@code github.com:my-org/my-repo.git";
      * 
      *         final var devTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()
-     *             .id(templateDev.id())
+     *             .id(templateDev.get("id"))
      *             .build());
      * 
      *         final var frontendTemplate = PipelineFunctions.getTemplate(GetTemplateArgs.builder()

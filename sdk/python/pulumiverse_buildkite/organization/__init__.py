@@ -7,6 +7,7 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .banner import *
+from .deployable import *
 from .get_member import *
 from .get_members import *
 from .get_organization import *
@@ -14,9 +15,14 @@ from .get_portal import *
 from .get_portals import *
 from .get_registry import *
 from .get_rule import *
+from .membership import *
+from .notification_service import *
 from .organization import *
+from .pipeline_settings import *
 from .portal import *
 from .registry import *
+from .release_resource import *
 from .rule import *
+from .workload_identity import *
 from ._inputs import *
 from . import outputs

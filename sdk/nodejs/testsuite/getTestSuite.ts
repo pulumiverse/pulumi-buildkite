@@ -13,15 +13,15 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const application = buildkite.TestSuite.getTestSuite({
+ * const application = buildkite.testsuite.getTestSuite({
  *     slug: "application",
  * });
- * const team = buildkite.Team.getTeam({
+ * const team = buildkite.team.getTeam({
  *     slug: "Everyone",
  * });
  * const everyone = new buildkite.testsuite.Team("everyone", {
+ *     testSuiteId: application.then(application => application.id),
  *     teamId: team.then(team => team.id),
- *     suiteId: application.then(application => application.id),
  *     accessLevel: "MANAGE_AND_READ",
  * });
  * ```
@@ -93,15 +93,15 @@ export interface GetTestSuiteResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as buildkite from "@pulumiverse/buildkite";
  *
- * const application = buildkite.TestSuite.getTestSuite({
+ * const application = buildkite.testsuite.getTestSuite({
  *     slug: "application",
  * });
- * const team = buildkite.Team.getTeam({
+ * const team = buildkite.team.getTeam({
  *     slug: "Everyone",
  * });
  * const everyone = new buildkite.testsuite.Team("everyone", {
+ *     testSuiteId: application.then(application => application.id),
  *     teamId: team.then(team => team.id),
- *     suiteId: application.then(application => application.id),
  *     accessLevel: "MANAGE_AND_READ",
  * });
  * ```

@@ -14,6 +14,10 @@ import (
 // This resource allows you to manage the settings for an organization.
 //
 // The user of your API token must be an organization administrator to manage organization settings.
+// Settings other than `enforce2fa` are managed through the organization API and browser settings
+// endpoints. The resource reads API settings on every apply, so the token needs the
+// `readOrganizationSettings` scope whatever the configuration sets, and
+// `writeOrganizationSettings` to change any of those attributes.
 //
 // ## Example Usage
 //
@@ -34,7 +38,9 @@ import (
 //				AllowedApiIpAddresses: pulumi.StringArray{
 //					pulumi.String("1.1.1.1/32"),
 //				},
-//				Enforce2fa: pulumi.Bool(true),
+//				Enforce2fa:                   pulumi.Bool(true),
+//				RestrictUserApiTokenCreation: pulumi.Bool(true),
+//				RevokeInactiveTokensAfter:    pulumi.String("DAYS_90"),
 //			})
 //			if err != nil {
 //				return err
@@ -58,8 +64,16 @@ type Organization struct {
 
 	// A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedApiIpAddresses pulumi.StringArrayOutput `pulumi:"allowedApiIpAddresses"`
+	// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+	AllowedApiIpEntries OrganizationAllowedApiIpEntryArrayOutput `pulumi:"allowedApiIpEntries"`
+	// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+	AllowedBrowserIpEntries OrganizationAllowedBrowserIpEntryArrayOutput `pulumi:"allowedBrowserIpEntries"`
 	// Sets whether the organization requires two-factor authentication for all members.
 	Enforce2fa pulumi.BoolOutput `pulumi:"enforce2fa"`
+	// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+	RestrictUserApiTokenCreation pulumi.BoolOutput `pulumi:"restrictUserApiTokenCreation"`
+	// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+	RevokeInactiveTokensAfter pulumi.StringOutput `pulumi:"revokeInactiveTokensAfter"`
 	// The UUID of the organization.
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
 }
@@ -96,8 +110,16 @@ func GetOrganization(ctx *pulumi.Context,
 type organizationState struct {
 	// A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedApiIpAddresses []string `pulumi:"allowedApiIpAddresses"`
+	// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+	AllowedApiIpEntries []OrganizationAllowedApiIpEntry `pulumi:"allowedApiIpEntries"`
+	// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+	AllowedBrowserIpEntries []OrganizationAllowedBrowserIpEntry `pulumi:"allowedBrowserIpEntries"`
 	// Sets whether the organization requires two-factor authentication for all members.
 	Enforce2fa *bool `pulumi:"enforce2fa"`
+	// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+	RestrictUserApiTokenCreation *bool `pulumi:"restrictUserApiTokenCreation"`
+	// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+	RevokeInactiveTokensAfter *string `pulumi:"revokeInactiveTokensAfter"`
 	// The UUID of the organization.
 	Uuid *string `pulumi:"uuid"`
 }
@@ -105,8 +127,16 @@ type organizationState struct {
 type OrganizationState struct {
 	// A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedApiIpAddresses pulumi.StringArrayInput
+	// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+	AllowedApiIpEntries OrganizationAllowedApiIpEntryArrayInput
+	// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+	AllowedBrowserIpEntries OrganizationAllowedBrowserIpEntryArrayInput
 	// Sets whether the organization requires two-factor authentication for all members.
 	Enforce2fa pulumi.BoolPtrInput
+	// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+	RestrictUserApiTokenCreation pulumi.BoolPtrInput
+	// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+	RevokeInactiveTokensAfter pulumi.StringPtrInput
 	// The UUID of the organization.
 	Uuid pulumi.StringPtrInput
 }
@@ -115,19 +145,41 @@ func (OrganizationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*organizationState)(nil)).Elem()
 }
 
+// OrganizationExists checks whether an existing Organization resource with the given ID exists.
+func OrganizationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrganizationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Organization/organization:Organization", id, state, "", opts...)
+}
+
 type organizationArgs struct {
 	// A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedApiIpAddresses []string `pulumi:"allowedApiIpAddresses"`
+	// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+	AllowedApiIpEntries []OrganizationAllowedApiIpEntry `pulumi:"allowedApiIpEntries"`
+	// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+	AllowedBrowserIpEntries []OrganizationAllowedBrowserIpEntry `pulumi:"allowedBrowserIpEntries"`
 	// Sets whether the organization requires two-factor authentication for all members.
 	Enforce2fa *bool `pulumi:"enforce2fa"`
+	// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+	RestrictUserApiTokenCreation *bool `pulumi:"restrictUserApiTokenCreation"`
+	// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+	RevokeInactiveTokensAfter *string `pulumi:"revokeInactiveTokensAfter"`
 }
 
 // The set of arguments for constructing a Organization resource.
 type OrganizationArgs struct {
 	// A list of IP addresses in CIDR format that are allowed to access the Buildkite API.If not set, all IP addresses are allowed (the same as setting 0.0.0.0/0).
 	AllowedApiIpAddresses pulumi.StringArrayInput
+	// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+	AllowedApiIpEntries OrganizationAllowedApiIpEntryArrayInput
+	// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+	AllowedBrowserIpEntries OrganizationAllowedBrowserIpEntryArrayInput
 	// Sets whether the organization requires two-factor authentication for all members.
 	Enforce2fa pulumi.BoolPtrInput
+	// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+	RestrictUserApiTokenCreation pulumi.BoolPtrInput
+	// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+	RevokeInactiveTokensAfter pulumi.StringPtrInput
 }
 
 func (OrganizationArgs) ElementType() reflect.Type {
@@ -222,9 +274,29 @@ func (o OrganizationOutput) AllowedApiIpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Organization) pulumi.StringArrayOutput { return v.AllowedApiIpAddresses }).(pulumi.StringArrayOutput)
 }
 
+// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `allowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `allowedApiIpAddresses`; configure this attribute to switch representations.
+func (o OrganizationOutput) AllowedApiIpEntries() OrganizationAllowedApiIpEntryArrayOutput {
+	return o.ApplyT(func(v *Organization) OrganizationAllowedApiIpEntryArrayOutput { return v.AllowedApiIpEntries }).(OrganizationAllowedApiIpEntryArrayOutput)
+}
+
+// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+func (o OrganizationOutput) AllowedBrowserIpEntries() OrganizationAllowedBrowserIpEntryArrayOutput {
+	return o.ApplyT(func(v *Organization) OrganizationAllowedBrowserIpEntryArrayOutput { return v.AllowedBrowserIpEntries }).(OrganizationAllowedBrowserIpEntryArrayOutput)
+}
+
 // Sets whether the organization requires two-factor authentication for all members.
 func (o OrganizationOutput) Enforce2fa() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Organization) pulumi.BoolOutput { return v.Enforce2fa }).(pulumi.BoolOutput)
+}
+
+// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+func (o OrganizationOutput) RestrictUserApiTokenCreation() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Organization) pulumi.BoolOutput { return v.RestrictUserApiTokenCreation }).(pulumi.BoolOutput)
+}
+
+// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+func (o OrganizationOutput) RevokeInactiveTokensAfter() pulumi.StringOutput {
+	return o.ApplyT(func(v *Organization) pulumi.StringOutput { return v.RevokeInactiveTokensAfter }).(pulumi.StringOutput)
 }
 
 // The UUID of the organization.

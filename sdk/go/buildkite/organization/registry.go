@@ -56,6 +56,21 @@ import (
 //	}
 //
 // ```
+//
+// ## Import
+//
+// Using `pulumi import`, import resources using the `id`. For example:
+// import a registry resource using the registry slug
+//
+// you can find the slug from the Buildkite web UI in the registry's URL:
+// https://buildkite.com/organizations/{org}/packages/registries/{slug}
+//
+// or by listing all registries via the REST API:
+// GET https://api.buildkite.com/v2/packages/organizations/{org}/registries
+//
+// ```sh
+// $ pulumi import buildkite:Organization/registry:Registry example example
+// ```
 type Registry struct {
 	pulumi.CustomResourceState
 
@@ -176,6 +191,12 @@ type RegistryState struct {
 
 func (RegistryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*registryState)(nil)).Elem()
+}
+
+// RegistryExists checks whether an existing Registry resource with the given ID exists.
+func RegistryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RegistryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Organization/registry:Registry", id, state, "", opts...)
 }
 
 type registryArgs struct {

@@ -151,6 +151,12 @@ func (TemplateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*templateState)(nil)).Elem()
 }
 
+// TemplateExists checks whether an existing Template resource with the given ID exists.
+func TemplateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TemplateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Pipeline/template:Template", id, state, "", opts...)
+}
+
 type templateArgs struct {
 	// If the pipeline template is available for assignment by non admin users.
 	Available *bool `pulumi:"available"`

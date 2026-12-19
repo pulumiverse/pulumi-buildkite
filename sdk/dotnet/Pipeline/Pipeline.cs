@@ -17,6 +17,8 @@ namespace Pulumiverse.Buildkite.Pipeline
     /// 
     /// &gt; **Note:** When creating a new pipeline, the Buildkite API requires at least one team to be associated with it. You must use the 'default_team_id' attribute to specify this initial team. The 'buildkite_pipeline_team' resource can then be used to manage team access for existing pipelines.
     /// 
+    /// &gt; **Note:** After importing a pipeline, 'color' and 'emoji' values left out of the configuration are cleared on the next apply.
+    /// 
     /// ## Import
     /// 
     /// Using `pulumi import`, import resources using the `Id`. For example:
@@ -25,6 +27,12 @@ namespace Pulumiverse.Buildkite.Pipeline
     /// 
     /// ```sh
     /// $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+    /// ```
+    /// 
+    /// or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Pipeline/pipeline:Pipeline pipeline my-pipeline
     /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Pipeline/pipeline:Pipeline")]
@@ -121,6 +129,12 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Output<string?> Emoji { get; private set; } = null!;
 
         /// <summary>
+        /// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+        /// </summary>
+        [Output("githubWebhooksEnabled")]
+        public Output<bool?> GithubWebhooksEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// Set pipeline wide maximum timeout for command steps.
         /// </summary>
         [Output("maximumTimeoutInMinutes")]
@@ -163,7 +177,7 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Output<string> SkipIntermediateBuildsBranchFilter { get; private set; } = null!;
 
         /// <summary>
-        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`.
+        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`. Removing a custom slug from the configuration keeps it until the pipeline `Name` changes.
         /// </summary>
         [Output("slug")]
         public Output<string> Slug { get; private set; } = null!;
@@ -324,6 +338,12 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Input<string>? Emoji { get; set; }
 
         /// <summary>
+        /// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+        /// </summary>
+        [Input("githubWebhooksEnabled")]
+        public Input<bool>? GithubWebhooksEnabled { get; set; }
+
+        /// <summary>
         /// Set pipeline wide maximum timeout for command steps.
         /// </summary>
         [Input("maximumTimeoutInMinutes")]
@@ -366,7 +386,7 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Input<string>? SkipIntermediateBuildsBranchFilter { get; set; }
 
         /// <summary>
-        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`.
+        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`. Removing a custom slug from the configuration keeps it until the pipeline `Name` changes.
         /// </summary>
         [Input("slug")]
         public Input<string>? Slug { get; set; }
@@ -494,6 +514,12 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Input<string>? Emoji { get; set; }
 
         /// <summary>
+        /// Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+        /// </summary>
+        [Input("githubWebhooksEnabled")]
+        public Input<bool>? GithubWebhooksEnabled { get; set; }
+
+        /// <summary>
         /// Set pipeline wide maximum timeout for command steps.
         /// </summary>
         [Input("maximumTimeoutInMinutes")]
@@ -536,7 +562,7 @@ namespace Pulumiverse.Buildkite.Pipeline
         public Input<string>? SkipIntermediateBuildsBranchFilter { get; set; }
 
         /// <summary>
-        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`.
+        /// A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `Name`. Removing a custom slug from the configuration keeps it until the pipeline `Name` changes.
         /// </summary>
         [Input("slug")]
         public Input<string>? Slug { get; set; }

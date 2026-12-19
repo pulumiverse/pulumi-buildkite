@@ -10,12 +10,17 @@ export type Banner = import("./banner").Banner;
 export const Banner: typeof import("./banner").Banner = null as any;
 utilities.lazyLoad(exports, ["Banner"], () => require("./banner"));
 
+export { DeployableArgs, DeployableState } from "./deployable";
+export type Deployable = import("./deployable").Deployable;
+export const Deployable: typeof import("./deployable").Deployable = null as any;
+utilities.lazyLoad(exports, ["Deployable"], () => require("./deployable"));
+
 export { GetMemberArgs, GetMemberResult, GetMemberOutputArgs } from "./getMember";
 export const getMember: typeof import("./getMember").getMember = null as any;
 export const getMemberOutput: typeof import("./getMember").getMemberOutput = null as any;
 utilities.lazyLoad(exports, ["getMember","getMemberOutput"], () => require("./getMember"));
 
-export { GetMembersResult } from "./getMembers";
+export { GetMembersArgs, GetMembersResult, GetMembersOutputArgs } from "./getMembers";
 export const getMembers: typeof import("./getMembers").getMembers = null as any;
 export const getMembersOutput: typeof import("./getMembers").getMembersOutput = null as any;
 utilities.lazyLoad(exports, ["getMembers","getMembersOutput"], () => require("./getMembers"));
@@ -45,10 +50,25 @@ export const getRule: typeof import("./getRule").getRule = null as any;
 export const getRuleOutput: typeof import("./getRule").getRuleOutput = null as any;
 utilities.lazyLoad(exports, ["getRule","getRuleOutput"], () => require("./getRule"));
 
+export { MembershipArgs, MembershipState } from "./membership";
+export type Membership = import("./membership").Membership;
+export const Membership: typeof import("./membership").Membership = null as any;
+utilities.lazyLoad(exports, ["Membership"], () => require("./membership"));
+
+export { NotificationServiceArgs, NotificationServiceState } from "./notificationService";
+export type NotificationService = import("./notificationService").NotificationService;
+export const NotificationService: typeof import("./notificationService").NotificationService = null as any;
+utilities.lazyLoad(exports, ["NotificationService"], () => require("./notificationService"));
+
 export { OrganizationArgs, OrganizationState } from "./organization";
 export type Organization = import("./organization").Organization;
 export const Organization: typeof import("./organization").Organization = null as any;
 utilities.lazyLoad(exports, ["Organization"], () => require("./organization"));
+
+export { PipelineSettingsArgs, PipelineSettingsState } from "./pipelineSettings";
+export type PipelineSettings = import("./pipelineSettings").PipelineSettings;
+export const PipelineSettings: typeof import("./pipelineSettings").PipelineSettings = null as any;
+utilities.lazyLoad(exports, ["PipelineSettings"], () => require("./pipelineSettings"));
 
 export { PortalArgs, PortalState } from "./portal";
 export type Portal = import("./portal").Portal;
@@ -60,10 +80,20 @@ export type Registry = import("./registry").Registry;
 export const Registry: typeof import("./registry").Registry = null as any;
 utilities.lazyLoad(exports, ["Registry"], () => require("./registry"));
 
+export { ReleaseResourceArgs, ReleaseResourceState } from "./releaseResource";
+export type ReleaseResource = import("./releaseResource").ReleaseResource;
+export const ReleaseResource: typeof import("./releaseResource").ReleaseResource = null as any;
+utilities.lazyLoad(exports, ["ReleaseResource"], () => require("./releaseResource"));
+
 export { RuleArgs, RuleState } from "./rule";
 export type Rule = import("./rule").Rule;
 export const Rule: typeof import("./rule").Rule = null as any;
 utilities.lazyLoad(exports, ["Rule"], () => require("./rule"));
+
+export { WorkloadIdentityArgs, WorkloadIdentityState } from "./workloadIdentity";
+export type WorkloadIdentity = import("./workloadIdentity").WorkloadIdentity;
+export const WorkloadIdentity: typeof import("./workloadIdentity").WorkloadIdentity = null as any;
+utilities.lazyLoad(exports, ["WorkloadIdentity"], () => require("./workloadIdentity"));
 
 
 const _module = {
@@ -72,21 +102,39 @@ const _module = {
         switch (type) {
             case "buildkite:Organization/banner:Banner":
                 return new Banner(name, <any>undefined, { urn })
+            case "buildkite:Organization/deployable:Deployable":
+                return new Deployable(name, <any>undefined, { urn })
+            case "buildkite:Organization/membership:Membership":
+                return new Membership(name, <any>undefined, { urn })
+            case "buildkite:Organization/notificationService:NotificationService":
+                return new NotificationService(name, <any>undefined, { urn })
             case "buildkite:Organization/organization:Organization":
                 return new Organization(name, <any>undefined, { urn })
+            case "buildkite:Organization/pipelineSettings:PipelineSettings":
+                return new PipelineSettings(name, <any>undefined, { urn })
             case "buildkite:Organization/portal:Portal":
                 return new Portal(name, <any>undefined, { urn })
             case "buildkite:Organization/registry:Registry":
                 return new Registry(name, <any>undefined, { urn })
+            case "buildkite:Organization/releaseResource:ReleaseResource":
+                return new ReleaseResource(name, <any>undefined, { urn })
             case "buildkite:Organization/rule:Rule":
                 return new Rule(name, <any>undefined, { urn })
+            case "buildkite:Organization/workloadIdentity:WorkloadIdentity":
+                return new WorkloadIdentity(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("buildkite", "Organization/banner", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/deployable", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/membership", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/notificationService", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Organization/organization", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/pipelineSettings", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Organization/portal", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Organization/registry", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/releaseResource", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Organization/rule", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Organization/workloadIdentity", _module)

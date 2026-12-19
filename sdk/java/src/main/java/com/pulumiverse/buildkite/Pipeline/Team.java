@@ -25,10 +25,10 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Pipeline.Pipeline;
- * import com.pulumi.buildkite.Pipeline.PipelineArgs;
- * import java.util.List;
+ * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+ * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -83,7 +83,13 @@ import javax.annotation.Nullable;
  * }
  * 
  * ```sh
- * $ pulumi import buildkite:Pipeline/team:Team guests VGVhbS0tLWU1YjQyMDQyLTUzN2QtNDZjNi04MjY0LTliZjFkMzkyYjZkNQ==
+ * $ pulumi import buildkite:Pipeline/team:Team guests VGVhbVBpcGVsaW5lLS0tMmQ5ZmRjYjctMjJjYS00ZDU3LTkwMWMtYmI3NzY1MmM5ZTk2
+ * ```
+ * 
+ * or using the pipeline slug and the team slug (slugs can change; the GraphQL ID is the stable identifier)
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Pipeline/team:Team guests my-pipeline/guests
  * ```
  * 
  */

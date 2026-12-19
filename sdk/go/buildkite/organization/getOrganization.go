@@ -24,7 +24,7 @@ func LookupOrganization(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*Look
 
 // A collection of values returned by getOrganization.
 type LookupOrganizationResult struct {
-	// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+	// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `readOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
 	AllowedApiIpAddresses []string `pulumi:"allowedApiIpAddresses"`
 	// The GraphQL ID of the organization.
 	Id string `pulumi:"id"`
@@ -33,10 +33,8 @@ type LookupOrganizationResult struct {
 }
 
 func LookupOrganizationOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) LookupOrganizationResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (LookupOrganizationResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("buildkite:Organization/getOrganization:getOrganization", nil, LookupOrganizationResultOutput{}, options).(LookupOrganizationResultOutput), nil
-	}).(LookupOrganizationResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Organization/getOrganization:getOrganization", nil, LookupOrganizationResultOutput{}, options).(LookupOrganizationResultOutput)
 }
 
 // A collection of values returned by getOrganization.
@@ -54,7 +52,7 @@ func (o LookupOrganizationResultOutput) ToLookupOrganizationResultOutputWithCont
 	return o
 }
 
-// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `readOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
 func (o LookupOrganizationResultOutput) AllowedApiIpAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationResult) []string { return v.AllowedApiIpAddresses }).(pulumi.StringArrayOutput)
 }

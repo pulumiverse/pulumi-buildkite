@@ -166,6 +166,12 @@ func (ClusterMaintainerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterMaintainerState)(nil)).Elem()
 }
 
+// ClusterMaintainerExists checks whether an existing ClusterMaintainer resource with the given ID exists.
+func ClusterMaintainerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterMaintainerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/clusterMaintainer:ClusterMaintainer", id, state, "", opts...)
+}
+
 type clusterMaintainerArgs struct {
 	// The UUID of the cluster.
 	ClusterUuid string `pulumi:"clusterUuid"`

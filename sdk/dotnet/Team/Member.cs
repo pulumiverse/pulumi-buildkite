@@ -34,7 +34,7 @@ namespace Pulumiverse.Buildkite.Team
     ///     var aSmith = new Buildkite.Team.Member("a_smith", new()
     ///     {
     ///         TeamId = everyone.Id,
-    ///         UserId = "VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg==",
+    ///         UserId = "VXNlci0tLTkyZjlkMmJhLWJkM2QtNDM1Yi05N2NmLWQ3NmMwMDI0NWU3ZQ==",
     ///         Role = "MEMBER",
     ///     });
     /// 
@@ -67,6 +67,12 @@ namespace Pulumiverse.Buildkite.Team
     /// 
     /// ```sh
     /// $ pulumi import buildkite:Team/member:Member a_smith VGVhbU1lbWJlci0tLTVlZDEyMmY2LTM2NjQtNDI1MS04YzMwLTc4NjRiMDdiZDQ4Zg==
+    /// ```
+    /// 
+    /// or using the team slug and the member's email (emails can change; the GraphQL ID is the stable identifier)
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Team/member:Member a_smith everyone/a.smith@example.com
     /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Team/member:Member")]

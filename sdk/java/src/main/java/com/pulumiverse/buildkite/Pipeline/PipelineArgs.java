@@ -216,6 +216,21 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+     * 
+     */
+    @Import(name="githubWebhooksEnabled")
+    private @Nullable Output<Boolean> githubWebhooksEnabled;
+
+    /**
+     * @return Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+     * 
+     */
+    public Optional<Output<Boolean>> githubWebhooksEnabled() {
+        return Optional.ofNullable(this.githubWebhooksEnabled);
+    }
+
+    /**
      * Set pipeline wide maximum timeout for command steps.
      * 
      */
@@ -321,14 +336,14 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+     * A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
      * 
      */
     @Import(name="slug")
     private @Nullable Output<String> slug;
 
     /**
-     * @return A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+     * @return A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
      * 
      */
     public Optional<Output<String>> slug() {
@@ -396,6 +411,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         this.defaultTimeoutInMinutes = $.defaultTimeoutInMinutes;
         this.description = $.description;
         this.emoji = $.emoji;
+        this.githubWebhooksEnabled = $.githubWebhooksEnabled;
         this.maximumTimeoutInMinutes = $.maximumTimeoutInMinutes;
         this.name = $.name;
         this.pipelineTemplateId = $.pipelineTemplateId;
@@ -701,6 +717,27 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param githubWebhooksEnabled Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder githubWebhooksEnabled(@Nullable Output<Boolean> githubWebhooksEnabled) {
+            $.githubWebhooksEnabled = githubWebhooksEnabled;
+            return this;
+        }
+
+        /**
+         * @param githubWebhooksEnabled Whether GitHub webhook processing is enabled for the pipeline. Only applies to GitHub and GitHub Enterprise repositories and requires the organization to be enrolled in the newer webhook triggers. If omitted, the setting is left unchanged and is not read.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder githubWebhooksEnabled(Boolean githubWebhooksEnabled) {
+            return githubWebhooksEnabled(Output.of(githubWebhooksEnabled));
+        }
+
+        /**
          * @param maximumTimeoutInMinutes Set pipeline wide maximum timeout for command steps.
          * 
          * @return builder
@@ -848,7 +885,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slug A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+         * @param slug A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
          * 
          * @return builder
          * 
@@ -859,7 +896,7 @@ public final class PipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slug A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`.
+         * @param slug A custom identifier for the pipeline. If provided, this slug will be used as the pipeline&#39;s URL path instead of automatically converting the pipeline name. If not provided, the slug will be [derived](https://buildkite.com/docs/apis/graphql/cookbooks/pipelines#create-a-pipeline-deriving-a-pipeline-slug-from-the-pipelines-name) from the pipeline `name`. Removing a custom slug from the configuration keeps it until the pipeline `name` changes.
          * 
          * @return builder
          * 

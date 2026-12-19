@@ -30,11 +30,11 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Organization.Rule;
- * import com.pulumi.buildkite.Organization.RuleArgs;
+ * import com.pulumiverse.buildkite.Organization.Rule;
+ * import com.pulumiverse.buildkite.Organization.RuleArgs;
  * import static com.pulumi.codegen.internal.Serialization.*;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -51,8 +51,8 @@ import javax.annotation.Nullable;
  *             .type("pipeline.trigger_build.pipeline")
  *             .value(serializeJson(
  *                 jsonObject(
- *                     jsonProperty("source_pipeline", appDevDeploy.uuid()),
- *                     jsonProperty("target_pipeline", appTestCi.uuid())
+ *                     jsonProperty("source_pipeline", appDevDeploy.get("uuid")),
+ *                     jsonProperty("target_pipeline", appTestCi.get("uuid"))
  *                 )))
  *             .build());
  * 
@@ -72,8 +72,8 @@ import javax.annotation.Nullable;
  *             .description("A rule to allow artifact reads by app_test_ci to app_dev_deploy")
  *             .value(serializeJson(
  *                 jsonObject(
- *                     jsonProperty("source_pipeline", appTestCi.uuid()),
- *                     jsonProperty("target_pipeline", appDevDeploy.uuid())
+ *                     jsonProperty("source_pipeline", appTestCi.get("uuid")),
+ *                     jsonProperty("target_pipeline", appDevDeploy.get("uuid"))
  *                 )))
  *             .build());
  * 
@@ -83,8 +83,8 @@ import javax.annotation.Nullable;
  *             .description("A rule to allow app_dev_deploy to trigger app_test_ci builds with conditions")
  *             .value(serializeJson(
  *                 jsonObject(
- *                     jsonProperty("source_pipeline", appDevDeploy.uuid()),
- *                     jsonProperty("target_pipeline", appTestCi.uuid()),
+ *                     jsonProperty("source_pipeline", appDevDeploy.get("uuid")),
+ *                     jsonProperty("target_pipeline", appTestCi.get("uuid")),
  *                     jsonProperty("conditions", jsonArray(
  *                         "source.build.creator.teams includes 'deploy'", 
  *                         "source.build.branch == 'main'"

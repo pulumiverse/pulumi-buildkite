@@ -7,12 +7,16 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .cluster import *
+from .cluster_agent_image import *
 from .cluster_agent_token import *
+from .cluster_cache_registry import *
 from .cluster_default_queue import *
 from .cluster_maintainer import *
 from .cluster_queue import *
 from .cluster_secret import *
 from .get_cluster import *
+from .get_cluster_agent_image import *
+from .get_cluster_network_ranges import *
 from .get_clusters import *
 from ._inputs import *
 from . import outputs

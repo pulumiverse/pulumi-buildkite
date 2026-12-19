@@ -219,6 +219,12 @@ func (PortalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*portalState)(nil)).Elem()
 }
 
+// PortalExists checks whether an existing Portal resource with the given ID exists.
+func PortalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PortalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Organization/portal:Portal", id, state, "", opts...)
+}
+
 type portalArgs struct {
 	// Space-delimited list of IP addresses (in CIDR notation) allowed to invoke this portal. If not specified, all IP addresses are allowed.
 	AllowedIpAddresses *string `pulumi:"allowedIpAddresses"`

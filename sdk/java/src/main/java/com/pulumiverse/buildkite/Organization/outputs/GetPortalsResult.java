@@ -6,27 +6,14 @@ package com.pulumiverse.buildkite.Organization.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumiverse.buildkite.Organization.outputs.GetPortalsPortal;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetPortalsResult {
-    /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    private String id;
     private List<GetPortalsPortal> portals;
 
     private GetPortalsResult() {}
-    /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    public String id() {
-        return this.id;
-    }
     public List<GetPortalsPortal> portals() {
         return this.portals;
     }
@@ -40,23 +27,13 @@ public final class GetPortalsResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String id;
         private List<GetPortalsPortal> portals;
         public Builder() {}
         public Builder(GetPortalsResult defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.id = defaults.id;
     	      this.portals = defaults.portals;
         }
 
-        @CustomType.Setter
-        public Builder id(String id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetPortalsResult", "id");
-            }
-            this.id = id;
-            return this;
-        }
         @CustomType.Setter
         public Builder portals(List<GetPortalsPortal> portals) {
             if (portals == null) {
@@ -70,7 +47,6 @@ public final class GetPortalsResult {
         }
         public GetPortalsResult build() {
             final var _resultValue = new GetPortalsResult();
-            _resultValue.id = id;
             _resultValue.portals = portals;
             return _resultValue;
         }

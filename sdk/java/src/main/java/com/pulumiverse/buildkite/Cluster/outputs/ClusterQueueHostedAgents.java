@@ -23,10 +23,14 @@ public final class ClusterQueueHostedAgents {
      * - LINUX_AMD64_4X16
      * - LINUX_AMD64_8X32
      * - LINUX_AMD64_16X64
+     * - LINUX_AMD64_32X128
+     * - LINUX_AMD64_64X256
      * - LINUX_ARM64_2X4
      * - LINUX_ARM64_4X16
      * - LINUX_ARM64_8X32
      * - LINUX_ARM64_16X64
+     * - LINUX_ARM64_32X128
+     * - LINUX_ARM64_64X256
      * 
      */
     private String instanceShape;
@@ -43,10 +47,14 @@ public final class ClusterQueueHostedAgents {
      * - LINUX_AMD64_4X16
      * - LINUX_AMD64_8X32
      * - LINUX_AMD64_16X64
+     * - LINUX_AMD64_32X128
+     * - LINUX_AMD64_64X256
      * - LINUX_ARM64_2X4
      * - LINUX_ARM64_4X16
      * - LINUX_ARM64_8X32
      * - LINUX_ARM64_16X64
+     * - LINUX_ARM64_32X128
+     * - LINUX_ARM64_64X256
      * 
      */
     public String instanceShape() {

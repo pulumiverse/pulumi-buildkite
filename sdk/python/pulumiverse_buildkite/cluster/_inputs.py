@@ -15,6 +15,8 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'ClusterAgentImageTimeoutsArgs',
+    'ClusterAgentImageTimeoutsArgsDict',
     'ClusterQueueHostedAgentsArgs',
     'ClusterQueueHostedAgentsArgsDict',
     'ClusterQueueHostedAgentsLinuxArgs',
@@ -22,6 +24,35 @@ __all__ = [
     'ClusterQueueHostedAgentsMacArgs',
     'ClusterQueueHostedAgentsMacArgsDict',
 ]
+
+class ClusterAgentImageTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+    """
+
+@pulumi.input_type
+class ClusterAgentImageTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
 
 class ClusterQueueHostedAgentsArgsDict(TypedDict):
     instance_shape: pulumi.Input[_builtins.str]
@@ -34,20 +65,24 @@ class ClusterQueueHostedAgentsArgsDict(TypedDict):
     - LINUX_AMD64_4X16
     - LINUX_AMD64_8X32
     - LINUX_AMD64_16X64
+    - LINUX_AMD64_32X128
+    - LINUX_AMD64_64X256
     - LINUX_ARM64_2X4
     - LINUX_ARM64_4X16
     - LINUX_ARM64_8X32
     - LINUX_ARM64_16X64
+    - LINUX_ARM64_32X128
+    - LINUX_ARM64_64X256
     """
-    linux: NotRequired[pulumi.Input['ClusterQueueHostedAgentsLinuxArgsDict']]
-    mac: NotRequired[pulumi.Input['ClusterQueueHostedAgentsMacArgsDict']]
+    linux: NotRequired[pulumi.Input[Optional['ClusterQueueHostedAgentsLinuxArgsDict']]]
+    mac: NotRequired[pulumi.Input[Optional['ClusterQueueHostedAgentsMacArgsDict']]]
 
 @pulumi.input_type
 class ClusterQueueHostedAgentsArgs:
     def __init__(__self__, *,
                  instance_shape: pulumi.Input[_builtins.str],
-                 linux: Optional[pulumi.Input['ClusterQueueHostedAgentsLinuxArgs']] = None,
-                 mac: Optional[pulumi.Input['ClusterQueueHostedAgentsMacArgs']] = None):
+                 linux: pulumi.Input[Optional['ClusterQueueHostedAgentsLinuxArgs']] = None,
+                 mac: pulumi.Input[Optional['ClusterQueueHostedAgentsMacArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] instance_shape: The instance shape to use for the Hosted Agent cluster queue. This can be a MacOS instance shape or a Linux instance shape.
                Valid values are:
@@ -57,10 +92,14 @@ class ClusterQueueHostedAgentsArgs:
                - LINUX_AMD64_4X16
                - LINUX_AMD64_8X32
                - LINUX_AMD64_16X64
+               - LINUX_AMD64_32X128
+               - LINUX_AMD64_64X256
                - LINUX_ARM64_2X4
                - LINUX_ARM64_4X16
                - LINUX_ARM64_8X32
                - LINUX_ARM64_16X64
+               - LINUX_ARM64_32X128
+               - LINUX_ARM64_64X256
         """
         pulumi.set(__self__, "instance_shape", instance_shape)
         if linux is not None:
@@ -80,10 +119,14 @@ class ClusterQueueHostedAgentsArgs:
         - LINUX_AMD64_4X16
         - LINUX_AMD64_8X32
         - LINUX_AMD64_16X64
+        - LINUX_AMD64_32X128
+        - LINUX_AMD64_64X256
         - LINUX_ARM64_2X4
         - LINUX_ARM64_4X16
         - LINUX_ARM64_8X32
         - LINUX_ARM64_16X64
+        - LINUX_ARM64_32X128
+        - LINUX_ARM64_64X256
         """
         return pulumi.get(self, "instance_shape")
 
@@ -93,20 +136,20 @@ class ClusterQueueHostedAgentsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def linux(self) -> Optional[pulumi.Input['ClusterQueueHostedAgentsLinuxArgs']]:
+    def linux(self) -> pulumi.Input[Optional['ClusterQueueHostedAgentsLinuxArgs']]:
         return pulumi.get(self, "linux")
 
     @linux.setter
-    def linux(self, value: Optional[pulumi.Input['ClusterQueueHostedAgentsLinuxArgs']]):
+    def linux(self, value: pulumi.Input[Optional['ClusterQueueHostedAgentsLinuxArgs']]):
         pulumi.set(self, "linux", value)
 
     @_builtins.property
     @pulumi.getter
-    def mac(self) -> Optional[pulumi.Input['ClusterQueueHostedAgentsMacArgs']]:
+    def mac(self) -> pulumi.Input[Optional['ClusterQueueHostedAgentsMacArgs']]:
         return pulumi.get(self, "mac")
 
     @mac.setter
-    def mac(self, value: Optional[pulumi.Input['ClusterQueueHostedAgentsMacArgs']]):
+    def mac(self, value: pulumi.Input[Optional['ClusterQueueHostedAgentsMacArgs']]):
         pulumi.set(self, "mac", value)
 
 
@@ -143,19 +186,19 @@ class ClusterQueueHostedAgentsMacArgsDict(TypedDict):
     """
     Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
     """
-    macos_version: NotRequired[pulumi.Input[_builtins.str]]
+    macos_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+    The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
     """
 
 @pulumi.input_type
 class ClusterQueueHostedAgentsMacArgs:
     def __init__(__self__, *,
                  xcode_version: pulumi.Input[_builtins.str],
-                 macos_version: Optional[pulumi.Input[_builtins.str]] = None):
+                 macos_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] xcode_version: Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
-        :param pulumi.Input[_builtins.str] macos_version: Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+        :param pulumi.Input[_builtins.str] macos_version: The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
         """
         pulumi.set(__self__, "xcode_version", xcode_version)
         if macos_version is not None:
@@ -175,14 +218,14 @@ class ClusterQueueHostedAgentsMacArgs:
 
     @_builtins.property
     @pulumi.getter(name="macosVersion")
-    def macos_version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def macos_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+        The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
         """
         return pulumi.get(self, "macos_version")
 
     @macos_version.setter
-    def macos_version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def macos_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "macos_version", value)
 
 

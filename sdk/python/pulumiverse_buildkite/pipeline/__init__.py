@@ -7,6 +7,7 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .get_pipeline import *
+from .get_pipelines import *
 from .get_signed_steps import *
 from .get_template import *
 from .pipeline import *
@@ -14,5 +15,6 @@ from .schedule import *
 from .team import *
 from .template import *
 from .webhook import *
+from .webhook_trigger import *
 from ._inputs import *
 from . import outputs

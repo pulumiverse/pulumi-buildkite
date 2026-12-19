@@ -28,7 +28,15 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := organization.GetMembers(ctx, map[string]interface{}{}, nil)
+//			_, err := organization.GetMembers(ctx, &organization.GetMembersArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// only the administrators that are in a given team
+//			_, err = organization.GetMembers(ctx, &organization.GetMembersArgs{
+//				Team: pulumi.StringRef("platform"),
+//				Role: pulumi.StringRef("ADMIN"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -37,28 +45,48 @@ import (
 //	}
 //
 // ```
-func GetMembers(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetMembersResult, error) {
+func GetMembers(ctx *pulumi.Context, args *GetMembersArgs, opts ...pulumi.InvokeOption) (*GetMembersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetMembersResult
-	err := ctx.Invoke("buildkite:Organization/getMembers:getMembers", nil, &rv, opts...)
+	err := ctx.Invoke("buildkite:Organization/getMembers:getMembers", args, &rv, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return &rv, nil
 }
 
-// A collection of values returned by getMembers.
-type GetMembersResult struct {
-	// The provider-assigned unique ID for this managed resource.
-	Id      string             `pulumi:"id"`
-	Members []GetMembersMember `pulumi:"members"`
+// A collection of arguments for invoking getMembers.
+type GetMembersArgs struct {
+	// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+	Role *string `pulumi:"role"`
+	// Only return members of the team with this slug.
+	Team *string `pulumi:"team"`
 }
 
-func GetMembersOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetMembersResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetMembersResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("buildkite:Organization/getMembers:getMembers", nil, GetMembersResultOutput{}, options).(GetMembersResultOutput), nil
-	}).(GetMembersResultOutput)
+// A collection of values returned by getMembers.
+type GetMembersResult struct {
+	Members []GetMembersMember `pulumi:"members"`
+	// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+	Role *string `pulumi:"role"`
+	// Only return members of the team with this slug.
+	Team *string `pulumi:"team"`
+}
+
+func GetMembersOutput(ctx *pulumi.Context, args GetMembersOutputArgs, opts ...pulumi.InvokeOption) GetMembersResultOutput {
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Organization/getMembers:getMembers", args, GetMembersResultOutput{}, options).(GetMembersResultOutput)
+}
+
+// A collection of arguments for invoking getMembers.
+type GetMembersOutputArgs struct {
+	// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+	Role pulumi.StringPtrInput `pulumi:"role"`
+	// Only return members of the team with this slug.
+	Team pulumi.StringPtrInput `pulumi:"team"`
+}
+
+func (GetMembersOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMembersArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getMembers.
@@ -76,13 +104,18 @@ func (o GetMembersResultOutput) ToGetMembersResultOutputWithContext(ctx context.
 	return o
 }
 
-// The provider-assigned unique ID for this managed resource.
-func (o GetMembersResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetMembersResult) string { return v.Id }).(pulumi.StringOutput)
-}
-
 func (o GetMembersResultOutput) Members() GetMembersMemberArrayOutput {
 	return o.ApplyT(func(v GetMembersResult) []GetMembersMember { return v.Members }).(GetMembersMemberArrayOutput)
+}
+
+// Only return members with this organization role, either `MEMBER` or `ADMIN`.
+func (o GetMembersResultOutput) Role() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMembersResult) *string { return v.Role }).(pulumi.StringPtrOutput)
+}
+
+// Only return members of the team with this slug.
+func (o GetMembersResultOutput) Team() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMembersResult) *string { return v.Team }).(pulumi.StringPtrOutput)
 }
 
 func init() {

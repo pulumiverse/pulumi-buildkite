@@ -24,6 +24,7 @@ import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumiverse/pulumi-buildkite/sdk/v3/go/buildkite/cluster"
+//	"github.com/pulumiverse/pulumi-buildkite/sdk/v3/go/buildkite/organization"
 //	"github.com/pulumiverse/pulumi-buildkite/sdk/v3/go/buildkite/pipeline"
 //
 // )
@@ -52,6 +53,25 @@ import (
 //			_, err = cluster.NewClusterQueue(ctx, "default", &cluster.ClusterQueueArgs{
 //				ClusterId: primary.ID(),
 //				Key:       pulumi.String("default"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// send agent traces from a cluster to an OpenTelemetry tracing notification service, which must be
+//			// enabled, apply to all pipelines, and have no branch filter
+//			otel, err := organization.NewNotificationService(ctx, "otel", &organization.NotificationServiceArgs{
+//				ProviderType: pulumi.String("open_telemetry_tracing"),
+//				Description:  pulumi.String("Agent traces"),
+//				OpenTelemetryTracing: &organization.NotificationServiceOpenTelemetryTracingArgs{
+//					Endpoint: pulumi.String("https://otel.example.com"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cluster.NewCluster(ctx, "traced", &cluster.ClusterArgs{
+//				Name:                    pulumi.String("Traced cluster"),
+//				AgentTracingServiceUuid: otel.ID(),
 //			})
 //			if err != nil {
 //				return err
@@ -87,6 +107,22 @@ import (
 type Cluster struct {
 	pulumi.CustomResourceState
 
+	// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+	// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+	// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+	// Set this to `""` to clear the selection.
+	// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+	// agents keep their current exporter configuration and keep tracing until they are restarted or
+	// re-registered.
+	// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+	// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+	// the Buildkite UI or API.
+	// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+	// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+	// configuration.
+	// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+	// manage the Cluster.
+	AgentTracingServiceUuid pulumi.StringOutput `pulumi:"agentTracingServiceUuid"`
 	// A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 	Color pulumi.StringPtrOutput `pulumi:"color"`
 	// This is a description for the cluster, this may describe the usage for it, the region, or something else
@@ -95,6 +131,27 @@ type Cluster struct {
 	// An emoji to use with the Cluster, this can either be set using :buildkite: notation, or with the
 	// emoji itself, such as 🚀.
 	Emoji pulumi.StringPtrOutput `pulumi:"emoji"`
+	// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+	// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+	// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+	// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+	// created, so a configured false plans one more update after that queue is added. Leaving this unset
+	// adopts the Cluster's current setting.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedContainerCacheEnabled pulumi.BoolOutput `pulumi:"hostedContainerCacheEnabled"`
+	// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+	// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+	// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+	// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+	// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedGitMirrorEnabled pulumi.BoolOutput `pulumi:"hostedGitMirrorEnabled"`
 	// The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The UUID of the cluster.
@@ -131,6 +188,22 @@ func GetCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Cluster resources.
 type clusterState struct {
+	// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+	// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+	// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+	// Set this to `""` to clear the selection.
+	// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+	// agents keep their current exporter configuration and keep tracing until they are restarted or
+	// re-registered.
+	// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+	// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+	// the Buildkite UI or API.
+	// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+	// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+	// configuration.
+	// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+	// manage the Cluster.
+	AgentTracingServiceUuid *string `pulumi:"agentTracingServiceUuid"`
 	// A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 	Color *string `pulumi:"color"`
 	// This is a description for the cluster, this may describe the usage for it, the region, or something else
@@ -139,6 +212,27 @@ type clusterState struct {
 	// An emoji to use with the Cluster, this can either be set using :buildkite: notation, or with the
 	// emoji itself, such as 🚀.
 	Emoji *string `pulumi:"emoji"`
+	// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+	// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+	// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+	// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+	// created, so a configured false plans one more update after that queue is added. Leaving this unset
+	// adopts the Cluster's current setting.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedContainerCacheEnabled *bool `pulumi:"hostedContainerCacheEnabled"`
+	// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+	// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+	// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+	// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+	// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedGitMirrorEnabled *bool `pulumi:"hostedGitMirrorEnabled"`
 	// The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.
 	Name *string `pulumi:"name"`
 	// The UUID of the cluster.
@@ -146,6 +240,22 @@ type clusterState struct {
 }
 
 type ClusterState struct {
+	// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+	// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+	// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+	// Set this to `""` to clear the selection.
+	// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+	// agents keep their current exporter configuration and keep tracing until they are restarted or
+	// re-registered.
+	// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+	// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+	// the Buildkite UI or API.
+	// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+	// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+	// configuration.
+	// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+	// manage the Cluster.
+	AgentTracingServiceUuid pulumi.StringPtrInput
 	// A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 	Color pulumi.StringPtrInput
 	// This is a description for the cluster, this may describe the usage for it, the region, or something else
@@ -154,6 +264,27 @@ type ClusterState struct {
 	// An emoji to use with the Cluster, this can either be set using :buildkite: notation, or with the
 	// emoji itself, such as 🚀.
 	Emoji pulumi.StringPtrInput
+	// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+	// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+	// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+	// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+	// created, so a configured false plans one more update after that queue is added. Leaving this unset
+	// adopts the Cluster's current setting.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedContainerCacheEnabled pulumi.BoolPtrInput
+	// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+	// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+	// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+	// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+	// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedGitMirrorEnabled pulumi.BoolPtrInput
 	// The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.
 	Name pulumi.StringPtrInput
 	// The UUID of the cluster.
@@ -164,7 +295,29 @@ func (ClusterState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterState)(nil)).Elem()
 }
 
+// ClusterExists checks whether an existing Cluster resource with the given ID exists.
+func ClusterExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/cluster:Cluster", id, state, "", opts...)
+}
+
 type clusterArgs struct {
+	// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+	// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+	// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+	// Set this to `""` to clear the selection.
+	// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+	// agents keep their current exporter configuration and keep tracing until they are restarted or
+	// re-registered.
+	// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+	// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+	// the Buildkite UI or API.
+	// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+	// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+	// configuration.
+	// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+	// manage the Cluster.
+	AgentTracingServiceUuid *string `pulumi:"agentTracingServiceUuid"`
 	// A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 	Color *string `pulumi:"color"`
 	// This is a description for the cluster, this may describe the usage for it, the region, or something else
@@ -173,12 +326,49 @@ type clusterArgs struct {
 	// An emoji to use with the Cluster, this can either be set using :buildkite: notation, or with the
 	// emoji itself, such as 🚀.
 	Emoji *string `pulumi:"emoji"`
+	// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+	// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+	// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+	// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+	// created, so a configured false plans one more update after that queue is added. Leaving this unset
+	// adopts the Cluster's current setting.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedContainerCacheEnabled *bool `pulumi:"hostedContainerCacheEnabled"`
+	// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+	// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+	// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+	// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+	// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedGitMirrorEnabled *bool `pulumi:"hostedGitMirrorEnabled"`
 	// The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.
 	Name *string `pulumi:"name"`
 }
 
 // The set of arguments for constructing a Cluster resource.
 type ClusterArgs struct {
+	// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+	// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+	// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+	// Set this to `""` to clear the selection.
+	// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+	// agents keep their current exporter configuration and keep tracing until they are restarted or
+	// re-registered.
+	// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+	// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+	// the Buildkite UI or API.
+	// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+	// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+	// configuration.
+	// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+	// manage the Cluster.
+	AgentTracingServiceUuid pulumi.StringPtrInput
 	// A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 	Color pulumi.StringPtrInput
 	// This is a description for the cluster, this may describe the usage for it, the region, or something else
@@ -187,6 +377,27 @@ type ClusterArgs struct {
 	// An emoji to use with the Cluster, this can either be set using :buildkite: notation, or with the
 	// emoji itself, such as 🚀.
 	Emoji pulumi.StringPtrInput
+	// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+	// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+	// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+	// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+	// created, so a configured false plans one more update after that queue is added. Leaving this unset
+	// adopts the Cluster's current setting.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedContainerCacheEnabled pulumi.BoolPtrInput
+	// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+	// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+	// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+	// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+	// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+	// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+	// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+	// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+	// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+	HostedGitMirrorEnabled pulumi.BoolPtrInput
 	// The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.
 	Name pulumi.StringPtrInput
 }
@@ -278,6 +489,25 @@ func (o ClusterOutput) ToClusterOutputWithContext(ctx context.Context) ClusterOu
 	return o
 }
 
+// The UUID of the OpenTelemetry tracing notification service that agents in this Cluster export traces
+// to, such as `buildkite_notification_service.otel.id`. The service must be enabled, cover all
+// pipelines, and have no branch filter, and the organization must have agent tracing enabled.
+// Set this to `""` to clear the selection.
+// Setting, changing, or clearing the selection only affects agents that register afterwards: running
+// agents keep their current exporter configuration and keep tracing until they are restarted or
+// re-registered.
+// Leaving this unset adopts the Cluster's current selection, and **removing it from configuration does
+// not clear the selection: agents keep exporting traces** until it is set to `""` or cleared in
+// the Buildkite UI or API.
+// If the selected service is later deleted, disabled, or given a branch filter, the Cluster still reports
+// its UUID and plans stay clean, but agents that register afterwards silently stop receiving tracing
+// configuration.
+// The API reports no selection unless agent tracing is enabled for the organization and the API token can
+// manage the Cluster.
+func (o ClusterOutput) AgentTracingServiceUuid() pulumi.StringOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.AgentTracingServiceUuid }).(pulumi.StringOutput)
+}
+
 // A color representation of the Cluster. Accepts hex codes, eg #BADA55.
 func (o ClusterOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Color }).(pulumi.StringPtrOutput)
@@ -293,6 +523,33 @@ func (o ClusterOutput) Description() pulumi.StringPtrOutput {
 // emoji itself, such as 🚀.
 func (o ClusterOutput) Emoji() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Emoji }).(pulumi.StringPtrOutput)
+}
+
+// Whether hosted agents in this Cluster cache container images between jobs. This only applies to a
+// Cluster with at least one hosted queue: a new Cluster has it disabled, so it can only be set to false
+// when the Cluster is created, and the API refuses to change it until the Cluster has a hosted queue,
+// so enable it in a later apply. Buildkite enables it when the Cluster's first hosted queue is
+// created, so a configured false plans one more update after that queue is added. Leaving this unset
+// adopts the Cluster's current setting.
+// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+func (o ClusterOutput) HostedContainerCacheEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.BoolOutput { return v.HostedContainerCacheEnabled }).(pulumi.BoolOutput)
+}
+
+// Whether hosted agents keep a Git mirror to speed up checkouts. Set this to true or false when
+// creating or replacing a Cluster to choose the setting for its first hosted queue. This requires
+// the REST API's `writeClusters` scope. Leaving it unset uses Buildkite's default (currently true)
+// for new Clusters and preserves the current setting for existing Clusters. After creation, changing
+// it requires a hosted queue and fails if the hosted agents platform cannot sync the change.
+// Reading and changing it is done through the REST API, so the API token needs the `readClusters`
+// and `writeClusters` scopes and permission to manage the Cluster. Without `readClusters` or permission to
+// manage the Cluster, the last known value is kept, and a change made outside Terraform is not detected. The
+// same happens, with a warning, when a read fails for another reason, such as the REST API rate limit.
+func (o ClusterOutput) HostedGitMirrorEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.BoolOutput { return v.HostedGitMirrorEnabled }).(pulumi.BoolOutput)
 }
 
 // The name of the Cluster. Can only contain numbers and letters, no spaces or special characters.

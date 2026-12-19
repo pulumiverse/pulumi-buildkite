@@ -10,10 +10,20 @@ export type Cluster = import("./cluster").Cluster;
 export const Cluster: typeof import("./cluster").Cluster = null as any;
 utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
 
+export { ClusterAgentImageArgs, ClusterAgentImageState } from "./clusterAgentImage";
+export type ClusterAgentImage = import("./clusterAgentImage").ClusterAgentImage;
+export const ClusterAgentImage: typeof import("./clusterAgentImage").ClusterAgentImage = null as any;
+utilities.lazyLoad(exports, ["ClusterAgentImage"], () => require("./clusterAgentImage"));
+
 export { ClusterAgentTokenArgs, ClusterAgentTokenState } from "./clusterAgentToken";
 export type ClusterAgentToken = import("./clusterAgentToken").ClusterAgentToken;
 export const ClusterAgentToken: typeof import("./clusterAgentToken").ClusterAgentToken = null as any;
 utilities.lazyLoad(exports, ["ClusterAgentToken"], () => require("./clusterAgentToken"));
+
+export { ClusterCacheRegistryArgs, ClusterCacheRegistryState } from "./clusterCacheRegistry";
+export type ClusterCacheRegistry = import("./clusterCacheRegistry").ClusterCacheRegistry;
+export const ClusterCacheRegistry: typeof import("./clusterCacheRegistry").ClusterCacheRegistry = null as any;
+utilities.lazyLoad(exports, ["ClusterCacheRegistry"], () => require("./clusterCacheRegistry"));
 
 export { ClusterDefaultQueueArgs, ClusterDefaultQueueState } from "./clusterDefaultQueue";
 export type ClusterDefaultQueue = import("./clusterDefaultQueue").ClusterDefaultQueue;
@@ -40,6 +50,16 @@ export const getCluster: typeof import("./getCluster").getCluster = null as any;
 export const getClusterOutput: typeof import("./getCluster").getClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getCluster","getClusterOutput"], () => require("./getCluster"));
 
+export { GetClusterAgentImageArgs, GetClusterAgentImageResult, GetClusterAgentImageOutputArgs } from "./getClusterAgentImage";
+export const getClusterAgentImage: typeof import("./getClusterAgentImage").getClusterAgentImage = null as any;
+export const getClusterAgentImageOutput: typeof import("./getClusterAgentImage").getClusterAgentImageOutput = null as any;
+utilities.lazyLoad(exports, ["getClusterAgentImage","getClusterAgentImageOutput"], () => require("./getClusterAgentImage"));
+
+export { GetClusterNetworkRangesArgs, GetClusterNetworkRangesResult, GetClusterNetworkRangesOutputArgs } from "./getClusterNetworkRanges";
+export const getClusterNetworkRanges: typeof import("./getClusterNetworkRanges").getClusterNetworkRanges = null as any;
+export const getClusterNetworkRangesOutput: typeof import("./getClusterNetworkRanges").getClusterNetworkRangesOutput = null as any;
+utilities.lazyLoad(exports, ["getClusterNetworkRanges","getClusterNetworkRangesOutput"], () => require("./getClusterNetworkRanges"));
+
 export { GetClustersResult } from "./getClusters";
 export const getClusters: typeof import("./getClusters").getClusters = null as any;
 export const getClustersOutput: typeof import("./getClusters").getClustersOutput = null as any;
@@ -52,8 +72,12 @@ const _module = {
         switch (type) {
             case "buildkite:Cluster/cluster:Cluster":
                 return new Cluster(name, <any>undefined, { urn })
+            case "buildkite:Cluster/clusterAgentImage:ClusterAgentImage":
+                return new ClusterAgentImage(name, <any>undefined, { urn })
             case "buildkite:Cluster/clusterAgentToken:ClusterAgentToken":
                 return new ClusterAgentToken(name, <any>undefined, { urn })
+            case "buildkite:Cluster/clusterCacheRegistry:ClusterCacheRegistry":
+                return new ClusterCacheRegistry(name, <any>undefined, { urn })
             case "buildkite:Cluster/clusterDefaultQueue:ClusterDefaultQueue":
                 return new ClusterDefaultQueue(name, <any>undefined, { urn })
             case "buildkite:Cluster/clusterMaintainer:ClusterMaintainer":
@@ -68,7 +92,9 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("buildkite", "Cluster/cluster", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterAgentImage", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterAgentToken", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterCacheRegistry", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterDefaultQueue", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterMaintainer", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Cluster/clusterQueue", _module)

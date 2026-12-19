@@ -32,6 +32,31 @@ namespace Pulumiverse.Buildkite.TestSuite
     ///         TeamOwnerId = "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
     ///     });
     /// 
+    ///     // enable test state management and allow muting tests for quarantine
+    ///     // requires a plan that includes test state management; automatic change-state
+    ///     // workflow actions additionally require Enterprise
+    ///     var withStateManagement = new Buildkite.TestSuite.TestSuite("with_state_management", new()
+    ///     {
+    ///         Name = "with state management",
+    ///         DefaultBranch = "main",
+    ///         TeamOwnerId = "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
+    ///         TestStateManagement = true,
+    ///         AllowedTestStates = new[]
+    ///         {
+    ///             "muted",
+    ///         },
+    ///     });
+    /// 
+    ///     // create a test suite without the default flaky-detection workflow or flaky label
+    ///     // this option only takes effect when creating the suite
+    ///     var withoutFlakyDetection = new Buildkite.TestSuite.TestSuite("without_flaky_detection", new()
+    ///     {
+    ///         Name = "without flaky detection",
+    ///         DefaultBranch = "main",
+    ///         TeamOwnerId = "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
+    ///         FlakyDetection = false,
+    ///     });
+    /// 
     ///     // create a test suite with an OIDC policy allowing a pipeline to upload
     ///     // test results without a suite API token
     ///     var withOidcPolicy = new Buildkite.TestSuite.TestSuite("with_oidc_policy", new()
@@ -79,6 +104,12 @@ namespace Pulumiverse.Buildkite.TestSuite
     public partial class TestSuite : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Allowed quarantine states: `Muted` and/or `Skipped`. The `Enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+        /// </summary>
+        [Output("allowedTestStates")]
+        public Output<ImmutableArray<string>> AllowedTestStates { get; private set; } = null!;
+
+        /// <summary>
         /// The API token to use to send test run data to the API.
         /// </summary>
         [Output("apiToken")]
@@ -109,6 +140,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         public Output<string?> Emoji { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to create the default flaky-detection workflow and `Flaky` label when the suite is created. Defaults to `True`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+        /// </summary>
+        [Output("flakyDetection")]
+        public Output<bool> FlakyDetection { get; private set; } = null!;
+
+        /// <summary>
         /// The name to give the test suite.
         /// </summary>
         [Output("name")]
@@ -131,6 +168,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         /// </summary>
         [Output("teamOwnerId")]
         public Output<string> TeamOwnerId { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `False` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+        /// </summary>
+        [Output("testStateManagement")]
+        public Output<bool> TestStateManagement { get; private set; } = null!;
 
         /// <summary>
         /// The UUID of the test suite.
@@ -189,6 +232,18 @@ namespace Pulumiverse.Buildkite.TestSuite
 
     public sealed class TestSuiteArgs : global::Pulumi.ResourceArgs
     {
+        [Input("allowedTestStates")]
+        private InputList<string>? _allowedTestStates;
+
+        /// <summary>
+        /// Allowed quarantine states: `Muted` and/or `Skipped`. The `Enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+        /// </summary>
+        public InputList<string> AllowedTestStates
+        {
+            get => _allowedTestStates ?? (_allowedTestStates = new InputList<string>());
+            set => _allowedTestStates = value;
+        }
+
         /// <summary>
         /// The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
         /// </summary>
@@ -214,6 +269,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         public Input<string>? Emoji { get; set; }
 
         /// <summary>
+        /// Whether to create the default flaky-detection workflow and `Flaky` label when the suite is created. Defaults to `True`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+        /// </summary>
+        [Input("flakyDetection")]
+        public Input<bool>? FlakyDetection { get; set; }
+
+        /// <summary>
         /// The name to give the test suite.
         /// </summary>
         [Input("name")]
@@ -231,6 +292,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         [Input("teamOwnerId", required: true)]
         public Input<string> TeamOwnerId { get; set; } = null!;
 
+        /// <summary>
+        /// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `False` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+        /// </summary>
+        [Input("testStateManagement")]
+        public Input<bool>? TestStateManagement { get; set; }
+
         public TestSuiteArgs()
         {
         }
@@ -239,6 +306,18 @@ namespace Pulumiverse.Buildkite.TestSuite
 
     public sealed class TestSuiteState : global::Pulumi.ResourceArgs
     {
+        [Input("allowedTestStates")]
+        private InputList<string>? _allowedTestStates;
+
+        /// <summary>
+        /// Allowed quarantine states: `Muted` and/or `Skipped`. The `Enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+        /// </summary>
+        public InputList<string> AllowedTestStates
+        {
+            get => _allowedTestStates ?? (_allowedTestStates = new InputList<string>());
+            set => _allowedTestStates = value;
+        }
+
         [Input("apiToken")]
         private Input<string>? _apiToken;
 
@@ -280,6 +359,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         public Input<string>? Emoji { get; set; }
 
         /// <summary>
+        /// Whether to create the default flaky-detection workflow and `Flaky` label when the suite is created. Defaults to `True`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+        /// </summary>
+        [Input("flakyDetection")]
+        public Input<bool>? FlakyDetection { get; set; }
+
+        /// <summary>
         /// The name to give the test suite.
         /// </summary>
         [Input("name")]
@@ -302,6 +387,12 @@ namespace Pulumiverse.Buildkite.TestSuite
         /// </summary>
         [Input("teamOwnerId")]
         public Input<string>? TeamOwnerId { get; set; }
+
+        /// <summary>
+        /// Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `False` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+        /// </summary>
+        [Input("testStateManagement")]
+        public Input<bool>? TestStateManagement { get; set; }
 
         /// <summary>
         /// The UUID of the test suite.

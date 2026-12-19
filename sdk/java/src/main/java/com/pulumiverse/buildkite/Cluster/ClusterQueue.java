@@ -28,16 +28,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.buildkite.Cluster.Cluster;
- * import com.pulumi.buildkite.Cluster.ClusterArgs;
- * import com.pulumi.buildkite.Pipeline.Pipeline;
- * import com.pulumi.buildkite.Pipeline.PipelineArgs;
- * import com.pulumi.buildkite.Cluster.ClusterQueue;
- * import com.pulumi.buildkite.Cluster.ClusterQueueArgs;
+ * import com.pulumiverse.buildkite.Cluster.Cluster;
+ * import com.pulumiverse.buildkite.Cluster.ClusterArgs;
+ * import com.pulumiverse.buildkite.Pipeline.Pipeline;
+ * import com.pulumiverse.buildkite.Pipeline.PipelineArgs;
+ * import com.pulumiverse.buildkite.Cluster.ClusterQueue;
+ * import com.pulumiverse.buildkite.Cluster.ClusterQueueArgs;
  * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsArgs;
  * import com.pulumi.buildkite.Cluster.inputs.ClusterQueueHostedAgentsLinuxArgs;
- * import java.util.List;
  * import java.util.ArrayList;
+ * import java.util.Arrays;
  * import java.util.Map;
  * import java.io.File;
  * import java.nio.file.Files;
@@ -68,6 +68,14 @@ import javax.annotation.Nullable;
  *             .clusterId(primary.id())
  *             .key("default")
  *             .dispatchPaused(true)
+ *             .build());
+ * 
+ *         // create a self-hosted queue whose jobs check out GitHub repositories with a
+ *         // short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+ *         var githubAppToken = new ClusterQueue("githubAppToken", ClusterQueueArgs.builder()
+ *             .clusterId(primary.id())
+ *             .key("github-app-token")
+ *             .useGithubAppToken(true)
  *             .build());
  * 
  *         // create a hosted agent queue with macos agents
@@ -121,6 +129,12 @@ import javax.annotation.Nullable;
  * 
  * ```sh
  * $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
+ * ```
+ * 
+ * or using the cluster UUID and the queue key
+ * 
+ * ```sh
+ * $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
  * ```
  * 
  */
@@ -223,6 +237,20 @@ public class ClusterQueue extends com.pulumi.resources.CustomResource {
      */
     public Output<String> retryAgentAffinity() {
         return this.retryAgentAffinity;
+    }
+    /**
+     * Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+     * 
+     */
+    @Export(name="useGithubAppToken", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> useGithubAppToken;
+
+    /**
+     * @return Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue&#39;s current setting is left unchanged.
+     * 
+     */
+    public Output<Boolean> useGithubAppToken() {
+        return this.useGithubAppToken;
     }
     /**
      * The UUID of the cluster queue.

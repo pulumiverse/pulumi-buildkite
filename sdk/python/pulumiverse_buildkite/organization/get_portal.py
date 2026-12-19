@@ -27,7 +27,7 @@ class GetPortalResult:
     """
     A collection of values returned by getPortal.
     """
-    def __init__(__self__, allowed_ip_addresses=None, created_at=None, created_by=None, description=None, id=None, name=None, query=None, slug=None, user_invokable=None, uuid=None):
+    def __init__(__self__, allowed_ip_addresses=None, created_at=None, created_by=None, description=None, name=None, query=None, slug=None, user_invokable=None, uuid=None):
         if allowed_ip_addresses and not isinstance(allowed_ip_addresses, str):
             raise TypeError("Expected argument 'allowed_ip_addresses' to be a str")
         pulumi.set(__self__, "allowed_ip_addresses", allowed_ip_addresses)
@@ -40,9 +40,6 @@ class GetPortalResult:
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -90,14 +87,6 @@ class GetPortalResult:
         The description of the portal.
         """
         return pulumi.get(self, "description")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
@@ -150,7 +139,6 @@ class AwaitableGetPortalResult(GetPortalResult):
             created_at=self.created_at,
             created_by=self.created_by,
             description=self.description,
-            id=self.id,
             name=self.name,
             query=self.query,
             slug=self.slug,
@@ -169,7 +157,7 @@ def get_portal(slug: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_buildkite as buildkite
 
-    viewer = buildkite.Organization.get_portal(slug="viewer-info")
+    viewer = buildkite.organization.get_portal(slug="viewer-info")
     ```
 
 
@@ -185,13 +173,12 @@ def get_portal(slug: Optional[_builtins.str] = None,
         created_at=pulumi.get(__ret__, 'created_at'),
         created_by=pulumi.get(__ret__, 'created_by'),
         description=pulumi.get(__ret__, 'description'),
-        id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         query=pulumi.get(__ret__, 'query'),
         slug=pulumi.get(__ret__, 'slug'),
         user_invokable=pulumi.get(__ret__, 'user_invokable'),
         uuid=pulumi.get(__ret__, 'uuid'))
-def get_portal_output(slug: Optional[pulumi.Input[_builtins.str]] = None,
+def get_portal_output(slug: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPortalResult]:
     """
     Use this data source to retrieve a portal by slug. You can find out more about portals in the Buildkite [documentation](https://buildkite.com/docs/apis/portals).
@@ -202,7 +189,7 @@ def get_portal_output(slug: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_buildkite as buildkite
 
-    viewer = buildkite.Organization.get_portal(slug="viewer-info")
+    viewer = buildkite.organization.get_portal(slug="viewer-info")
     ```
 
 
@@ -217,7 +204,6 @@ def get_portal_output(slug: Optional[pulumi.Input[_builtins.str]] = None,
         created_at=pulumi.get(__response__, 'created_at'),
         created_by=pulumi.get(__response__, 'created_by'),
         description=pulumi.get(__response__, 'description'),
-        id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         query=pulumi.get(__response__, 'query'),
         slug=pulumi.get(__response__, 'slug'),

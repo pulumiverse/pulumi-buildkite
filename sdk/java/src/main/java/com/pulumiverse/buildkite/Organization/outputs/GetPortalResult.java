@@ -33,11 +33,6 @@ public final class GetPortalResult {
      */
     private String description;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    private String id;
-    /**
      * @return The name of the portal.
      * 
      */
@@ -93,13 +88,6 @@ public final class GetPortalResult {
         return this.description;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
-     * 
-     */
-    public String id() {
-        return this.id;
-    }
-    /**
      * @return The name of the portal.
      * 
      */
@@ -148,7 +136,6 @@ public final class GetPortalResult {
         private String createdAt;
         private GetPortalCreatedBy createdBy;
         private String description;
-        private String id;
         private String name;
         private String query;
         private String slug;
@@ -161,7 +148,6 @@ public final class GetPortalResult {
     	      this.createdAt = defaults.createdAt;
     	      this.createdBy = defaults.createdBy;
     	      this.description = defaults.description;
-    	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.query = defaults.query;
     	      this.slug = defaults.slug;
@@ -199,14 +185,6 @@ public final class GetPortalResult {
               throw new MissingRequiredPropertyException("GetPortalResult", "description");
             }
             this.description = description;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder id(String id) {
-            if (id == null) {
-              throw new MissingRequiredPropertyException("GetPortalResult", "id");
-            }
-            this.id = id;
             return this;
         }
         @CustomType.Setter
@@ -255,7 +233,6 @@ public final class GetPortalResult {
             _resultValue.createdAt = createdAt;
             _resultValue.createdBy = createdBy;
             _resultValue.description = description;
-            _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.query = query;
             _resultValue.slug = slug;

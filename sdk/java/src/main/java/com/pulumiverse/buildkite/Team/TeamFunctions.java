@@ -32,8 +32,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -46,7 +46,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -77,8 +77,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -91,7 +91,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -122,8 +122,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -136,7 +136,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -167,8 +167,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -181,7 +181,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -212,8 +212,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -226,7 +226,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -257,8 +257,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -271,7 +271,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()
@@ -302,8 +302,8 @@ public final class TeamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.buildkite.Team.TeamFunctions;
      * import com.pulumi.buildkite.Team.inputs.GetTeamArgs;
-     * import java.util.List;
      * import java.util.ArrayList;
+     * import java.util.Arrays;
      * import java.util.Map;
      * import java.io.File;
      * import java.nio.file.Files;
@@ -316,7 +316,7 @@ public final class TeamFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var teamDev = TeamFunctions.getTeam(GetTeamArgs.builder()
-     *             .id(teamDevBuildkiteTeam.id())
+     *             .id(teamDevBuildkiteTeam.get("id"))
      *             .build());
      * 
      *         final var team = TeamFunctions.getTeam(GetTeamArgs.builder()

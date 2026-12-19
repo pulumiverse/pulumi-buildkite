@@ -153,6 +153,12 @@ func (ClusterSecretState) ElementType() reflect.Type {
 	return reflect.TypeOf((*clusterSecretState)(nil)).Elem()
 }
 
+// ClusterSecretExists checks whether an existing ClusterSecret resource with the given ID exists.
+func ClusterSecretExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ClusterSecretState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Cluster/clusterSecret:ClusterSecret", id, state, "", opts...)
+}
+
 type clusterSecretArgs struct {
 	// The UUID of the cluster this secret belongs to.
 	ClusterId string `pulumi:"clusterId"`

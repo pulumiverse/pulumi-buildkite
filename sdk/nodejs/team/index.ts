@@ -20,6 +20,11 @@ export type Member = import("./member").Member;
 export const Member: typeof import("./member").Member = null as any;
 utilities.lazyLoad(exports, ["Member"], () => require("./member"));
 
+export { RegistryArgs, RegistryState } from "./registry";
+export type Registry = import("./registry").Registry;
+export const Registry: typeof import("./registry").Registry = null as any;
+utilities.lazyLoad(exports, ["Registry"], () => require("./registry"));
+
 export { TeamArgs, TeamState } from "./team";
 export type Team = import("./team").Team;
 export const Team: typeof import("./team").Team = null as any;
@@ -32,6 +37,8 @@ const _module = {
         switch (type) {
             case "buildkite:Team/member:Member":
                 return new Member(name, <any>undefined, { urn })
+            case "buildkite:Team/registry:Registry":
+                return new Registry(name, <any>undefined, { urn })
             case "buildkite:Team/team:Team":
                 return new Team(name, <any>undefined, { urn })
             default:
@@ -40,4 +47,5 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("buildkite", "Team/member", _module)
+pulumi.runtime.registerResourceModule("buildkite", "Team/registry", _module)
 pulumi.runtime.registerResourceModule("buildkite", "Team/team", _module)

@@ -44,6 +44,12 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         public Input<bool>? BuildIssueCommentCreated { get; set; }
 
         /// <summary>
+        /// Whether authenticated GitHub `Issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+        /// </summary>
+        [Input("buildIssues")]
+        public Input<bool>? BuildIssues { get; set; }
+
+        /// <summary>
         /// Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
         /// </summary>
         [Input("buildMergeGroupChecksRequested")]
@@ -60,6 +66,18 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         /// </summary>
         [Input("buildPullRequestConvertedToDraft")]
         public Input<bool>? BuildPullRequestConvertedToDraft { get; set; }
+
+        /// <summary>
+        /// Whether to create builds when a pull request is removed from a merge queue. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        [Input("buildPullRequestDequeued")]
+        public Input<bool>? BuildPullRequestDequeued { get; set; }
+
+        /// <summary>
+        /// Whether to create a build when a pull request is edited (i.e. its title or description).
+        /// </summary>
+        [Input("buildPullRequestEdited")]
+        public Input<bool>? BuildPullRequestEdited { get; set; }
 
         /// <summary>
         /// Whether to create builds for pull requests from third-party forks.
@@ -86,6 +104,18 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         public Input<bool>? BuildPullRequestReadyForReview { get; set; }
 
         /// <summary>
+        /// Whether to create builds when a pull request is reopened. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        [Input("buildPullRequestReopened")]
+        public Input<bool>? BuildPullRequestReopened { get; set; }
+
+        /// <summary>
+        /// Whether to create builds when an inline review comment is created on a pull request. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        [Input("buildPullRequestReviewCommentCreated")]
+        public Input<bool>? BuildPullRequestReviewCommentCreated { get; set; }
+
+        /// <summary>
         /// Whether to create a build when a pull request review is dismissed.
         /// </summary>
         [Input("buildPullRequestReviewDismissed")]
@@ -102,6 +132,12 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         /// </summary>
         [Input("buildPullRequestReviewSubmitted")]
         public Input<bool>? BuildPullRequestReviewSubmitted { get; set; }
+
+        /// <summary>
+        /// Whether to create a build when a pull request is added to a stack. Requires `BuildPullRequests` to be enabled.
+        /// </summary>
+        [Input("buildPullRequestStacks")]
+        public Input<bool>? BuildPullRequestStacks { get; set; }
 
         /// <summary>
         /// Whether to create builds for commits that are part of a pull request.
@@ -158,19 +194,25 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         public Input<bool>? FilterEnabled { get; set; }
 
         /// <summary>
+        /// Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+        /// </summary>
+        [Input("githubWorkflowAccessTokensEnabled")]
+        public Input<bool>? GithubWorkflowAccessTokensEnabled { get; set; }
+
+        /// <summary>
         /// Whether to prevent caching pull requests with the source branch matching the default branch.
         /// </summary>
         [Input("ignoreDefaultBranchPullRequests")]
         public Input<bool>? IgnoreDefaultBranchPullRequests { get; set; }
 
         /// <summary>
-        /// The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+        /// The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `IssueCommentMatchMode`. Defaults to "/bk".
         /// </summary>
         [Input("issueCommentCommandWord")]
         public Input<string>? IssueCommentCommandWord { get; set; }
 
         /// <summary>
-        /// The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+        /// How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
         /// </summary>
         [Input("issueCommentMatchMode")]
         public Input<string>? IssueCommentMatchMode { get; set; }
@@ -180,6 +222,12 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         /// </summary>
         [Input("prefixPullRequestForkBranchNames")]
         public Input<bool>? PrefixPullRequestForkBranchNames { get; set; }
+
+        /// <summary>
+        /// Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+        /// </summary>
+        [Input("preventCustomStatusesFromUsingBuildkitePrefix")]
+        public Input<bool>? PreventCustomStatusesFromUsingBuildkitePrefix { get; set; }
 
         /// <summary>
         /// The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
@@ -212,10 +260,28 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         public Input<bool>? PullRequestBranchFilterEnabled { get; set; }
 
         /// <summary>
+        /// The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `ReviewCommentMatchMode`. Defaults to "/bk".
+        /// </summary>
+        [Input("reviewCommentCommandWord")]
+        public Input<string>? ReviewCommentCommandWord { get; set; }
+
+        /// <summary>
+        /// How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+        /// </summary>
+        [Input("reviewCommentMatchMode")]
+        public Input<string>? ReviewCommentMatchMode { get; set; }
+
+        /// <summary>
         /// Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
         /// </summary>
         [Input("separatePullRequestStatuses")]
         public Input<bool>? SeparatePullRequestStatuses { get; set; }
+
+        /// <summary>
+        /// Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+        /// </summary>
+        [Input("skipBuildsForClosedPullRequests")]
+        public Input<bool>? SkipBuildsForClosedPullRequests { get; set; }
 
         /// <summary>
         /// Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
@@ -236,8 +302,8 @@ namespace Pulumiverse.Buildkite.Pipeline.Inputs
         /// 	- `Fork` will create builds when the GitHub repository is forked.
         /// 	- `None` will not create any builds based on GitHub activity.
         /// 
-        /// 	&gt; `TriggerMode` is only valid if the pipeline uses a GitHub repository.
-        /// 	&gt; If not set, the default value is `Code` and other provider settings defaults are applied.
+        ///     &gt; `TriggerMode` is only valid if the pipeline uses a GitHub repository.
+        ///     &gt; If not set, the default value is `Code` and other provider settings defaults are applied.
         /// </summary>
         [Input("triggerMode")]
         public Input<string>? TriggerMode { get; set; }

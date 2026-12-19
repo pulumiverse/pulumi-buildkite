@@ -27,26 +27,15 @@ class GetClustersResult:
     """
     A collection of values returned by getClusters.
     """
-    def __init__(__self__, clusters=None, id=None):
+    def __init__(__self__, clusters=None):
         if clusters and not isinstance(clusters, list):
             raise TypeError("Expected argument 'clusters' to be a list")
         pulumi.set(__self__, "clusters", clusters)
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         return pulumi.get(self, "clusters")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
 
 
 class AwaitableGetClustersResult(GetClustersResult):
@@ -55,8 +44,7 @@ class AwaitableGetClustersResult(GetClustersResult):
         if False:
             yield self
         return GetClustersResult(
-            clusters=self.clusters,
-            id=self.id)
+            clusters=self.clusters)
 
 
 def get_clusters(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClustersResult:
@@ -69,8 +57,7 @@ def get_clusters(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClu
     __ret__ = pulumi.runtime.invoke('buildkite:Cluster/getClusters:getClusters', __args__, opts=opts, typ=GetClustersResult).value
 
     return AwaitableGetClustersResult(
-        clusters=pulumi.get(__ret__, 'clusters'),
-        id=pulumi.get(__ret__, 'id'))
+        clusters=pulumi.get(__ret__, 'clusters'))
 def get_clusters_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClustersResult]:
     """
     Use this data source to retrieve clusters of an organization. You can find out more about clusters in the Buildkite
@@ -80,5 +67,4 @@ def get_clusters_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.Invoke
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('buildkite:Cluster/getClusters:getClusters', __args__, opts=opts, typ=GetClustersResult)
     return __ret__.apply(lambda __response__: GetClustersResult(
-        clusters=pulumi.get(__response__, 'clusters'),
-        id=pulumi.get(__response__, 'id')))
+        clusters=pulumi.get(__response__, 'clusters')))

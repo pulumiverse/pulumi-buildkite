@@ -62,6 +62,13 @@ namespace Pulumiverse.Buildkite.Cluster
     ///         Key = "default",
     ///     });
     /// 
+    ///     var expiringToken = new Buildkite.Cluster.ClusterAgentToken("expiring_token", new()
+    ///     {
+    ///         Description = "Token that expires",
+    ///         ClusterId = primary.Id,
+    ///         ExpiresAt = "2030-01-01T00:00:00Z",
+    ///     });
+    /// 
     /// });
     /// ```
     /// </summary>
@@ -91,6 +98,12 @@ namespace Pulumiverse.Buildkite.Cluster
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
+
+        /// <summary>
+        /// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+        /// </summary>
+        [Output("expiresAt")]
+        public Output<string?> ExpiresAt { get; private set; } = null!;
 
         /// <summary>
         /// The token value used by an agent to register with the API.
@@ -179,6 +192,12 @@ namespace Pulumiverse.Buildkite.Cluster
         [Input("description", required: true)]
         public Input<string> Description { get; set; } = null!;
 
+        /// <summary>
+        /// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+        /// </summary>
+        [Input("expiresAt")]
+        public Input<string>? ExpiresAt { get; set; }
+
         public ClusterAgentTokenArgs()
         {
         }
@@ -216,6 +235,12 @@ namespace Pulumiverse.Buildkite.Cluster
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
+
+        /// <summary>
+        /// The time at which the token expires, in RFC 3339 format with up to millisecond precision (e.g. `2030-01-01T00:00:00Z`) and at least 10 minutes in the future. If not set, the token never expires. Changing this value replaces the token, since the expiry cannot be updated.
+        /// </summary>
+        [Input("expiresAt")]
+        public Input<string>? ExpiresAt { get; set; }
 
         [Input("token")]
         private Input<string>? _token;

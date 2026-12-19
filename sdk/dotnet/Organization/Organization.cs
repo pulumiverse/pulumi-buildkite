@@ -14,6 +14,10 @@ namespace Pulumiverse.Buildkite.Organization
     /// This resource allows you to manage the settings for an organization.
     /// 
     /// The user of your API token must be an organization administrator to manage organization settings.
+    /// Settings other than `Enforce2fa` are managed through the organization API and browser settings
+    /// endpoints. The resource reads API settings on every apply, so the token needs the
+    /// `ReadOrganizationSettings` scope whatever the configuration sets, and
+    /// `WriteOrganizationSettings` to change any of those attributes.
     /// 
     /// ## Example Usage
     /// 
@@ -33,6 +37,8 @@ namespace Pulumiverse.Buildkite.Organization
     ///             "1.1.1.1/32",
     ///         },
     ///         Enforce2fa = true,
+    ///         RestrictUserApiTokenCreation = true,
+    ///         RevokeInactiveTokensAfter = "DAYS_90",
     ///     });
     /// 
     /// });
@@ -57,10 +63,34 @@ namespace Pulumiverse.Buildkite.Organization
         public Output<ImmutableArray<string>> AllowedApiIpAddresses { get; private set; } = null!;
 
         /// <summary>
+        /// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `AllowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `AllowedApiIpAddresses`; configure this attribute to switch representations.
+        /// </summary>
+        [Output("allowedApiIpEntries")]
+        public Output<ImmutableArray<Outputs.OrganizationAllowedApiIpEntry>> AllowedApiIpEntries { get; private set; } = null!;
+
+        /// <summary>
+        /// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        /// </summary>
+        [Output("allowedBrowserIpEntries")]
+        public Output<ImmutableArray<Outputs.OrganizationAllowedBrowserIpEntry>> AllowedBrowserIpEntries { get; private set; } = null!;
+
+        /// <summary>
         /// Sets whether the organization requires two-factor authentication for all members.
         /// </summary>
         [Output("enforce2fa")]
         public Output<bool> Enforce2fa { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        /// </summary>
+        [Output("restrictUserApiTokenCreation")]
+        public Output<bool> RestrictUserApiTokenCreation { get; private set; } = null!;
+
+        /// <summary>
+        /// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        /// </summary>
+        [Output("revokeInactiveTokensAfter")]
+        public Output<string> RevokeInactiveTokensAfter { get; private set; } = null!;
 
         /// <summary>
         /// The UUID of the organization.
@@ -127,11 +157,47 @@ namespace Pulumiverse.Buildkite.Organization
             set => _allowedApiIpAddresses = value;
         }
 
+        [Input("allowedApiIpEntries")]
+        private InputList<Inputs.OrganizationAllowedApiIpEntryArgs>? _allowedApiIpEntries;
+
+        /// <summary>
+        /// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `AllowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `AllowedApiIpAddresses`; configure this attribute to switch representations.
+        /// </summary>
+        public InputList<Inputs.OrganizationAllowedApiIpEntryArgs> AllowedApiIpEntries
+        {
+            get => _allowedApiIpEntries ?? (_allowedApiIpEntries = new InputList<Inputs.OrganizationAllowedApiIpEntryArgs>());
+            set => _allowedApiIpEntries = value;
+        }
+
+        [Input("allowedBrowserIpEntries")]
+        private InputList<Inputs.OrganizationAllowedBrowserIpEntryArgs>? _allowedBrowserIpEntries;
+
+        /// <summary>
+        /// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        /// </summary>
+        public InputList<Inputs.OrganizationAllowedBrowserIpEntryArgs> AllowedBrowserIpEntries
+        {
+            get => _allowedBrowserIpEntries ?? (_allowedBrowserIpEntries = new InputList<Inputs.OrganizationAllowedBrowserIpEntryArgs>());
+            set => _allowedBrowserIpEntries = value;
+        }
+
         /// <summary>
         /// Sets whether the organization requires two-factor authentication for all members.
         /// </summary>
         [Input("enforce2fa")]
         public Input<bool>? Enforce2fa { get; set; }
+
+        /// <summary>
+        /// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        /// </summary>
+        [Input("restrictUserApiTokenCreation")]
+        public Input<bool>? RestrictUserApiTokenCreation { get; set; }
+
+        /// <summary>
+        /// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        /// </summary>
+        [Input("revokeInactiveTokensAfter")]
+        public Input<string>? RevokeInactiveTokensAfter { get; set; }
 
         public OrganizationArgs()
         {
@@ -153,11 +219,47 @@ namespace Pulumiverse.Buildkite.Organization
             set => _allowedApiIpAddresses = value;
         }
 
+        [Input("allowedApiIpEntries")]
+        private InputList<Inputs.OrganizationAllowedApiIpEntryGetArgs>? _allowedApiIpEntries;
+
+        /// <summary>
+        /// An ordered list of IP addresses or CIDRs and descriptions allowed to access the Buildkite API. Conflicts with `AllowedApiIpAddresses`. An empty list, removing the configured allowlist, or destroying this resource clears it, allowing all IP addresses. Requires the Allowed API IP Addresses feature and a Buildkite API supporting allowlist entries. Import initially uses `AllowedApiIpAddresses`; configure this attribute to switch representations.
+        /// </summary>
+        public InputList<Inputs.OrganizationAllowedApiIpEntryGetArgs> AllowedApiIpEntries
+        {
+            get => _allowedApiIpEntries ?? (_allowedApiIpEntries = new InputList<Inputs.OrganizationAllowedApiIpEntryGetArgs>());
+            set => _allowedApiIpEntries = value;
+        }
+
+        [Input("allowedBrowserIpEntries")]
+        private InputList<Inputs.OrganizationAllowedBrowserIpEntryGetArgs>? _allowedBrowserIpEntries;
+
+        /// <summary>
+        /// An ordered list of IPv4/IPv6 hosts or CIDRs and descriptions allowed to access private organization browser content. Independent of API and agent allowlists; repeated addresses and their descriptions are preserved. Omitting this attribute leaves an unmanaged browser policy unchanged. Once managed, an empty list, removing the attribute, or destroying this resource clears it. Import adopts a nonempty stored browser policy; an empty policy stays unmanaged. Requires the Browser IP Allowlist feature to be enabled for the organization to update or clear the policy. Loss of editing availability does not remove the stored policy. The automation caller's IP need not be in this list, but the independent API policy still applies.
+        /// </summary>
+        public InputList<Inputs.OrganizationAllowedBrowserIpEntryGetArgs> AllowedBrowserIpEntries
+        {
+            get => _allowedBrowserIpEntries ?? (_allowedBrowserIpEntries = new InputList<Inputs.OrganizationAllowedBrowserIpEntryGetArgs>());
+            set => _allowedBrowserIpEntries = value;
+        }
+
         /// <summary>
         /// Sets whether the organization requires two-factor authentication for all members.
         /// </summary>
         [Input("enforce2fa")]
         public Input<bool>? Enforce2fa { get; set; }
+
+        /// <summary>
+        /// Whether only organization administrators can create new API access tokens for this organization. If omitted, the current setting is left unchanged.
+        /// </summary>
+        [Input("restrictUserApiTokenCreation")]
+        public Input<bool>? RestrictUserApiTokenCreation { get; set; }
+
+        /// <summary>
+        /// The period of inactivity after which user API access tokens are revoked. Valid values are `NEVER`, `DAYS_30`, `DAYS_60`, `DAYS_90`, `DAYS_180` and `DAYS_365`. If omitted, the current setting is left unchanged. Requires the inactive API token revocation feature on the organization's plan.
+        /// </summary>
+        [Input("revokeInactiveTokensAfter")]
+        public Input<string>? RevokeInactiveTokensAfter { get; set; }
 
         /// <summary>
         /// The UUID of the organization.

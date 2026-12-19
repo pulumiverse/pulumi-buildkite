@@ -54,7 +54,13 @@ namespace Pulumiverse.Buildkite.Team
     /// }
     /// 
     /// ```sh
-    /// $ pulumi import buildkite:Team/team:Team everyone UGlwZWxpbmUtLS00MzVjYWQ1OC1lODFkLTQ1YWYtODYzNy1iMWNmODA3MDIzOGQ=
+    /// $ pulumi import buildkite:Team/team:Team everyone VGVhbS0tLTdmOTdlZDZhLTQ4MjQtNDM2Yi04NWE0LTNlZDQ0YWRjY2IxMg==
+    /// ```
+    /// 
+    /// or using its slug (slugs can change; the GraphQL ID is the stable identifier)
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Team/team:Team everyone everyone
     /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Team/team:Team")]

@@ -70,6 +70,17 @@ export class Template extends pulumi.CustomResource {
         return new Template(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Template resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TemplateState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Pipeline/template:Template", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:Pipeline/template:Template';
 
@@ -146,23 +157,23 @@ export interface TemplateState {
     /**
      * If the pipeline template is available for assignment by non admin users.
      */
-    available?: pulumi.Input<boolean>;
+    available?: pulumi.Input<boolean | undefined>;
     /**
      * The YAML step configuration for the pipeline template.
      */
-    configuration?: pulumi.Input<string>;
+    configuration?: pulumi.Input<string | undefined>;
     /**
      * A description for the pipeline template.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the pipeline template.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the pipeline template.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -172,7 +183,7 @@ export interface TemplateArgs {
     /**
      * If the pipeline template is available for assignment by non admin users.
      */
-    available?: pulumi.Input<boolean>;
+    available?: pulumi.Input<boolean | undefined>;
     /**
      * The YAML step configuration for the pipeline template.
      */
@@ -180,9 +191,9 @@ export interface TemplateArgs {
     /**
      * A description for the pipeline template.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the pipeline template.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

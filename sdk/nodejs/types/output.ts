@@ -6,6 +6,13 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
 export namespace Cluster {
+    export interface ClusterAgentImageTimeouts {
+        /**
+         * How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+         */
+        create?: string;
+    }
+
     export interface ClusterQueueHostedAgents {
         /**
          * The instance shape to use for the Hosted Agent cluster queue. This can be a MacOS instance shape or a Linux instance shape.
@@ -16,10 +23,14 @@ export namespace Cluster {
          * - LINUX_AMD64_4X16
          * - LINUX_AMD64_8X32
          * - LINUX_AMD64_16X64
+         * - LINUX_AMD64_32X128
+         * - LINUX_AMD64_64X256
          * - LINUX_ARM64_2X4
          * - LINUX_ARM64_4X16
          * - LINUX_ARM64_8X32
          * - LINUX_ARM64_16X64
+         * - LINUX_ARM64_32X128
+         * - LINUX_ARM64_64X256
          */
         instanceShape: string;
         linux?: outputs.Cluster.ClusterQueueHostedAgentsLinux;
@@ -35,9 +46,9 @@ export namespace Cluster {
 
     export interface ClusterQueueHostedAgentsMac {
         /**
-         * Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+         * The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
          */
-        macosVersion?: string;
+        macosVersion: string;
         /**
          * Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
          */
@@ -71,7 +82,22 @@ export namespace Cluster {
         permissionUuid: string;
     }
 
+    export interface GetClusterNetworkRangesRange {
+        /**
+         * The range in CIDR notation.
+         */
+        cidrRange: string;
+        /**
+         * The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+         */
+        kind: string;
+    }
+
     export interface GetClustersCluster {
+        /**
+         * The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+         */
+        agentTracingServiceUuid: string;
         /**
          * The color for the cluster.
          */
@@ -243,6 +269,126 @@ export namespace Organization {
         uuid: string;
     }
 
+    export interface NotificationServiceAwsEventBridge {
+        /**
+         * The AWS account ID for the partner event source. Required on create, immutable, and masked by the API.
+         */
+        awsAccountId: string;
+        /**
+         * The AWS region for the partner event source. Required on create and immutable.
+         */
+        awsRegion: string;
+        /**
+         * The AWS partner event source created for this service.
+         */
+        eventSourceName: string;
+        /**
+         * A build meta-data pattern to include in EventBridge payloads.
+         */
+        includeBuildMetaData?: string;
+    }
+
+    export interface NotificationServiceDatadogPipelineVisibility {
+        /**
+         * The Datadog API key. Required on create and masked by the API.
+         */
+        apiKey: string;
+        /**
+         * The Datadog site, such as `datadoghq.com` or `datadoghq.eu`.
+         */
+        datadogSite: string;
+        /**
+         * Newline-delimited `key:value` tags attached to Datadog events.
+         */
+        datadogTags?: string;
+    }
+
+    export interface NotificationServiceOpenTelemetryTracing {
+        /**
+         * The OTLP HTTP endpoint. Required on create.
+         */
+        endpoint?: string;
+        /**
+         * Headers sent to the OTLP endpoint. Buildkite never returns these values, so they are preserved only in Terraform state.
+         */
+        headers: {[key: string]: string};
+        /**
+         * Additional OpenTelemetry resource attributes.
+         */
+        resourceAttributes: {[key: string]: string};
+        /**
+         * The OpenTelemetry service name. Defaults to `buildkite`.
+         */
+        serviceName: string;
+    }
+
+    export interface NotificationServiceWebhook {
+        /**
+         * The webhook event names to deliver.
+         */
+        events: string[];
+        /**
+         * Whether to verify the webhook endpoint's TLS certificate.
+         */
+        tlsVerify: boolean;
+        /**
+         * The token used to authenticate webhook deliveries. The API generates one when omitted. Stored in Terraform state; use `tokenWo` to keep the token out of state.
+         */
+        token: string;
+        /**
+         * How the webhook token authenticates deliveries.
+         */
+        tokenMode: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The token used to authenticate webhook deliveries, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `tokenWoVersion`. Conflicts with `token`. Sent on creation and when `tokenWoVersion` changes; changes made outside Terraform cannot be detected.
+         */
+        tokenWo?: string;
+        /**
+         * A positive version number for `tokenWo`. Set it initially and increment it whenever the token changes. This number is stored in state; the token is not. Requires `tokenWo`.
+         */
+        tokenWoVersion?: number;
+        /**
+         * The URL that receives webhook deliveries. Stored in Terraform state; use `urlWo` for URLs containing credentials. Set either `url` or `urlWo` when creating a webhook service.
+         */
+        url?: string;
+        /**
+         * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The webhook destination URL, without storing it in Terraform plans or state. Requires Terraform 1.11.1 or later and `urlWoVersion`. Conflicts with `url`. Sent on creation and when `urlWoVersion` changes; changes made outside Terraform cannot be detected.
+         */
+        urlWo?: string;
+        /**
+         * A positive version number for `urlWo`. Set it initially and increment it whenever the URL changes. This number is stored in state; the URL is not. Requires `urlWo`.
+         */
+        urlWoVersion?: number;
+        /**
+         * The webhook payload version. New services must use the API's latest version, and existing services can only be upgraded to it, never downgraded.
+         */
+        version: number;
+    }
+
+    export interface OrganizationAllowedApiIpEntry {
+        /**
+         * A description of up to 255 characters. Defaults to an empty string.
+         */
+        description: string;
+        /**
+         * An IP address or CIDR allowed to access the API.
+         */
+        ipAddress: string;
+    }
+
+    export interface OrganizationAllowedBrowserIpEntry {
+        /**
+         * A description of up to 255 characters. Defaults to an empty string.
+         */
+        description: string;
+        /**
+         * An IPv4/IPv6 host or CIDR allowed browser access.
+         */
+        ipAddress: string;
+    }
+
     export interface PortalCreatedBy {
         /**
          * The email of the user.
@@ -258,9 +404,63 @@ export namespace Organization {
         uuid: string;
     }
 
+    export interface WorkloadIdentityResourceGrant {
+        /**
+         * Which resources to grant: `all`, including those created later; `selected`, the resources in `ids`; or `none`.
+         */
+        access: string;
+        /**
+         * The UUIDs of the resources to grant. Required when `access` is `selected`, and not allowed otherwise. Up to 10 can be selected.
+         */
+        ids?: string[];
+        /**
+         * The type of resource to grant: `pipeline`, `team`, or `cluster`.
+         */
+        type: string;
+    }
+
 }
 
 export namespace Pipeline {
+    export interface GetPipelinesPipeline {
+        /**
+         * Whether the pipeline is archived.
+         */
+        archived: boolean;
+        /**
+         * The GraphQL ID of the cluster the pipeline belongs to.
+         */
+        clusterId: string;
+        /**
+         * The default branch of the pipeline.
+         */
+        defaultBranch: string;
+        /**
+         * The description of the pipeline.
+         */
+        description: string;
+        /**
+         * The GraphQL ID of the pipeline.
+         */
+        id: string;
+        /**
+         * The name of the pipeline.
+         */
+        name: string;
+        /**
+         * The repository URL of the pipeline.
+         */
+        repository: string;
+        /**
+         * The slug of the pipeline.
+         */
+        slug: string;
+        /**
+         * The UUID of the pipeline.
+         */
+        uuid: string;
+    }
+
     export interface PipelineProviderSettings {
         /**
          * Whether to create builds when branches are pushed.
@@ -283,6 +483,10 @@ export namespace Pipeline {
          */
         buildIssueCommentCreated: boolean;
         /**
+         * Whether authenticated GitHub `issues` webhook deliveries create builds. Supported for GitHub.com pipelines only. Defaults to false.
+         */
+        buildIssues: boolean;
+        /**
          * Whether to create merge queue builds for a merge queue enabled GitHub repository with required status checks
          */
         buildMergeGroupChecksRequested: boolean;
@@ -294,6 +498,14 @@ export namespace Pipeline {
          * Whether to create a build when a pull request is converted to a draft.
          */
         buildPullRequestConvertedToDraft: boolean;
+        /**
+         * Whether to create builds when a pull request is removed from a merge queue. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestDequeued: boolean;
+        /**
+         * Whether to create a build when a pull request is edited (i.e. its title or description).
+         */
+        buildPullRequestEdited: boolean;
         /**
          * Whether to create builds for pull requests from third-party forks.
          */
@@ -311,6 +523,14 @@ export namespace Pipeline {
          */
         buildPullRequestReadyForReview: boolean;
         /**
+         * Whether to create builds when a pull request is reopened. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestReopened: boolean;
+        /**
+         * Whether to create builds when an inline review comment is created on a pull request. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestReviewCommentCreated: boolean;
+        /**
          * Whether to create a build when a pull request review is dismissed.
          */
         buildPullRequestReviewDismissed: boolean;
@@ -322,6 +542,10 @@ export namespace Pipeline {
          * Whether to create a build when a pull request review is submitted.
          */
         buildPullRequestReviewSubmitted: boolean;
+        /**
+         * Whether to create a build when a pull request is added to a stack. Requires `buildPullRequests` to be enabled.
+         */
+        buildPullRequestStacks: boolean;
         /**
          * Whether to create builds for commits that are part of a pull request.
          */
@@ -359,21 +583,29 @@ export namespace Pipeline {
          */
         filterEnabled: boolean;
         /**
+         * Whether jobs can request GitHub access tokens bounded by workflow permissions. GitHub only; the organization feature must also be enabled.
+         */
+        githubWorkflowAccessTokensEnabled: boolean;
+        /**
          * Whether to prevent caching pull requests with the source branch matching the default branch.
          */
         ignoreDefaultBranchPullRequests: boolean;
         /**
-         * The command word used to trigger builds from issue comments (e.g. "/bk"). Only comments starting with or containing this word will trigger builds. Defaults to "/bk".
+         * The command word used to trigger builds from pull request comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `issueCommentMatchMode`. Defaults to "/bk".
          */
         issueCommentCommandWord: string;
         /**
-         * The match mode for the issue comment command word. Valid values are "exact" and "contains". Defaults to "exact".
+         * How the issue comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
          */
         issueCommentMatchMode: string;
         /**
          * Prefix branch names for third-party fork builds to ensure they don't trigger branch conditions. For example, the main branch from some-user will become some-user:main.
          */
         prefixPullRequestForkBranchNames: boolean;
+        /**
+         * Whether custom commit statuses posted via `notify:` are prevented from using a `context:` starting with `buildkite/`. Only enforced while the matching organization setting is enabled.
+         */
+        preventCustomStatusesFromUsingBuildkitePrefix: boolean;
         /**
          * The status to use for blocked builds. Pending can be used with [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) to prevent merging pull requests with blocked builds.
          */
@@ -395,9 +627,21 @@ export namespace Pipeline {
          */
         pullRequestBranchFilterEnabled: boolean;
         /**
+         * The command word used to trigger builds from inline pull request review comments. Must be a single non-empty word with no whitespace, for example, "/bk". Multi-word commands such as "/bk review" are not supported. Matching follows `reviewCommentMatchMode`. Defaults to "/bk".
+         */
+        reviewCommentCommandWord: string;
+        /**
+         * How the review comment command word is matched against the comment body. "exact" requires the entire whitespace-trimmed comment to equal the command word; "contains" matches if the command word appears anywhere in the comment. Both modes are case-insensitive. Defaults to "exact".
+         */
+        reviewCommentMatchMode: string;
+        /**
          * Whether to create a separate status for pull request builds, allowing you to require a passing pull request build in your [required status checks](https://help.github.com/en/articles/enabling-required-status-checks) in GitHub.
          */
         separatePullRequestStatuses: boolean;
+        /**
+         * Whether to skip creating builds for a pull request once it is closed or merged, for example for late label changes from bots.
+         */
+        skipBuildsForClosedPullRequests: boolean;
         /**
          * Whether to skip creating a new build if an existing build for the commit and branch already exists. This option is only valid if the pipeline uses a GitHub repository.
          */
@@ -413,8 +657,8 @@ export namespace Pipeline {
          * 	- `fork` will create builds when the GitHub repository is forked.
          * 	- `none` will not create any builds based on GitHub activity.
          *
-         * 	> `triggerMode` is only valid if the pipeline uses a GitHub repository.
-         * 	> If not set, the default value is `code` and other provider settings defaults are applied.
+         *     > `triggerMode` is only valid if the pipeline uses a GitHub repository.
+         *     > If not set, the default value is `code` and other provider settings defaults are applied.
          */
         triggerMode: string;
         /**
@@ -425,6 +669,40 @@ export namespace Pipeline {
          * Whether to use step keys as commit status names for per-step commit statuses. Requires `publishCommitStatus` and `publishCommitStatusPerStep` to also be enabled. Defaults to false.
          */
         useStepKeyAsCommitStatus: boolean;
+    }
+
+    export interface WebhookTriggerBuild {
+        /**
+         * Branch to build. Must not be empty; omit to use the pipeline default.
+         */
+        branch?: string;
+        /**
+         * Commit to build, such as HEAD. Must not be empty; omit to use the default.
+         */
+        commit?: string;
+        /**
+         * Build environment variables. Values are stored in state and are not returned by the API, so external value changes cannot be detected. Removing this map clears previously managed variables.
+         */
+        environment?: {[key: string]: string};
+        /**
+         * Build message.
+         */
+        message?: string;
+    }
+
+    export interface WebhookTriggerEffectiveBuild {
+        /**
+         * Effective branch.
+         */
+        branch: string;
+        /**
+         * Effective commit.
+         */
+        commit: string;
+        /**
+         * Effective build message.
+         */
+        message: string;
     }
 
 }
@@ -483,6 +761,145 @@ export namespace Team {
          * The UUID of the team.
          */
         uuid: string;
+    }
+
+}
+
+export namespace TestSuite {
+    export interface WorkflowAlarmAction {
+        /**
+         * Slack channel.
+         */
+        channel?: string;
+        /**
+         * Linear issue description Liquid template.
+         */
+        descriptionTemplate?: string;
+        /**
+         * Webhook HTTP(S) URL, at most 2048 characters.
+         */
+        endpoint?: string;
+        /**
+         * Normalized label name for label actions. Missing labels are created by the API.
+         */
+        label?: string;
+        /**
+         * Team UUID from Linear, accessible to the organization's integration.
+         */
+        linearTeamId?: string;
+        /**
+         * Slack Liquid message template, maximum 1000 characters.
+         */
+        messageTemplate?: string;
+        /**
+         * Slack notification service UUID from the notification services API (`readNotificationServices` scope), not a native Slack ID.
+         */
+        slackWorkspaceId?: string;
+        /**
+         * Test state for `changeState`. Requires state management on the suite.
+         */
+        state?: string;
+        /**
+         * Linear issue title Liquid template.
+         */
+        titleTemplate?: string;
+        /**
+         * One of `addLabel`, `removeLabel`, `changeState`, `sendWebhookNotification`, `sendSlackNotification`, or `createLinearIssue`.
+         */
+        type: string;
+    }
+
+    export interface WorkflowFilter {
+        /**
+         * Tag key: at most 64 bytes, starting with a letter.
+         */
+        key: string;
+        /**
+         * One of `is`, `isNot`, or `startsWith`.
+         */
+        operator: string;
+        /**
+         * Nonempty tag value, at most 128 bytes, with no surrounding whitespace.
+         */
+        value: string;
+    }
+
+    export interface WorkflowMonitor {
+        /**
+         * Duration aggregation. Only `p50` is supported.
+         */
+        aggregation?: string;
+        /**
+         * Score alarm threshold, from 0 to 1. Minimum 0.025 for probabilistic flakiness. Transition-count scores allow at most three decimal places.
+         */
+        alarmThreshold?: number;
+        /**
+         * Duration alarm threshold in integer milliseconds, from 0 to 3600000.
+         */
+        alarmThresholdMs?: number;
+        /**
+         * Duration evaluation window, from 1 to 100.
+         */
+        evaluationWindow?: number;
+        /**
+         * Score recovery threshold, from 0 to 1. Transition-count scores allow at most three decimal places.
+         */
+        recoverThreshold?: number;
+        /**
+         * Duration recovery threshold in integer milliseconds, from 0 to 3600000.
+         */
+        recoverThresholdMs?: number;
+        /**
+         * One of `transitionCount`, `probabilisticFlakiness`, `durationThreshold`, `passedOnRetry`, or `newTest`. Changing the type replaces the workflow. `newTest` requires an existing run and cannot have recovery actions.
+         */
+        type: string;
+        /**
+         * Transition-count window size, from 2 to 1000.
+         */
+        windowSize?: number;
+    }
+
+    export interface WorkflowRecoverAction {
+        /**
+         * Slack channel.
+         */
+        channel?: string;
+        /**
+         * Linear issue description Liquid template.
+         */
+        descriptionTemplate?: string;
+        /**
+         * Webhook HTTP(S) URL, at most 2048 characters.
+         */
+        endpoint?: string;
+        /**
+         * Normalized label name for label actions. Missing labels are created by the API.
+         */
+        label?: string;
+        /**
+         * Team UUID from Linear, accessible to the organization's integration.
+         */
+        linearTeamId?: string;
+        /**
+         * Slack Liquid message template, maximum 1000 characters.
+         */
+        messageTemplate?: string;
+        /**
+         * Slack notification service UUID from the notification services API (`readNotificationServices` scope), not a native Slack ID.
+         */
+        slackWorkspaceId?: string;
+        /**
+         * Test state for `changeState`. Requires state management on the suite.
+         */
+        state?: string;
+        /**
+         * Linear issue title Liquid template.
+         */
+        titleTemplate?: string;
+        /**
+         * One of `addLabel`, `removeLabel`, `changeState`, `sendWebhookNotification`, `sendSlackNotification`, or `createLinearIssue`.
+         */
+        type: string;
     }
 
 }

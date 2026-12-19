@@ -13,6 +13,143 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ClusterAgentImageTimeouts struct {
+	// How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+	Create *string `pulumi:"create"`
+}
+
+// ClusterAgentImageTimeoutsInput is an input type that accepts ClusterAgentImageTimeoutsArgs and ClusterAgentImageTimeoutsOutput values.
+// You can construct a concrete instance of `ClusterAgentImageTimeoutsInput` via:
+//
+//	ClusterAgentImageTimeoutsArgs{...}
+type ClusterAgentImageTimeoutsInput interface {
+	pulumi.Input
+
+	ToClusterAgentImageTimeoutsOutput() ClusterAgentImageTimeoutsOutput
+	ToClusterAgentImageTimeoutsOutputWithContext(context.Context) ClusterAgentImageTimeoutsOutput
+}
+
+type ClusterAgentImageTimeoutsArgs struct {
+	// How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (ClusterAgentImageTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAgentImageTimeouts)(nil)).Elem()
+}
+
+func (i ClusterAgentImageTimeoutsArgs) ToClusterAgentImageTimeoutsOutput() ClusterAgentImageTimeoutsOutput {
+	return i.ToClusterAgentImageTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ClusterAgentImageTimeoutsArgs) ToClusterAgentImageTimeoutsOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAgentImageTimeoutsOutput)
+}
+
+func (i ClusterAgentImageTimeoutsArgs) ToClusterAgentImageTimeoutsPtrOutput() ClusterAgentImageTimeoutsPtrOutput {
+	return i.ToClusterAgentImageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterAgentImageTimeoutsArgs) ToClusterAgentImageTimeoutsPtrOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAgentImageTimeoutsOutput).ToClusterAgentImageTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ClusterAgentImageTimeoutsPtrInput is an input type that accepts ClusterAgentImageTimeoutsArgs, ClusterAgentImageTimeoutsPtr and ClusterAgentImageTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ClusterAgentImageTimeoutsPtrInput` via:
+//
+//	        ClusterAgentImageTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterAgentImageTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToClusterAgentImageTimeoutsPtrOutput() ClusterAgentImageTimeoutsPtrOutput
+	ToClusterAgentImageTimeoutsPtrOutputWithContext(context.Context) ClusterAgentImageTimeoutsPtrOutput
+}
+
+type clusterAgentImageTimeoutsPtrType ClusterAgentImageTimeoutsArgs
+
+func ClusterAgentImageTimeoutsPtr(v *ClusterAgentImageTimeoutsArgs) ClusterAgentImageTimeoutsPtrInput {
+	return (*clusterAgentImageTimeoutsPtrType)(v)
+}
+
+func (*clusterAgentImageTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterAgentImageTimeouts)(nil)).Elem()
+}
+
+func (i *clusterAgentImageTimeoutsPtrType) ToClusterAgentImageTimeoutsPtrOutput() ClusterAgentImageTimeoutsPtrOutput {
+	return i.ToClusterAgentImageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterAgentImageTimeoutsPtrType) ToClusterAgentImageTimeoutsPtrOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAgentImageTimeoutsPtrOutput)
+}
+
+type ClusterAgentImageTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ClusterAgentImageTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAgentImageTimeouts)(nil)).Elem()
+}
+
+func (o ClusterAgentImageTimeoutsOutput) ToClusterAgentImageTimeoutsOutput() ClusterAgentImageTimeoutsOutput {
+	return o
+}
+
+func (o ClusterAgentImageTimeoutsOutput) ToClusterAgentImageTimeoutsOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsOutput {
+	return o
+}
+
+func (o ClusterAgentImageTimeoutsOutput) ToClusterAgentImageTimeoutsPtrOutput() ClusterAgentImageTimeoutsPtrOutput {
+	return o.ToClusterAgentImageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterAgentImageTimeoutsOutput) ToClusterAgentImageTimeoutsPtrOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterAgentImageTimeouts) *ClusterAgentImageTimeouts {
+		return &v
+	}).(ClusterAgentImageTimeoutsPtrOutput)
+}
+
+// How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+func (o ClusterAgentImageTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterAgentImageTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type ClusterAgentImageTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterAgentImageTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterAgentImageTimeouts)(nil)).Elem()
+}
+
+func (o ClusterAgentImageTimeoutsPtrOutput) ToClusterAgentImageTimeoutsPtrOutput() ClusterAgentImageTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterAgentImageTimeoutsPtrOutput) ToClusterAgentImageTimeoutsPtrOutputWithContext(ctx context.Context) ClusterAgentImageTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterAgentImageTimeoutsPtrOutput) Elem() ClusterAgentImageTimeoutsOutput {
+	return o.ApplyT(func(v *ClusterAgentImageTimeouts) ClusterAgentImageTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterAgentImageTimeouts
+		return ret
+	}).(ClusterAgentImageTimeoutsOutput)
+}
+
+// How long to wait for the image to build. Must be greater than zero. Defaults to 30 minutes.
+func (o ClusterAgentImageTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterAgentImageTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
 type ClusterQueueHostedAgents struct {
 	// The instance shape to use for the Hosted Agent cluster queue. This can be a MacOS instance shape or a Linux instance shape.
 	// Valid values are:
@@ -22,10 +159,14 @@ type ClusterQueueHostedAgents struct {
 	// - LINUX_AMD64_4X16
 	// - LINUX_AMD64_8X32
 	// - LINUX_AMD64_16X64
+	// - LINUX_AMD64_32X128
+	// - LINUX_AMD64_64X256
 	// - LINUX_ARM64_2X4
 	// - LINUX_ARM64_4X16
 	// - LINUX_ARM64_8X32
 	// - LINUX_ARM64_16X64
+	// - LINUX_ARM64_32X128
+	// - LINUX_ARM64_64X256
 	InstanceShape string                         `pulumi:"instanceShape"`
 	Linux         *ClusterQueueHostedAgentsLinux `pulumi:"linux"`
 	Mac           *ClusterQueueHostedAgentsMac   `pulumi:"mac"`
@@ -51,10 +192,14 @@ type ClusterQueueHostedAgentsArgs struct {
 	// - LINUX_AMD64_4X16
 	// - LINUX_AMD64_8X32
 	// - LINUX_AMD64_16X64
+	// - LINUX_AMD64_32X128
+	// - LINUX_AMD64_64X256
 	// - LINUX_ARM64_2X4
 	// - LINUX_ARM64_4X16
 	// - LINUX_ARM64_8X32
 	// - LINUX_ARM64_16X64
+	// - LINUX_ARM64_32X128
+	// - LINUX_ARM64_64X256
 	InstanceShape pulumi.StringInput                    `pulumi:"instanceShape"`
 	Linux         ClusterQueueHostedAgentsLinuxPtrInput `pulumi:"linux"`
 	Mac           ClusterQueueHostedAgentsMacPtrInput   `pulumi:"mac"`
@@ -145,10 +290,14 @@ func (o ClusterQueueHostedAgentsOutput) ToClusterQueueHostedAgentsPtrOutputWithC
 // - LINUX_AMD64_4X16
 // - LINUX_AMD64_8X32
 // - LINUX_AMD64_16X64
+// - LINUX_AMD64_32X128
+// - LINUX_AMD64_64X256
 // - LINUX_ARM64_2X4
 // - LINUX_ARM64_4X16
 // - LINUX_ARM64_8X32
 // - LINUX_ARM64_16X64
+// - LINUX_ARM64_32X128
+// - LINUX_ARM64_64X256
 func (o ClusterQueueHostedAgentsOutput) InstanceShape() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterQueueHostedAgents) string { return v.InstanceShape }).(pulumi.StringOutput)
 }
@@ -193,10 +342,14 @@ func (o ClusterQueueHostedAgentsPtrOutput) Elem() ClusterQueueHostedAgentsOutput
 // - LINUX_AMD64_4X16
 // - LINUX_AMD64_8X32
 // - LINUX_AMD64_16X64
+// - LINUX_AMD64_32X128
+// - LINUX_AMD64_64X256
 // - LINUX_ARM64_2X4
 // - LINUX_ARM64_4X16
 // - LINUX_ARM64_8X32
 // - LINUX_ARM64_16X64
+// - LINUX_ARM64_32X128
+// - LINUX_ARM64_64X256
 func (o ClusterQueueHostedAgentsPtrOutput) InstanceShape() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterQueueHostedAgents) *string {
 		if v == nil {
@@ -362,7 +515,7 @@ func (o ClusterQueueHostedAgentsLinuxPtrOutput) AgentImageRef() pulumi.StringPtr
 }
 
 type ClusterQueueHostedAgentsMac struct {
-	// Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+	// The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
 	MacosVersion *string `pulumi:"macosVersion"`
 	// Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
 	XcodeVersion string `pulumi:"xcodeVersion"`
@@ -380,7 +533,7 @@ type ClusterQueueHostedAgentsMacInput interface {
 }
 
 type ClusterQueueHostedAgentsMacArgs struct {
-	// Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+	// The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
 	MacosVersion pulumi.StringPtrInput `pulumi:"macosVersion"`
 	// Required selection of a specific XCode version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
 	XcodeVersion pulumi.StringInput `pulumi:"xcodeVersion"`
@@ -463,7 +616,7 @@ func (o ClusterQueueHostedAgentsMacOutput) ToClusterQueueHostedAgentsMacPtrOutpu
 	}).(ClusterQueueHostedAgentsMacPtrOutput)
 }
 
-// Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+// The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
 func (o ClusterQueueHostedAgentsMacOutput) MacosVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterQueueHostedAgentsMac) *string { return v.MacosVersion }).(pulumi.StringPtrOutput)
 }
@@ -497,7 +650,7 @@ func (o ClusterQueueHostedAgentsMacPtrOutput) Elem() ClusterQueueHostedAgentsMac
 	}).(ClusterQueueHostedAgentsMacOutput)
 }
 
-// Optional selection of a specific macOS version to be selected for jobs in the queue to have available. Please note that this value is currently experimental and may not function as expected.
+// The macOS version available to jobs in this queue. Buildkite selects the current default when this is omitted. This setting is experimental and may not work as expected.
 func (o ClusterQueueHostedAgentsMacPtrOutput) MacosVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterQueueHostedAgentsMac) *string {
 		if v == nil {
@@ -659,7 +812,115 @@ func (o GetClusterMaintainerTypeArrayOutput) Index(i pulumi.IntInput) GetCluster
 	}).(GetClusterMaintainerTypeOutput)
 }
 
+type GetClusterNetworkRangesRange struct {
+	// The range in CIDR notation.
+	CidrRange string `pulumi:"cidrRange"`
+	// The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+	Kind string `pulumi:"kind"`
+}
+
+// GetClusterNetworkRangesRangeInput is an input type that accepts GetClusterNetworkRangesRangeArgs and GetClusterNetworkRangesRangeOutput values.
+// You can construct a concrete instance of `GetClusterNetworkRangesRangeInput` via:
+//
+//	GetClusterNetworkRangesRangeArgs{...}
+type GetClusterNetworkRangesRangeInput interface {
+	pulumi.Input
+
+	ToGetClusterNetworkRangesRangeOutput() GetClusterNetworkRangesRangeOutput
+	ToGetClusterNetworkRangesRangeOutputWithContext(context.Context) GetClusterNetworkRangesRangeOutput
+}
+
+type GetClusterNetworkRangesRangeArgs struct {
+	// The range in CIDR notation.
+	CidrRange pulumi.StringInput `pulumi:"cidrRange"`
+	// The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+	Kind pulumi.StringInput `pulumi:"kind"`
+}
+
+func (GetClusterNetworkRangesRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterNetworkRangesRange)(nil)).Elem()
+}
+
+func (i GetClusterNetworkRangesRangeArgs) ToGetClusterNetworkRangesRangeOutput() GetClusterNetworkRangesRangeOutput {
+	return i.ToGetClusterNetworkRangesRangeOutputWithContext(context.Background())
+}
+
+func (i GetClusterNetworkRangesRangeArgs) ToGetClusterNetworkRangesRangeOutputWithContext(ctx context.Context) GetClusterNetworkRangesRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterNetworkRangesRangeOutput)
+}
+
+// GetClusterNetworkRangesRangeArrayInput is an input type that accepts GetClusterNetworkRangesRangeArray and GetClusterNetworkRangesRangeArrayOutput values.
+// You can construct a concrete instance of `GetClusterNetworkRangesRangeArrayInput` via:
+//
+//	GetClusterNetworkRangesRangeArray{ GetClusterNetworkRangesRangeArgs{...} }
+type GetClusterNetworkRangesRangeArrayInput interface {
+	pulumi.Input
+
+	ToGetClusterNetworkRangesRangeArrayOutput() GetClusterNetworkRangesRangeArrayOutput
+	ToGetClusterNetworkRangesRangeArrayOutputWithContext(context.Context) GetClusterNetworkRangesRangeArrayOutput
+}
+
+type GetClusterNetworkRangesRangeArray []GetClusterNetworkRangesRangeInput
+
+func (GetClusterNetworkRangesRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClusterNetworkRangesRange)(nil)).Elem()
+}
+
+func (i GetClusterNetworkRangesRangeArray) ToGetClusterNetworkRangesRangeArrayOutput() GetClusterNetworkRangesRangeArrayOutput {
+	return i.ToGetClusterNetworkRangesRangeArrayOutputWithContext(context.Background())
+}
+
+func (i GetClusterNetworkRangesRangeArray) ToGetClusterNetworkRangesRangeArrayOutputWithContext(ctx context.Context) GetClusterNetworkRangesRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterNetworkRangesRangeArrayOutput)
+}
+
+type GetClusterNetworkRangesRangeOutput struct{ *pulumi.OutputState }
+
+func (GetClusterNetworkRangesRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterNetworkRangesRange)(nil)).Elem()
+}
+
+func (o GetClusterNetworkRangesRangeOutput) ToGetClusterNetworkRangesRangeOutput() GetClusterNetworkRangesRangeOutput {
+	return o
+}
+
+func (o GetClusterNetworkRangesRangeOutput) ToGetClusterNetworkRangesRangeOutputWithContext(ctx context.Context) GetClusterNetworkRangesRangeOutput {
+	return o
+}
+
+// The range in CIDR notation.
+func (o GetClusterNetworkRangesRangeOutput) CidrRange() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterNetworkRangesRange) string { return v.CidrRange }).(pulumi.StringOutput)
+}
+
+// The kind of range, for example `NAMESPACE_MANAGED`. Values originate upstream and are not a fixed set.
+func (o GetClusterNetworkRangesRangeOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterNetworkRangesRange) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+type GetClusterNetworkRangesRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClusterNetworkRangesRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClusterNetworkRangesRange)(nil)).Elem()
+}
+
+func (o GetClusterNetworkRangesRangeArrayOutput) ToGetClusterNetworkRangesRangeArrayOutput() GetClusterNetworkRangesRangeArrayOutput {
+	return o
+}
+
+func (o GetClusterNetworkRangesRangeArrayOutput) ToGetClusterNetworkRangesRangeArrayOutputWithContext(ctx context.Context) GetClusterNetworkRangesRangeArrayOutput {
+	return o
+}
+
+func (o GetClusterNetworkRangesRangeArrayOutput) Index(i pulumi.IntInput) GetClusterNetworkRangesRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClusterNetworkRangesRange {
+		return vs[0].([]GetClusterNetworkRangesRange)[vs[1].(int)]
+	}).(GetClusterNetworkRangesRangeOutput)
+}
+
 type GetClustersCluster struct {
+	// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+	AgentTracingServiceUuid string `pulumi:"agentTracingServiceUuid"`
 	// The color for the cluster.
 	Color string `pulumi:"color"`
 	// The default queue for the cluster.
@@ -690,6 +951,8 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
+	// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+	AgentTracingServiceUuid pulumi.StringInput `pulumi:"agentTracingServiceUuid"`
 	// The color for the cluster.
 	Color pulumi.StringInput `pulumi:"color"`
 	// The default queue for the cluster.
@@ -757,6 +1020,11 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutput() GetClustersCluste
 
 func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx context.Context) GetClustersClusterOutput {
 	return o
+}
+
+// The UUID of the OpenTelemetry tracing notification service agents in the cluster export traces to. Null when none is selected, when the organization does not have agent tracing enabled, or when the API token cannot manage the cluster.
+func (o GetClustersClusterOutput) AgentTracingServiceUuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClustersCluster) string { return v.AgentTracingServiceUuid }).(pulumi.StringOutput)
 }
 
 // The color for the cluster.
@@ -1041,6 +1309,8 @@ func (o GetClustersClusterMaintainerArrayOutput) Index(i pulumi.IntInput) GetClu
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAgentImageTimeoutsInput)(nil)).Elem(), ClusterAgentImageTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAgentImageTimeoutsPtrInput)(nil)).Elem(), ClusterAgentImageTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterQueueHostedAgentsInput)(nil)).Elem(), ClusterQueueHostedAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterQueueHostedAgentsPtrInput)(nil)).Elem(), ClusterQueueHostedAgentsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterQueueHostedAgentsLinuxInput)(nil)).Elem(), ClusterQueueHostedAgentsLinuxArgs{})
@@ -1049,11 +1319,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterQueueHostedAgentsMacPtrInput)(nil)).Elem(), ClusterQueueHostedAgentsMacArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMaintainerTypeInput)(nil)).Elem(), GetClusterMaintainerTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterMaintainerTypeArrayInput)(nil)).Elem(), GetClusterMaintainerTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterNetworkRangesRangeInput)(nil)).Elem(), GetClusterNetworkRangesRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterNetworkRangesRangeArrayInput)(nil)).Elem(), GetClusterNetworkRangesRangeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterInput)(nil)).Elem(), GetClustersClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterArrayInput)(nil)).Elem(), GetClustersClusterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterDefaultQueueInput)(nil)).Elem(), GetClustersClusterDefaultQueueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterMaintainerInput)(nil)).Elem(), GetClustersClusterMaintainerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterMaintainerArrayInput)(nil)).Elem(), GetClustersClusterMaintainerArray{})
+	pulumi.RegisterOutputType(ClusterAgentImageTimeoutsOutput{})
+	pulumi.RegisterOutputType(ClusterAgentImageTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ClusterQueueHostedAgentsOutput{})
 	pulumi.RegisterOutputType(ClusterQueueHostedAgentsPtrOutput{})
 	pulumi.RegisterOutputType(ClusterQueueHostedAgentsLinuxOutput{})
@@ -1062,6 +1336,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterQueueHostedAgentsMacPtrOutput{})
 	pulumi.RegisterOutputType(GetClusterMaintainerTypeOutput{})
 	pulumi.RegisterOutputType(GetClusterMaintainerTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetClusterNetworkRangesRangeOutput{})
+	pulumi.RegisterOutputType(GetClusterNetworkRangesRangeArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterDefaultQueueOutput{})

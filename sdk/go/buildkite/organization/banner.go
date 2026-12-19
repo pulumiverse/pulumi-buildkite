@@ -122,6 +122,12 @@ func (BannerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*bannerState)(nil)).Elem()
 }
 
+// BannerExists checks whether an existing Banner resource with the given ID exists.
+func BannerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BannerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Organization/banner:Banner", id, state, "", opts...)
+}
+
 type bannerArgs struct {
 	// The organization banner's message.
 	Message string `pulumi:"message"`

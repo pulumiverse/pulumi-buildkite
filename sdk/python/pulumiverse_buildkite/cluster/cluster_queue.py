@@ -23,10 +23,11 @@ class ClusterQueueArgs:
     def __init__(__self__, *,
                  cluster_id: pulumi.Input[_builtins.str],
                  key: pulumi.Input[_builtins.str],
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 dispatch_paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hosted_agents: Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']] = None,
-                 retry_agent_affinity: Optional[pulumi.Input[_builtins.str]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hosted_agents: pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']] = None,
+                 retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a ClusterQueue resource.
 
@@ -36,6 +37,7 @@ class ClusterQueueArgs:
         :param pulumi.Input[_builtins.bool] dispatch_paused: The dispatch state of a cluster queue.
         :param pulumi.Input['ClusterQueueHostedAgentsArgs'] hosted_agents: Control the settings for the Buildkite hosted agents.
         :param pulumi.Input[_builtins.str] retry_agent_affinity: Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
+        :param pulumi.Input[_builtins.bool] use_github_app_token: Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "key", key)
@@ -47,6 +49,8 @@ class ClusterQueueArgs:
             pulumi.set(__self__, "hosted_agents", hosted_agents)
         if retry_agent_affinity is not None:
             pulumi.set(__self__, "retry_agent_affinity", retry_agent_affinity)
+        if use_github_app_token is not None:
+            pulumi.set(__self__, "use_github_app_token", use_github_app_token)
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -74,64 +78,77 @@ class ClusterQueueArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description for the cluster queue.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="dispatchPaused")
-    def dispatch_paused(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def dispatch_paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The dispatch state of a cluster queue.
         """
         return pulumi.get(self, "dispatch_paused")
 
     @dispatch_paused.setter
-    def dispatch_paused(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def dispatch_paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dispatch_paused", value)
 
     @_builtins.property
     @pulumi.getter(name="hostedAgents")
-    def hosted_agents(self) -> Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']]:
+    def hosted_agents(self) -> pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']]:
         """
         Control the settings for the Buildkite hosted agents.
         """
         return pulumi.get(self, "hosted_agents")
 
     @hosted_agents.setter
-    def hosted_agents(self, value: Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']]):
+    def hosted_agents(self, value: pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']]):
         pulumi.set(self, "hosted_agents", value)
 
     @_builtins.property
     @pulumi.getter(name="retryAgentAffinity")
-    def retry_agent_affinity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def retry_agent_affinity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
         """
         return pulumi.get(self, "retry_agent_affinity")
 
     @retry_agent_affinity.setter
-    def retry_agent_affinity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def retry_agent_affinity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "retry_agent_affinity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="useGithubAppToken")
+    def use_github_app_token(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
+        """
+        return pulumi.get(self, "use_github_app_token")
+
+    @use_github_app_token.setter
+    def use_github_app_token(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_github_app_token", value)
 
 
 @pulumi.input_type
 class _ClusterQueueState:
     def __init__(__self__, *,
-                 cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 cluster_uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 dispatch_paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hosted_agents: Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']] = None,
-                 key: Optional[pulumi.Input[_builtins.str]] = None,
-                 retry_agent_affinity: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None):
+                 cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hosted_agents: pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ClusterQueue resources.
 
@@ -142,6 +159,7 @@ class _ClusterQueueState:
         :param pulumi.Input['ClusterQueueHostedAgentsArgs'] hosted_agents: Control the settings for the Buildkite hosted agents.
         :param pulumi.Input[_builtins.str] key: The key of the cluster queue.
         :param pulumi.Input[_builtins.str] retry_agent_affinity: Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
+        :param pulumi.Input[_builtins.bool] use_github_app_token: Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
         :param pulumi.Input[_builtins.str] uuid: The UUID of the cluster queue.
         """
         if cluster_id is not None:
@@ -158,103 +176,117 @@ class _ClusterQueueState:
             pulumi.set(__self__, "key", key)
         if retry_agent_affinity is not None:
             pulumi.set(__self__, "retry_agent_affinity", retry_agent_affinity)
+        if use_github_app_token is not None:
+            pulumi.set(__self__, "use_github_app_token", use_github_app_token)
         if uuid is not None:
             pulumi.set(__self__, "uuid", uuid)
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
-    def cluster_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the cluster that this cluster queue belongs to.
         """
         return pulumi.get(self, "cluster_id")
 
     @cluster_id.setter
-    def cluster_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_id", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterUuid")
-    def cluster_uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cluster_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UUID of the cluster this queue belongs to.
         """
         return pulumi.get(self, "cluster_uuid")
 
     @cluster_uuid.setter
-    def cluster_uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cluster_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description for the cluster queue.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="dispatchPaused")
-    def dispatch_paused(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def dispatch_paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The dispatch state of a cluster queue.
         """
         return pulumi.get(self, "dispatch_paused")
 
     @dispatch_paused.setter
-    def dispatch_paused(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def dispatch_paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dispatch_paused", value)
 
     @_builtins.property
     @pulumi.getter(name="hostedAgents")
-    def hosted_agents(self) -> Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']]:
+    def hosted_agents(self) -> pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']]:
         """
         Control the settings for the Buildkite hosted agents.
         """
         return pulumi.get(self, "hosted_agents")
 
     @hosted_agents.setter
-    def hosted_agents(self, value: Optional[pulumi.Input['ClusterQueueHostedAgentsArgs']]):
+    def hosted_agents(self, value: pulumi.Input[Optional['ClusterQueueHostedAgentsArgs']]):
         pulumi.set(self, "hosted_agents", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The key of the cluster queue.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter(name="retryAgentAffinity")
-    def retry_agent_affinity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def retry_agent_affinity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
         """
         return pulumi.get(self, "retry_agent_affinity")
 
     @retry_agent_affinity.setter
-    def retry_agent_affinity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def retry_agent_affinity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "retry_agent_affinity", value)
 
     @_builtins.property
+    @pulumi.getter(name="useGithubAppToken")
+    def use_github_app_token(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
+        """
+        return pulumi.get(self, "use_github_app_token")
+
+    @use_github_app_token.setter
+    def use_github_app_token(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_github_app_token", value)
+
+    @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UUID of the cluster queue.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
 
@@ -264,12 +296,13 @@ class ClusterQueue(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 dispatch_paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hosted_agents: Optional[pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict']]] = None,
-                 key: Optional[pulumi.Input[_builtins.str]] = None,
-                 retry_agent_affinity: Optional[pulumi.Input[_builtins.str]] = None,
+                 cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hosted_agents: pulumi.Input[Optional[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         A Cluster Queue is a queue belonging to a specific Cluster for its Agents to target builds on.
@@ -295,6 +328,12 @@ class ClusterQueue(pulumi.CustomResource):
             cluster_id=primary.id,
             key="default",
             dispatch_paused=True)
+        # create a self-hosted queue whose jobs check out GitHub repositories with a
+        # short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+        github_app_token = buildkite.cluster.ClusterQueue("github_app_token",
+            cluster_id=primary.id,
+            key="github-app-token",
+            use_github_app_token=True)
         # create a hosted agent queue with macos agents
         hosted_agents_macos = buildkite.cluster.ClusterQueue("hosted_agents_macos",
             cluster_id=primary.id,
@@ -341,15 +380,22 @@ class ClusterQueue(pulumi.CustomResource):
         $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
         ```
 
+        or using the cluster UUID and the queue key
+
+        ```sh
+        $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster that this cluster queue belongs to.
         :param pulumi.Input[_builtins.str] description: A description for the cluster queue.
         :param pulumi.Input[_builtins.bool] dispatch_paused: The dispatch state of a cluster queue.
-        :param pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict']] hosted_agents: Control the settings for the Buildkite hosted agents.
+        :param pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']] hosted_agents: Control the settings for the Buildkite hosted agents.
         :param pulumi.Input[_builtins.str] key: The key of the cluster queue.
         :param pulumi.Input[_builtins.str] retry_agent_affinity: Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
+        :param pulumi.Input[_builtins.bool] use_github_app_token: Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
         """
         ...
     @overload
@@ -381,6 +427,12 @@ class ClusterQueue(pulumi.CustomResource):
             cluster_id=primary.id,
             key="default",
             dispatch_paused=True)
+        # create a self-hosted queue whose jobs check out GitHub repositories with a
+        # short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+        github_app_token = buildkite.cluster.ClusterQueue("github_app_token",
+            cluster_id=primary.id,
+            key="github-app-token",
+            use_github_app_token=True)
         # create a hosted agent queue with macos agents
         hosted_agents_macos = buildkite.cluster.ClusterQueue("hosted_agents_macos",
             cluster_id=primary.id,
@@ -427,6 +479,12 @@ class ClusterQueue(pulumi.CustomResource):
         $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
         ```
 
+        or using the cluster UUID and the queue key
+
+        ```sh
+        $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ClusterQueueArgs args: The arguments to use to populate this resource's properties.
@@ -443,12 +501,13 @@ class ClusterQueue(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 dispatch_paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 hosted_agents: Optional[pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict']]] = None,
-                 key: Optional[pulumi.Input[_builtins.str]] = None,
-                 retry_agent_affinity: Optional[pulumi.Input[_builtins.str]] = None,
+                 cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hosted_agents: pulumi.Input[Optional[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -468,6 +527,7 @@ class ClusterQueue(pulumi.CustomResource):
                 raise TypeError("Missing required property 'key'")
             __props__.__dict__["key"] = key
             __props__.__dict__["retry_agent_affinity"] = retry_agent_affinity
+            __props__.__dict__["use_github_app_token"] = use_github_app_token
             __props__.__dict__["cluster_uuid"] = None
             __props__.__dict__["uuid"] = None
         super(ClusterQueue, __self__).__init__(
@@ -480,14 +540,15 @@ class ClusterQueue(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            cluster_id: Optional[pulumi.Input[_builtins.str]] = None,
-            cluster_uuid: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            dispatch_paused: Optional[pulumi.Input[_builtins.bool]] = None,
-            hosted_agents: Optional[pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict']]] = None,
-            key: Optional[pulumi.Input[_builtins.str]] = None,
-            retry_agent_affinity: Optional[pulumi.Input[_builtins.str]] = None,
-            uuid: Optional[pulumi.Input[_builtins.str]] = None) -> 'ClusterQueue':
+            cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            hosted_agents: pulumi.Input[Optional[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+            use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> 'ClusterQueue':
         """
         Get an existing ClusterQueue resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -499,9 +560,10 @@ class ClusterQueue(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_uuid: The UUID of the cluster this queue belongs to.
         :param pulumi.Input[_builtins.str] description: A description for the cluster queue.
         :param pulumi.Input[_builtins.bool] dispatch_paused: The dispatch state of a cluster queue.
-        :param pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict']] hosted_agents: Control the settings for the Buildkite hosted agents.
+        :param pulumi.Input[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']] hosted_agents: Control the settings for the Buildkite hosted agents.
         :param pulumi.Input[_builtins.str] key: The key of the cluster queue.
         :param pulumi.Input[_builtins.str] retry_agent_affinity: Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
+        :param pulumi.Input[_builtins.bool] use_github_app_token: Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
         :param pulumi.Input[_builtins.str] uuid: The UUID of the cluster queue.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -515,8 +577,33 @@ class ClusterQueue(pulumi.CustomResource):
         __props__.__dict__["hosted_agents"] = hosted_agents
         __props__.__dict__["key"] = key
         __props__.__dict__["retry_agent_affinity"] = retry_agent_affinity
+        __props__.__dict__["use_github_app_token"] = use_github_app_token
         __props__.__dict__["uuid"] = uuid
         return ClusterQueue(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            dispatch_paused: pulumi.Input[Optional[_builtins.bool]] = None,
+            hosted_agents: pulumi.Input[Optional[Union['ClusterQueueHostedAgentsArgs', 'ClusterQueueHostedAgentsArgsDict', 'outputs.ClusterQueueHostedAgents']]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            retry_agent_affinity: pulumi.Input[Optional[_builtins.str]] = None,
+            use_github_app_token: pulumi.Input[Optional[_builtins.bool]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["clusterId"] = cluster_id
+        __props__["clusterUuid"] = cluster_uuid
+        __props__["description"] = description
+        __props__["dispatchPaused"] = dispatch_paused
+        __props__["hostedAgents"] = hosted_agents
+        __props__["key"] = key
+        __props__["retryAgentAffinity"] = retry_agent_affinity
+        __props__["useGithubAppToken"] = use_github_app_token
+        __props__["uuid"] = uuid
+        return pulumi.runtime.exists_resource(None, 'buildkite:Cluster/clusterQueue:ClusterQueue', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -573,6 +660,14 @@ class ClusterQueue(pulumi.CustomResource):
         Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
         """
         return pulumi.get(self, "retry_agent_affinity")
+
+    @_builtins.property
+    @pulumi.getter(name="useGithubAppToken")
+    def use_github_app_token(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hosted_agents`. When omitted, the queue's current setting is left unchanged.
+        """
+        return pulumi.get(self, "use_github_app_token")
 
     @_builtins.property
     @pulumi.getter

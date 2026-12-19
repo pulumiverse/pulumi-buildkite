@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// create a pipeline
-//			pipeline, err := pipeline.NewPipeline(ctx, "pipeline", &pipeline.PipelineArgs{
+//			pipeline2, err := pipeline.NewPipeline(ctx, "pipeline", &pipeline.PipelineArgs{
 //				Name:       pulumi.String("my pipeline"),
 //				Repository: pulumi.String("https://github.com/..."),
 //			})
@@ -40,10 +40,10 @@ import (
 //			}
 //			// schedule a build at midnight every day
 //			_, err = pipeline.NewSchedule(ctx, "nightly", &pipeline.ScheduleArgs{
-//				PipelineId: pipeline.ID(),
+//				PipelineId: pipeline2.ID(),
 //				Label:      pulumi.String("Nightly build"),
 //				Cronline:   pulumi.String("@midnight"),
-//				Branch:     pipeline.DefaultBranch,
+//				Branch:     pipeline2.DefaultBranch,
 //			})
 //			if err != nil {
 //				return err
@@ -81,6 +81,12 @@ import (
 //
 // ```sh
 // $ pulumi import buildkite:Pipeline/schedule:Schedule test UGlwZWxpgm5Tf2hhZHVsZ35tLWRk4DdmN7c4LTA5M2ItNDM9YS0gMWE0LTAwZDUgYTAxYvRf49==
+// ```
+//
+// or using the pipeline slug and the schedule UUID (slugs can change; the GraphQL ID is the stable identifier)
+//
+// ```sh
+// $ pulumi import buildkite:Pipeline/schedule:Schedule test my-pipeline/dd837f77-8093-4b3d-a1a4-00d5a01af4d5
 // ```
 type Schedule struct {
 	pulumi.CustomResourceState
@@ -190,6 +196,12 @@ type ScheduleState struct {
 
 func (ScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduleState)(nil)).Elem()
+}
+
+// ScheduleExists checks whether an existing Schedule resource with the given ID exists.
+func ScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("buildkite:Pipeline/schedule:Schedule", id, state, "", opts...)
 }
 
 type scheduleArgs struct {

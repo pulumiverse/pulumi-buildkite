@@ -26,16 +26,12 @@ func GetPortals(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetPortalsRe
 
 // A collection of values returned by getPortals.
 type GetPortalsResult struct {
-	// The provider-assigned unique ID for this managed resource.
-	Id      string             `pulumi:"id"`
 	Portals []GetPortalsPortal `pulumi:"portals"`
 }
 
 func GetPortalsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetPortalsResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetPortalsResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("buildkite:Organization/getPortals:getPortals", nil, GetPortalsResultOutput{}, options).(GetPortalsResultOutput), nil
-	}).(GetPortalsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("buildkite:Organization/getPortals:getPortals", nil, GetPortalsResultOutput{}, options).(GetPortalsResultOutput)
 }
 
 // A collection of values returned by getPortals.
@@ -51,11 +47,6 @@ func (o GetPortalsResultOutput) ToGetPortalsResultOutput() GetPortalsResultOutpu
 
 func (o GetPortalsResultOutput) ToGetPortalsResultOutputWithContext(ctx context.Context) GetPortalsResultOutput {
 	return o
-}
-
-// The provider-assigned unique ID for this managed resource.
-func (o GetPortalsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetPortalsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 func (o GetPortalsResultOutput) Portals() GetPortalsPortalArrayOutput {

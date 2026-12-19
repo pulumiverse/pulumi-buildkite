@@ -36,7 +36,7 @@ namespace Pulumiverse.Buildkite.Organization
     public sealed class GetOrganizationResult
     {
         /// <summary>
-        /// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization.
+        /// List of IP addresses in CIDR format that are allowed to access the Buildkite API for this organization. Reading it requires an API token with the `ReadOrganizationSettings` scope, whose user is an organization administrator; it is left unset otherwise.
         /// </summary>
         public readonly ImmutableArray<string> AllowedApiIpAddresses;
         /// <summary>

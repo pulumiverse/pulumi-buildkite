@@ -46,6 +46,21 @@ namespace Pulumiverse.Buildkite.Organization
     /// 
     /// });
     /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// Using `pulumi import`, import resources using the `Id`. For example:
+    /// import a registry resource using the registry slug
+    /// 
+    /// you can find the slug from the Buildkite web UI in the registry's URL:
+    /// https://buildkite.com/organizations/{org}/packages/registries/{slug}
+    /// 
+    /// or by listing all registries via the REST API:
+    /// GET https://api.buildkite.com/v2/packages/organizations/{org}/registries
+    /// 
+    /// ```sh
+    /// $ pulumi import buildkite:Organization/registry:Registry example example
+    /// ```
     /// </summary>
     [BuildkiteResourceType("buildkite:Organization/registry:Registry")]
     public partial class Registry : global::Pulumi.CustomResource

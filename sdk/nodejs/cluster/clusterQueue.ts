@@ -33,6 +33,13 @@ import * as utilities from "../utilities";
  *     key: "default",
  *     dispatchPaused: true,
  * });
+ * // create a self-hosted queue whose jobs check out GitHub repositories with a
+ * // short-lived Buildkite-issued GitHub App token instead of a long-lived credential
+ * const githubAppToken = new buildkite.cluster.ClusterQueue("github_app_token", {
+ *     clusterId: primary.id,
+ *     key: "github-app-token",
+ *     useGithubAppToken: true,
+ * });
  * // create a hosted agent queue with macos agents
  * const hostedAgentsMacos = new buildkite.cluster.ClusterQueue("hosted_agents_macos", {
  *     clusterId: primary.id,
@@ -80,6 +87,12 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test Q2x1c3RlclF1ZXVlLS0tYjJiOGRhNTEtOWY5My00Y2MyLTkyMjktMGRiNzg3ZDQzOTAz,35498aaf-ad05-4fa5-9a07-91bf6cacd2bd
  * ```
+ *
+ * or using the cluster UUID and the queue key
+ *
+ * ```sh
+ * $ pulumi import buildkite:Cluster/clusterQueue:ClusterQueue test 35498aaf-ad05-4fa5-9a07-91bf6cacd2bd/default
+ * ```
  */
 export class ClusterQueue extends pulumi.CustomResource {
     /**
@@ -93,6 +106,17 @@ export class ClusterQueue extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: ClusterQueueState, opts?: pulumi.CustomResourceOptions): ClusterQueue {
         return new ClusterQueue(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing ClusterQueue resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ClusterQueueState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:Cluster/clusterQueue:ClusterQueue", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -138,6 +162,10 @@ export class ClusterQueue extends pulumi.CustomResource {
      */
     declare public readonly retryAgentAffinity: pulumi.Output<string>;
     /**
+     * Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+     */
+    declare public readonly useGithubAppToken: pulumi.Output<boolean>;
+    /**
      * The UUID of the cluster queue.
      */
     declare public /*out*/ readonly uuid: pulumi.Output<string>;
@@ -162,6 +190,7 @@ export class ClusterQueue extends pulumi.CustomResource {
             resourceInputs["hostedAgents"] = state?.hostedAgents;
             resourceInputs["key"] = state?.key;
             resourceInputs["retryAgentAffinity"] = state?.retryAgentAffinity;
+            resourceInputs["useGithubAppToken"] = state?.useGithubAppToken;
             resourceInputs["uuid"] = state?.uuid;
         } else {
             const args = argsOrState as ClusterQueueArgs | undefined;
@@ -177,6 +206,7 @@ export class ClusterQueue extends pulumi.CustomResource {
             resourceInputs["hostedAgents"] = args?.hostedAgents;
             resourceInputs["key"] = args?.key;
             resourceInputs["retryAgentAffinity"] = args?.retryAgentAffinity;
+            resourceInputs["useGithubAppToken"] = args?.useGithubAppToken;
             resourceInputs["clusterUuid"] = undefined /*out*/;
             resourceInputs["uuid"] = undefined /*out*/;
         }
@@ -192,35 +222,39 @@ export interface ClusterQueueState {
     /**
      * The ID of the cluster that this cluster queue belongs to.
      */
-    clusterId?: pulumi.Input<string>;
+    clusterId?: pulumi.Input<string | undefined>;
     /**
      * The UUID of the cluster this queue belongs to.
      */
-    clusterUuid?: pulumi.Input<string>;
+    clusterUuid?: pulumi.Input<string | undefined>;
     /**
      * A description for the cluster queue.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The dispatch state of a cluster queue.
      */
-    dispatchPaused?: pulumi.Input<boolean>;
+    dispatchPaused?: pulumi.Input<boolean | undefined>;
     /**
      * Control the settings for the Buildkite hosted agents.
      */
-    hostedAgents?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgents>;
+    hostedAgents?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgents | undefined>;
     /**
      * The key of the cluster queue.
      */
-    key?: pulumi.Input<string>;
+    key?: pulumi.Input<string | undefined>;
     /**
      * Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
      */
-    retryAgentAffinity?: pulumi.Input<string>;
+    retryAgentAffinity?: pulumi.Input<string | undefined>;
+    /**
+     * Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+     */
+    useGithubAppToken?: pulumi.Input<boolean | undefined>;
     /**
      * The UUID of the cluster queue.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -234,15 +268,15 @@ export interface ClusterQueueArgs {
     /**
      * A description for the cluster queue.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The dispatch state of a cluster queue.
      */
-    dispatchPaused?: pulumi.Input<boolean>;
+    dispatchPaused?: pulumi.Input<boolean | undefined>;
     /**
      * Control the settings for the Buildkite hosted agents.
      */
-    hostedAgents?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgents>;
+    hostedAgents?: pulumi.Input<inputs.Cluster.ClusterQueueHostedAgents | undefined>;
     /**
      * The key of the cluster queue.
      */
@@ -250,5 +284,9 @@ export interface ClusterQueueArgs {
     /**
      * Specifies which agent should be preferred when a job is retried. Valid values are `prefer-warmest` (prefer agents that have recently finished jobs) and `prefer-different` (prefer a different agent if available). Defaults to `prefer-warmest`.
      */
-    retryAgentAffinity?: pulumi.Input<string>;
+    retryAgentAffinity?: pulumi.Input<string | undefined>;
+    /**
+     * Whether jobs on this self-hosted queue check out GitHub repositories with a short-lived, Buildkite-issued GitHub App token, as hosted queues do, instead of a long-lived credential on the agent. Only applies to self-hosted queues, so it cannot be set alongside `hostedAgents`. When omitted, the queue's current setting is left unchanged.
+     */
+    useGithubAppToken?: pulumi.Input<boolean | undefined>;
 }

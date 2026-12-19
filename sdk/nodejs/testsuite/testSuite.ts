@@ -20,6 +20,24 @@ import * as utilities from "../utilities";
  *     emoji: ":buildkite:",
  *     teamOwnerId: "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
  * });
+ * // enable test state management and allow muting tests for quarantine
+ * // requires a plan that includes test state management; automatic change-state
+ * // workflow actions additionally require Enterprise
+ * const withStateManagement = new buildkite.testsuite.TestSuite("with_state_management", {
+ *     name: "with state management",
+ *     defaultBranch: "main",
+ *     teamOwnerId: "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
+ *     testStateManagement: true,
+ *     allowedTestStates: ["muted"],
+ * });
+ * // create a test suite without the default flaky-detection workflow or flaky label
+ * // this option only takes effect when creating the suite
+ * const withoutFlakyDetection = new buildkite.testsuite.TestSuite("without_flaky_detection", {
+ *     name: "without flaky detection",
+ *     defaultBranch: "main",
+ *     teamOwnerId: "VGVhbvDf4eRef20tMzIxMGEfYTctNzEF5g00M8f5s6E2YjYtODNlOGNlZgD6HcBi",
+ *     flakyDetection: false,
+ * });
  * // create a test suite with an OIDC policy allowing a pipeline to upload
  * // test results without a suite API token
  * const withOidcPolicy = new buildkite.testsuite.TestSuite("with_oidc_policy", {
@@ -74,6 +92,17 @@ export class TestSuite extends pulumi.CustomResource {
         return new TestSuite(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing TestSuite resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TestSuiteState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("buildkite:TestSuite/testSuite:TestSuite", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'buildkite:TestSuite/testSuite:TestSuite';
 
@@ -88,6 +117,10 @@ export class TestSuite extends pulumi.CustomResource {
         return obj['__pulumiType'] === TestSuite.__pulumiType;
     }
 
+    /**
+     * Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     */
+    declare public readonly allowedTestStates: pulumi.Output<string[]>;
     /**
      * The API token to use to send test run data to the API.
      */
@@ -109,6 +142,10 @@ export class TestSuite extends pulumi.CustomResource {
      */
     declare public readonly emoji: pulumi.Output<string | undefined>;
     /**
+     * Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     */
+    declare public readonly flakyDetection: pulumi.Output<boolean>;
+    /**
      * The name to give the test suite.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -124,6 +161,10 @@ export class TestSuite extends pulumi.CustomResource {
      * The GraphQL ID of the team to mark as the owner/admin of the test suite.
      */
     declare public readonly teamOwnerId: pulumi.Output<string>;
+    /**
+     * Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     */
+    declare public readonly testStateManagement: pulumi.Output<boolean>;
     /**
      * The UUID of the test suite.
      */
@@ -142,15 +183,18 @@ export class TestSuite extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TestSuiteState | undefined;
+            resourceInputs["allowedTestStates"] = state?.allowedTestStates;
             resourceInputs["apiToken"] = state?.apiToken;
             resourceInputs["applicationName"] = state?.applicationName;
             resourceInputs["color"] = state?.color;
             resourceInputs["defaultBranch"] = state?.defaultBranch;
             resourceInputs["emoji"] = state?.emoji;
+            resourceInputs["flakyDetection"] = state?.flakyDetection;
             resourceInputs["name"] = state?.name;
             resourceInputs["oidcPolicy"] = state?.oidcPolicy;
             resourceInputs["slug"] = state?.slug;
             resourceInputs["teamOwnerId"] = state?.teamOwnerId;
+            resourceInputs["testStateManagement"] = state?.testStateManagement;
             resourceInputs["uuid"] = state?.uuid;
         } else {
             const args = argsOrState as TestSuiteArgs | undefined;
@@ -160,13 +204,16 @@ export class TestSuite extends pulumi.CustomResource {
             if (args?.teamOwnerId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'teamOwnerId'");
             }
+            resourceInputs["allowedTestStates"] = args?.allowedTestStates;
             resourceInputs["applicationName"] = args?.applicationName;
             resourceInputs["color"] = args?.color;
             resourceInputs["defaultBranch"] = args?.defaultBranch;
             resourceInputs["emoji"] = args?.emoji;
+            resourceInputs["flakyDetection"] = args?.flakyDetection;
             resourceInputs["name"] = args?.name;
             resourceInputs["oidcPolicy"] = args?.oidcPolicy;
             resourceInputs["teamOwnerId"] = args?.teamOwnerId;
+            resourceInputs["testStateManagement"] = args?.testStateManagement;
             resourceInputs["apiToken"] = undefined /*out*/;
             resourceInputs["slug"] = undefined /*out*/;
             resourceInputs["uuid"] = undefined /*out*/;
@@ -183,45 +230,57 @@ export class TestSuite extends pulumi.CustomResource {
  */
 export interface TestSuiteState {
     /**
+     * Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     */
+    allowedTestStates?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * The API token to use to send test run data to the API.
      */
-    apiToken?: pulumi.Input<string>;
+    apiToken?: pulumi.Input<string | undefined>;
     /**
      * The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
      */
-    applicationName?: pulumi.Input<string>;
+    applicationName?: pulumi.Input<string | undefined>;
     /**
      * The hex color code for the test suite navatar, eg #BADA55. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
      */
-    color?: pulumi.Input<string>;
+    color?: pulumi.Input<string | undefined>;
     /**
      * The default branch for the repository this test suite is for.
      */
-    defaultBranch?: pulumi.Input<string>;
+    defaultBranch?: pulumi.Input<string | undefined>;
     /**
      * The emoji associated with this test suite, eg :buildkite:
      */
-    emoji?: pulumi.Input<string>;
+    emoji?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     */
+    flakyDetection?: pulumi.Input<boolean | undefined>;
     /**
      * The name to give the test suite.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
      */
-    oidcPolicy?: pulumi.Input<string>;
+    oidcPolicy?: pulumi.Input<string | undefined>;
     /**
      * The generated slug of the test suite.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the team to mark as the owner/admin of the test suite.
      */
-    teamOwnerId?: pulumi.Input<string>;
+    teamOwnerId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     */
+    testStateManagement?: pulumi.Input<boolean | undefined>;
     /**
      * The UUID of the test suite.
      */
-    uuid?: pulumi.Input<string>;
+    uuid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -229,13 +288,17 @@ export interface TestSuiteState {
  */
 export interface TestSuiteArgs {
     /**
+     * Allowed quarantine states: `muted` and/or `skipped`. The `enabled` state is always available and must not be included. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to an empty set on creation. An explicit empty set allows only enabled tests. A state cannot be removed while tests use it or it is the automatic-quarantine default.
+     */
+    allowedTestStates?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * The name of the application this test suite is for. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
      */
-    applicationName?: pulumi.Input<string>;
+    applicationName?: pulumi.Input<string | undefined>;
     /**
      * The hex color code for the test suite navatar, eg #BADA55. If omitted, the value is left unmanaged by Terraform; set it to an empty string to clear it.
      */
-    color?: pulumi.Input<string>;
+    color?: pulumi.Input<string | undefined>;
     /**
      * The default branch for the repository this test suite is for.
      */
@@ -243,17 +306,25 @@ export interface TestSuiteArgs {
     /**
      * The emoji associated with this test suite, eg :buildkite:
      */
-    emoji?: pulumi.Input<string>;
+    emoji?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to create the default flaky-detection workflow and `flaky` label when the suite is created. Defaults to `true`. Only takes effect at creation; changing it later does not add or remove workflows on an existing suite.
+     */
+    flakyDetection?: pulumi.Input<boolean | undefined>;
     /**
      * The name to give the test suite.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The [OIDC policy](https://buildkite.com/docs/pipelines/configure/tests/test-collection/oidc) for the test suite, as a YAML or JSON string. This policy defines which OIDC tokens can be exchanged for suite access, as an alternative to the suite API token. If omitted, the policy is left unmanaged by Terraform; set it to an empty string to remove an existing policy.
      */
-    oidcPolicy?: pulumi.Input<string>;
+    oidcPolicy?: pulumi.Input<string | undefined>;
     /**
      * The GraphQL ID of the team to mark as the owner/admin of the test suite.
      */
     teamOwnerId: pulumi.Input<string>;
+    /**
+     * Whether test state management is enabled. Requires a plan that includes test state management. If omitted, the setting is left unmanaged; the API defaults to `false` on creation. Disabling permanently resets all muted and skipped tests to enabled. Re-enabling does not restore their previous states.
+     */
+    testStateManagement?: pulumi.Input<boolean | undefined>;
 }
